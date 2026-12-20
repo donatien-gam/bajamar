@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit de tokens · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Estilos solo de esta página de muestra (no son parte de la tienda) -->
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--color-texto-principal);
+    }
+
+    main {
+      width: 1440px;
+      margin: 0 auto;
+      padding: var(--espacio-80) var(--espacio-120);
+    }
+
+    section { margin-top: var(--espacio-80); }
+
+    h1, h2, p { margin: 0; }
+
+    .nota { color: var(--color-texto-secundario); margin-top: var(--espacio-8); }
+
+    /* Muestras de color */
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espacio-16);
+      margin-top: var(--espacio-24);
+    }
+    .muestra {
+      border: var(--grosor-fino) solid var(--color-borde-sutil);
+      background: var(--color-superficie-pagina);
+    }
+    .muestra-color {
+      height: 80px;
+      border-bottom: var(--grosor-fino) solid var(--color-borde-sutil);
+    }
+    .muestra-datos { padding: var(--espacio-12); }
+    .muestra-datos p + p { margin-top: var(--espacio-4); }
+    .secundario { color: var(--color-texto-secundario); }
+
+    /* Espaciado */
+    .fila {
+      display: flex;
+      align-items: center;
+      gap: var(--espacio-24);
+      margin-top: var(--espacio-12);
+    }
+    .fila .nombre { width: 240px; }
+    .barra { height: 16px; background: var(--color-acento-boya); }
+
+    /* Radio y borde */
+    .cajas { display: flex; gap: var(--espacio-32); margin-top: var(--espacio-24); }
+    .caja {
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--espacio-12);
+      background: var(--color-superficie-campo);
+      border: var(--grosor-fino) solid var(--color-borde-control);
+    }
+
+    /* Estilos de texto */
+    .estilo {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: var(--espacio-24);
+      align-items: baseline;
+      padding: var(--espacio-16) 0;
+      border-bottom: var(--grosor-fino) solid var(--color-borde-linea);
+    }
+    .estilo-datos p + p { margin-top: var(--espacio-4); }
+  </style>
+</head>
+<body class="fondo-pagina">
+  <main>
+    <h1 class="t-display-checkout">Kit de tokens</h1>
+    <p class="t-cuerpo-grande nota">Muestra de css/tokens.css y css/texto.css para comparar con la Tabla de tokens de la página 07 en Figma.</p>
+
+    <section aria-labelledby="titulo-primitivos">
+      <h2 id="titulo-primitivos" class="t-titulo-seccion">Primitivos</h2>
+      <p class="t-cuerpo-base nota">Las muestras con transparencia están sobre Carbón.</p>
+      <div class="rejilla" id="primitivos"></div>
+    </section>
+
+    <section aria-labelledby="titulo-color">
+      <h2 id="titulo-color" class="t-titulo-seccion">Color · modo Oscuro</h2>
+      <p class="t-cuerpo-base nota">Cada token de uso apunta a un primitivo.</p>
+      <div class="rejilla" id="colores"></div>
+    </section>
+
+    <section aria-labelledby="titulo-espaciado">
+      <h2 id="titulo-espaciado" class="t-titulo-seccion">Espaciado</h2>
+      <div id="espaciado"></div>
+    </section>
+
+    <section aria-labelledby="titulo-radio">
+      <h2 id="titulo-radio" class="t-titulo-seccion">Radio</h2>
+      <div class="cajas">
+        <div class="caja" style="border-radius: var(--radio-recto);"><p class="t-cuerpo-pequeno">--radio-recto<br>0px</p></div>
+        <div class="caja" style="border-radius: var(--radio-circulo); justify-content: center; align-items: center;"><p class="t-cuerpo-pequeno">--radio-circulo<br>999px</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-borde">
+      <h2 id="titulo-borde" class="t-titulo-seccion">Borde</h2>
+      <div class="cajas">
+        <div class="caja" style="border: var(--grosor-fino) solid var(--color-borde-fuerte);"><p class="t-cuerpo-pequeno">--grosor-fino<br>1px</p></div>
+        <div class="caja" style="border: var(--grosor-boton) solid var(--color-borde-fuerte);"><p class="t-cuerpo-pequeno">--grosor-boton<br>1.5px</p></div>
+        <div class="caja" style="border: var(--grosor-elegido) solid var(--color-borde-elegido);"><p class="t-cuerpo-pequeno">--grosor-elegido<br>2px</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-texto">
+      <h2 id="titulo-texto" class="t-titulo-seccion">Estilos de texto</h2>
+      <p class="t-cuerpo-base nota">Archivo para títulos y texto corrido. Archivo Narrow para etiquetas, menús y tallas.</p>
+      <div id="estilos"></div>
+    </section>
+  </main>
+
+  <script>
+    // Listas copiadas de las variables y estilos de Figma.
+    const primitivos = [
+      'concreto-claro', 'concreto-claro-90', 'concreto-claro-85', 'concreto-claro-70',
+      'concreto-claro-60', 'concreto-claro-45', 'concreto-claro-30', 'concreto-claro-25',
+      'concreto-claro-15', 'concreto-claro-10', 'carbon', 'carbon-92', 'carbon-85',
+      'carbon-80', 'carbon-60', 'carbon-55', 'carbon-35', 'concreto', 'azul-alberca',
+      'boya', 'blanco-12', 'carbon-muestra', 'rojo-alerta'
+    ];
+
+    // [token de uso, primitivo al que apunta]
+    const colores = [
+      ['texto-principal', 'concreto-claro'],
+      ['texto-secundario', 'concreto-claro-85'],
+      ['texto-deshabilitado', 'concreto-claro-60'],
+      ['texto-sobre-claro', 'carbon'],
+      ['texto-acento', 'boya'],
+      ['superficie-pagina', 'carbon'],
+      ['superficie-capa-sobre-foto', 'carbon-60'],
+      ['superficie-vidrio-banda', 'carbon-80'],
+      ['superficie-vidrio-tarjeta', 'carbon-85'],
+      ['superficie-vidrio-panel', 'carbon-92'],
+      ['superficie-campo', 'carbon-55'],
+      ['superficie-control', 'carbon-35'],
+      ['superficie-clara', 'concreto-claro'],
+      ['superficie-hover-sobre-oscuro', 'concreto-claro-10'],
+      ['superficie-presionado-sobre-oscuro', 'concreto-claro-25'],
+      ['superficie-presionado-claro', 'concreto'],
+      ['superficie-deshabilitada', 'concreto-claro-15'],
+      ['borde-fuerte', 'concreto-claro'],
+      ['borde-casilla', 'concreto-claro-70'],
+      ['borde-control', 'concreto-claro-45'],
+      ['borde-linea', 'concreto-claro-25'],
+      ['borde-sutil', 'concreto-claro-15'],
+      ['borde-vidrio', 'blanco-12'],
+      ['borde-elegido', 'boya'],
+      ['acento-boya', 'boya'],
+      ['producto-azul-alberca', 'azul-alberca'],
+      ['producto-carbon', 'carbon-muestra'],
+      ['producto-concreto', 'concreto'],
+      ['borde-suave', 'concreto-claro-30'],
+      ['marca-primario', 'concreto-claro'],
+      ['marca-fondo', 'carbon'],
+      ['marca-acento', 'boya'],
+      ['marca-apoyo', 'concreto'],
+      ['estado-error', 'rojo-alerta'],
+      ['borde-error', 'rojo-alerta']
+    ];
+
+    const espacios = [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 48, 56, 80, 120];
+
+    const estilos = [
+      'display-producto', 'display-listado', 'display-checkout', 'display-confirmacion',
+      'titulo-panel', 'titulo-seccion', 'marca-logotipo-encabezado', 'marca-logotipo-pie',
+      'precio-producto', 'precio-total', 'cuerpo-grande', 'cuerpo-descripcion', 'cuerpo-paso',
+      'cuerpo-campo', 'cuerpo-base', 'cuerpo-pequeno', 'producto-nombre', 'opcion-titulo',
+      'opcion-titulo-elegida', 'boton-principal', 'boton-secundario', 'enlace-base',
+      'enlace-pequeno', 'etiqueta-campo', 'etiqueta-pequena', 'etiqueta-numero',
+      'etiqueta-numero-elegido', 'etiqueta-total', 'menu-enlace', 'menu-carrito', 'menu-pie',
+      'talla-selector', 'talla-tarjeta', 'corte-nombre', 'control-pequeno', 'menu-numero',
+      'menu-contador', 'talla-selector-elegida', 'etiqueta-detalle', 'etiqueta-grupo',
+      'etiqueta-campo-de-formulario', 'etiqueta-regla'
+    ];
+
+    const raiz = getComputedStyle(document.documentElement);
+    const valor = (nombre) => raiz.getPropertyValue(nombre).trim();
+
+    function muestra(nombre, extra) {
+      return `
+        <div class="muestra">
+          <div class="muestra-color" style="background: var(${nombre});"></div>
+          <div class="muestra-datos">
+            <p class="t-cuerpo-pequeno">${nombre}</p>
+            ${extra ? `<p class="t-cuerpo-pequeno secundario">${extra}</p>` : ''}
+            <p class="t-cuerpo-pequeno secundario">${valor(nombre)}</p>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById('primitivos').innerHTML =
+      primitivos.map(p => muestra(`--prim-${p}`)).join('');
+
+    document.getElementById('colores').innerHTML =
+      colores.map(([c, p]) => muestra(`--color-${c}`, `→ --prim-${p}`)).join('');
+
+    document.getElementById('espaciado').innerHTML = espacios.map(n => `
+      <div class="fila">
+        <p class="t-cuerpo-pequeno nombre">--espacio-${n} · ${valor('--espacio-' + n)}</p>
+        <div class="barra" style="width: var(--espacio-${n});"></div>
+      </div>`).join('');
+
+    document.getElementById('estilos').innerHTML = estilos.map(e => `
+      <div class="estilo">
+        <p class="t-cuerpo-pequeno">.t-${e}</p>
+        <p class="t-${e}">Trunk liso</p>
+      </div>`).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* =========================================================
+   Bajamar · Estilos de texto
+   Un estilo de texto de Figma = una clase CSS (página 08, "Tipografía").
+   Las fuentes Archivo y Archivo Narrow se cargan desde Google Fonts
+   en el <head> de cada página.
+   Interlineado "Auto" de Figma = line-height: normal.
+   Espaciado de letras en % de Figma = em en CSS (8 % = 0.08em).
+   ========================================================= */
+
+/* ---------- Archivo: títulos y texto corrido ---------- */
+
+.t-display-producto       { font: 800 132px/116px "Archivo", sans-serif; letter-spacing: -0.06em; }
+.t-display-listado        { font: 800 112px/0.92 "Archivo", sans-serif; letter-spacing: 0; }
+.t-display-checkout       { font: 800 88px/0.92 "Archivo", sans-serif; letter-spacing: 0; }
+.t-display-confirmacion   { font: 800 72px/0.96 "Archivo", sans-serif; letter-spacing: 0; }
+
+.t-titulo-panel           { font: 800 34px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-titulo-seccion         { font: 700 28px/normal "Archivo", sans-serif; letter-spacing: 0; }
+
+.t-marca-logotipo-encabezado { font: 800 30px/normal "Archivo", sans-serif; letter-spacing: -0.03em; }
+.t-marca-logotipo-pie        { font: 800 26px/normal "Archivo", sans-serif; letter-spacing: -0.03em; }
+
+.t-precio-producto        { font: 600 30px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-precio-total           { font: 700 26px/normal "Archivo", sans-serif; letter-spacing: 0; }
+
+.t-cuerpo-grande          { font: 400 18px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-cuerpo-descripcion     { font: 400 17px/26px "Archivo", sans-serif; letter-spacing: 0; }
+.t-cuerpo-paso            { font: 400 17px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-cuerpo-campo           { font: 400 16px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-cuerpo-base            { font: 400 15px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-cuerpo-pequeno         { font: 400 14px/normal "Archivo", sans-serif; letter-spacing: 0; }
+
+.t-producto-nombre        { font: 600 17px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-opcion-titulo          { font: 500 16px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-opcion-titulo-elegida  { font: 700 16px/normal "Archivo", sans-serif; letter-spacing: 0; }
+
+.t-boton-principal        { font: 700 18px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-boton-secundario       { font: 700 17px/normal "Archivo", sans-serif; letter-spacing: 0; }
+
+.t-enlace-base            { font: 600 15px/normal "Archivo", sans-serif; letter-spacing: 0; }
+.t-enlace-pequeno         { font: 600 14px/normal "Archivo", sans-serif; letter-spacing: 0; }
+
+/* ---------- Archivo Narrow: etiquetas, menús y tallas (siempre en mayúsculas) ---------- */
+
+.t-etiqueta-campo,
+.t-etiqueta-pequena,
+.t-etiqueta-numero,
+.t-etiqueta-numero-elegido,
+.t-etiqueta-total,
+.t-menu-enlace,
+.t-menu-carrito,
+.t-menu-pie,
+.t-talla-selector,
+.t-talla-tarjeta,
+.t-corte-nombre,
+.t-control-pequeno,
+.t-menu-numero,
+.t-menu-contador,
+.t-talla-selector-elegida,
+.t-etiqueta-detalle,
+.t-etiqueta-grupo,
+.t-etiqueta-campo-de-formulario,
+.t-etiqueta-regla {
+  text-transform: uppercase;
+}
+
+.t-etiqueta-campo             { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-pequena           { font: 500 12px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-numero            { font: 700 12px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-numero-elegido    { font: 700 14px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-total             { font: 700 18px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-menu-enlace                { font: 500 15px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-menu-carrito               { font: 700 15px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-menu-pie                   { font: 600 14px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-talla-selector             { font: 600 20px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.04em; }
+.t-talla-tarjeta              { font: 600 14px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.04em; }
+.t-corte-nombre               { font: 600 18px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-control-pequeno            { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-menu-numero                { font: 400 12px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-menu-contador              { font: 400 15px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-talla-selector-elegida     { font: 700 20px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.04em; }
+.t-etiqueta-detalle           { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-grupo             { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-campo-de-formulario { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-etiqueta-regla             { font: 500 11px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }

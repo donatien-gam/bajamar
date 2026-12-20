@@ -1,0 +1,24 @@
+/* =========================================================
+   Bajamar · Estilos generales
+   Necesita css/tokens.css cargado antes.
+   ========================================================= */
+
+/* ---------- Fondo de página ----------
+   Se usa así: <body class="fondo-pagina">.
+   La foto queda fija mientras la página baja: siempre llena la pantalla,
+   sin cortes ni Carbón abajo, y se ve detrás del vidrio esmerilado.
+   (Decisión de código: en Figma la página termina en Carbón bajo la foto.)
+   La foto ya trae la capa Carbón 60 % y el grano: no se agrega otra capa. */
+
+.fondo-pagina {
+  /* Color de respaldo mientras la foto carga o si no carga. */
+  background-color: var(--color-superficie-pagina);
+}
+
+.fondo-pagina::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/fondo/fondo-agua-oscura.jpg") center top / cover no-repeat;
+}

@@ -1,0 +1,117 @@
+/* =========================================================
+   Bajamar · Tokens
+   Copiados de las variables de Figma.
+   Cada nombre es el "WEB code syntax" de Dev Mode.
+   La colección "Prototipo" no se usa en código.
+   ========================================================= */
+
+:root {
+  /* ---------- Primitivos (23) ----------
+     Valores base. En las pantallas se usan los tokens de Color, no estos. */
+  --prim-concreto-claro: #EDECE8;
+  --prim-concreto-claro-90: rgb(237 236 232 / 90%); /* #EDECE8 al 90 % */
+  --prim-concreto-claro-85: rgb(237 236 232 / 85%); /* #EDECE8 al 85 % */
+  --prim-concreto-claro-70: rgb(237 236 232 / 70%); /* #EDECE8 al 70 % */
+  --prim-concreto-claro-60: rgb(237 236 232 / 60%); /* #EDECE8 al 60 % */
+  --prim-concreto-claro-45: rgb(237 236 232 / 45%); /* #EDECE8 al 45 % */
+  --prim-concreto-claro-30: rgb(237 236 232 / 30%); /* #EDECE8 al 30 % */
+  --prim-concreto-claro-25: rgb(237 236 232 / 25%); /* #EDECE8 al 25 % */
+  --prim-concreto-claro-15: rgb(237 236 232 / 15%); /* #EDECE8 al 15 % */
+  --prim-concreto-claro-10: rgb(237 236 232 / 10%); /* #EDECE8 al 10 % */
+  --prim-carbon: #17191B;
+  --prim-carbon-92: rgb(23 25 27 / 92%); /* #17191B al 92 % */
+  --prim-carbon-85: rgb(23 25 27 / 85%); /* #17191B al 85 % */
+  --prim-carbon-80: rgb(23 25 27 / 80%); /* #17191B al 80 % */
+  --prim-carbon-60: rgb(23 25 27 / 60%); /* #17191B al 60 % */
+  --prim-carbon-55: rgb(23 25 27 / 55%); /* #17191B al 55 % */
+  --prim-carbon-35: rgb(23 25 27 / 35%); /* #17191B al 35 % */
+  --prim-concreto: #A19F99;
+  --prim-azul-alberca: #2F6E8E;
+  --prim-boya: #E0592F;
+  --prim-blanco-12: rgb(255 255 255 / 12%); /* #FFFFFF al 12 % */
+  --prim-carbon-muestra: #2A2D30;
+  --prim-rojo-alerta: #FF6B6B; /* Solo para errores. */
+
+  /* ---------- Color, modo Oscuro (35) ----------
+     Tokens de uso. Cada uno apunta a un primitivo. */
+
+  /* Texto */
+  --color-texto-principal: var(--prim-concreto-claro);
+  --color-texto-secundario: var(--prim-concreto-claro-85);
+  --color-texto-deshabilitado: var(--prim-concreto-claro-60);
+  --color-texto-sobre-claro: var(--prim-carbon);
+  --color-texto-acento: var(--prim-boya);
+
+  /* Superficie */
+  --color-superficie-pagina: var(--prim-carbon);
+  /* La foto img/fondo/fondo-agua-oscura.jpg YA trae esta capa y el grano:
+     no se pone esta capa encima de esa foto. */
+  --color-superficie-capa-sobre-foto: var(--prim-carbon-60);
+  --color-superficie-vidrio-banda: var(--prim-carbon-80);
+  --color-superficie-vidrio-tarjeta: var(--prim-carbon-85);
+  --color-superficie-vidrio-panel: var(--prim-carbon-92); /* Reservado, sin uso todavía. */
+  --color-superficie-campo: var(--prim-carbon-55);
+  --color-superficie-control: var(--prim-carbon-35);
+  --color-superficie-clara: var(--prim-concreto-claro);
+  --color-superficie-hover-sobre-oscuro: var(--prim-concreto-claro-10);
+  --color-superficie-presionado-sobre-oscuro: var(--prim-concreto-claro-25);
+  --color-superficie-presionado-claro: var(--prim-concreto);
+  --color-superficie-deshabilitada: var(--prim-concreto-claro-15);
+
+  /* Borde */
+  --color-borde-fuerte: var(--prim-concreto-claro);
+  --color-borde-casilla: var(--prim-concreto-claro-70);
+  --color-borde-control: var(--prim-concreto-claro-45);
+  --color-borde-linea: var(--prim-concreto-claro-25);
+  --color-borde-sutil: var(--prim-concreto-claro-15);
+  --color-borde-suave: var(--prim-concreto-claro-30); /* Sin uso desde el 17 de diciembre. */
+  --color-borde-vidrio: var(--prim-blanco-12);
+  --color-borde-elegido: var(--prim-boya);
+  --color-borde-error: var(--prim-rojo-alerta);
+
+  /* Acento */
+  --color-acento-boya: var(--prim-boya);
+
+  /* Producto (colores de los trajes, no de la interfaz) */
+  --color-producto-azul-alberca: var(--prim-azul-alberca);
+  --color-producto-carbon: var(--prim-carbon-muestra);
+  --color-producto-concreto: var(--prim-concreto);
+
+  /* Marca */
+  --color-marca-primario: var(--prim-concreto-claro);
+  --color-marca-fondo: var(--prim-carbon);
+  --color-marca-acento: var(--prim-boya);
+  --color-marca-apoyo: var(--prim-concreto);
+
+  /* Estado */
+  --color-estado-error: var(--prim-rojo-alerta);
+
+  /* ---------- Espaciado (18) ---------- */
+  --espacio-2: 2px;
+  --espacio-4: 4px;
+  --espacio-6: 6px;
+  --espacio-8: 8px;
+  --espacio-10: 10px;
+  --espacio-12: 12px;
+  --espacio-14: 14px;
+  --espacio-16: 16px;
+  --espacio-20: 20px;
+  --espacio-24: 24px;
+  --espacio-28: 28px;
+  --espacio-32: 32px;
+  --espacio-36: 36px;
+  --espacio-40: 40px;
+  --espacio-48: 48px;
+  --espacio-56: 56px;
+  --espacio-80: 80px;
+  --espacio-120: 120px;
+
+  /* ---------- Radio (2) ---------- */
+  --radio-recto: 0px;
+  --radio-circulo: 999px;
+
+  /* ---------- Borde (3) ---------- */
+  --grosor-fino: 1px;
+  --grosor-boton: 1.5px;
+  --grosor-elegido: 2px;
+}
