@@ -49,7 +49,7 @@
   --color-superficie-capa-sobre-foto: var(--prim-carbon-60);
   --color-superficie-vidrio-banda: var(--prim-carbon-80);
   --color-superficie-vidrio-tarjeta: var(--prim-carbon-85);
-  --color-superficie-vidrio-panel: var(--prim-carbon-92); /* Reservado, sin uso todavía. */
+  --color-superficie-vidrio-panel: var(--prim-carbon-92); /* Lista del Filtro desplegable. */
   --color-superficie-campo: var(--prim-carbon-55);
   --color-superficie-control: var(--prim-carbon-35);
   --color-superficie-clara: var(--prim-concreto-claro);

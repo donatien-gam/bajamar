@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit · Átomos · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/kit.css">
+
+  <!-- Estilos solo de esta página (los compartidos del kit están en css/kit.css) -->
+  <style>
+    section { margin-top: var(--espacio-80); }
+
+    .fondo-claro {
+      padding: var(--espacio-24);
+      background: var(--color-superficie-clara);
+    }
+    /* Ancho de la Opción en el kit de Figma; en la tienda lo da su contenedor. */
+    .ancho-opcion { width: 412px; }
+    .lista-pasos { margin: 0; padding: 0; }
+    /* La barra ocupa los 1440 px de la página, sin los márgenes del kit. */
+    .ancho-pagina { margin: var(--espacio-24) calc(-1 * var(--espacio-120)) 0; }
+  </style>
+</head>
+<body class="fondo-pagina">
+  <nav class="kit-barra" aria-label="Niveles del kit">
+    <ul>
+      <li><a class="t-menu-enlace" href="kit-tokens.html">Tokens</a></li>
+      <li><a class="t-menu-enlace" href="kit-atomos.html" aria-current="page">Átomos</a></li>
+      <li><a class="t-menu-enlace" href="kit-moleculas.html">Moléculas</a></li>
+      <li><a class="t-menu-enlace" href="kit-organismos.html">Organismos</a></li>
+    </ul>
+  </nav>
+
+  <!-- inert (atributo de HTML): la pieza es solo una muestra de su estado.
+       No recibe clics, hover ni foco. Solo se usa en el kit, no en la tienda. -->
+  <main>
+    <h1 class="t-display-checkout">Átomos</h1>
+    <p class="t-cuerpo-grande nota">Las piezas más chicas del kit. No contienen otros componentes. Cada estado se muestra fijo. Talla, Muestra de color, Vista de galería y Opción son solo muestras y no responden al mouse ni al teclado; los demás controles sí. El hover es siempre un tinte del 10 %, nunca un borde.</p>
+
+    <section aria-labelledby="titulo-boton">
+      <h2 id="titulo-boton" class="t-titulo-seccion">Botón</h2>
+      <p class="t-cuerpo-base nota">Botón de acción. Principal: fondo Concreto claro con la boya naranja; en Hover se oscurece un poco. Secundario: solo borde.</p>
+
+      <h3 class="t-etiqueta-grupo subtitulo">Principal</h3>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Predeterminado</p>
+          <button type="button" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span>Agregar al carrito</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <button type="button" class="boton t-boton-principal" data-estado="hover"><span class="boton-boya" aria-hidden="true"></span>Agregar al carrito</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Presionado</p>
+          <button type="button" class="boton t-boton-principal" data-estado="presionado"><span class="boton-boya" aria-hidden="true"></span>Agregar al carrito</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Deshabilitado</p>
+          <button type="button" class="boton t-boton-principal" disabled><span class="boton-boya" aria-hidden="true"></span>Agregar al carrito</button>
+        </div>
+      </div>
+
+      <h3 class="t-etiqueta-grupo subtitulo">Secundario</h3>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Predeterminado</p>
+          <button type="button" class="boton boton--secundario t-boton-secundario">Agregar al carrito</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <button type="button" class="boton boton--secundario t-boton-secundario" data-estado="hover">Agregar al carrito</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Presionado</p>
+          <button type="button" class="boton boton--secundario t-boton-secundario" data-estado="presionado">Agregar al carrito</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Deshabilitado</p>
+          <button type="button" class="boton boton--secundario t-boton-secundario" disabled>Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-control">
+      <h2 id="titulo-control" class="t-titulo-seccion">Control pequeño</h2>
+      <p class="t-cuerpo-base nota">Filtros y botones chicos del listado y del carrito. Activo = filtro aplicado: borde naranja de 2 px y texto en negrita.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Predeterminado</p>
+          <button type="button" class="control-pequeno t-control-pequeno" aria-pressed="false">Talla ▾</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <button type="button" class="control-pequeno t-control-pequeno" aria-pressed="false" data-estado="hover">Talla ▾</button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Activo</p>
+          <button type="button" class="control-pequeno t-control-pequeno" aria-pressed="true">Talla ▾</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-logotipo">
+      <h2 id="titulo-logotipo" class="t-titulo-seccion">Logotipo</h2>
+      <p class="t-cuerpo-base nota">Logotipo bajamar en minúsculas con la boya naranja al final. Fondo Oscuro para el sitio, Claro para el pie.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Encabezado · Oscuro</p>
+          <span class="logotipo t-marca-logotipo-encabezado">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Encabezado · Claro</p>
+          <div class="fondo-claro">
+            <span class="logotipo logotipo--claro t-marca-logotipo-encabezado">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Pie · Oscuro</p>
+          <span class="logotipo logotipo--pie t-marca-logotipo-pie">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Pie · Claro</p>
+          <div class="fondo-claro">
+            <span class="logotipo logotipo--pie logotipo--claro t-marca-logotipo-pie">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-talla">
+      <h2 id="titulo-talla" class="t-titulo-seccion">Talla</h2>
+      <p class="t-cuerpo-base nota">Botón de talla de la página de producto. Elegida: borde naranja de 2 px y texto en negrita. Agotada: texto atenuado, no se puede elegir.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Disponible</p>
+          <label inert class="talla t-talla-selector"><input type="radio" name="kit-talla-1" autocomplete="off">M</label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <label inert class="talla t-talla-selector" data-estado="hover"><input type="radio" name="kit-talla-2" autocomplete="off">M</label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida</p>
+          <label inert class="talla t-talla-selector"><input type="radio" name="kit-talla-3" autocomplete="off" checked>M</label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Agotada</p>
+          <label inert class="talla t-talla-selector"><input type="radio" name="kit-talla-4" autocomplete="off" disabled>M</label>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-color">
+      <h2 id="titulo-color" class="t-titulo-seccion">Muestra de color</h2>
+      <p class="t-cuerpo-base nota">Muestra de color del producto. Elegida: borde Concreto claro de 2 px y subrayado naranja.</p>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Azul alberca · Predeterminada</p>
+          <label inert class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="kit-color-azul-alberca-1" autocomplete="off" aria-label="Azul alberca"></label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Azul alberca · Hover</p>
+          <label inert class="muestra-de-color muestra-de-color--azul-alberca" data-estado="hover"><input type="radio" name="kit-color-azul-alberca-3" autocomplete="off" aria-label="Azul alberca"></label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Azul alberca · Elegida</p>
+          <label inert class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="kit-color-azul-alberca-2" autocomplete="off" aria-label="Azul alberca" checked></label>
+        </div>
+      </div>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Carbón · Predeterminada</p>
+          <label inert class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="kit-color-carbon-1" autocomplete="off" aria-label="Carbón"></label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Carbón · Hover</p>
+          <label inert class="muestra-de-color muestra-de-color--carbon" data-estado="hover"><input type="radio" name="kit-color-carbon-3" autocomplete="off" aria-label="Carbón"></label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Carbón · Elegida</p>
+          <label inert class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="kit-color-carbon-2" autocomplete="off" aria-label="Carbón" checked></label>
+        </div>
+      </div>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Concreto · Predeterminada</p>
+          <label inert class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="kit-color-concreto-1" autocomplete="off" aria-label="Concreto"></label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Concreto · Hover</p>
+          <label inert class="muestra-de-color muestra-de-color--concreto" data-estado="hover"><input type="radio" name="kit-color-concreto-3" autocomplete="off" aria-label="Concreto"></label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Concreto · Elegida</p>
+          <label inert class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="kit-color-concreto-2" autocomplete="off" aria-label="Concreto" checked></label>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-vista">
+      <h2 id="titulo-vista" class="t-titulo-seccion">Vista de galería</h2>
+      <p class="t-cuerpo-base nota">Una vista de la galería del producto. Elegida: la foto crece de 288 x 520 a 448 x 600, con borde naranja de 2 px; número naranja y nombre en negrita.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Predeterminada</p>
+          <button inert type="button" class="vista" aria-pressed="false">
+            <span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span>
+            <span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></span>
+          </button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <button inert type="button" class="vista" aria-pressed="false" data-estado="hover">
+            <span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span>
+            <span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></span>
+          </button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida</p>
+          <button inert type="button" class="vista" aria-pressed="true">
+            <span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span>
+            <span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-cantidad">
+      <h2 id="titulo-cantidad" class="t-titulo-seccion">Control de cantidad</h2>
+      <p class="t-cuerpo-base nota">No hay cantidad máxima: 1, 2 y 3 son solo ejemplos. En 1, el signo menos se ve atenuado; el signo más nunca se atenúa.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Cantidad 1</p>
+          <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+            <button type="button" aria-label="Restar" disabled>–</button>
+            <output>1</output>
+            <button type="button" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Cantidad 2</p>
+          <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+            <button type="button" aria-label="Restar">–</button>
+            <output>2</output>
+            <button type="button" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Cantidad 3</p>
+          <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+            <button type="button" aria-label="Restar">–</button>
+            <output>3</output>
+            <button type="button" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover en Restar</p>
+          <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+            <button type="button" aria-label="Restar" data-estado="hover">–</button>
+            <output>2</output>
+            <button type="button" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover en Sumar</p>
+          <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+            <button type="button" aria-label="Restar">–</button>
+            <output>2</output>
+            <button type="button" aria-label="Sumar" data-estado="hover">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-casilla">
+      <h2 id="titulo-casilla" class="t-titulo-seccion">Casilla</h2>
+      <p class="t-cuerpo-base nota">Sin marcar: solo el borde. Marcada: borde y cuadro interior naranja, como la opción elegida.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Sin marcar</p>
+          <label class="casilla t-cuerpo-base"><input type="checkbox" autocomplete="off">Quiero recibir novedades por correo</label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <label class="casilla t-cuerpo-base" data-estado="hover"><input type="checkbox" autocomplete="off">Quiero recibir novedades por correo</label>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Marcada</p>
+          <label class="casilla t-cuerpo-base"><input type="checkbox" autocomplete="off" checked>Quiero recibir novedades por correo</label>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-opcion">
+      <h2 id="titulo-opcion" class="t-titulo-seccion">Opción</h2>
+      <p class="t-cuerpo-base nota">Opción de radio en tarjeta, para entrega, punto de entrega y pago. Elegida: borde naranja de 2 px, punto naranja y título en negrita. Hover: tinte Concreto claro al 10 % sobre el fondo; el borde no cambia.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Sin elegir</p>
+          <div class="ancho-opcion">
+            <label inert class="opcion">
+              <input type="radio" name="kit-opcion-1" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <div class="ancho-opcion">
+            <label inert class="opcion" data-estado="hover">
+              <input type="radio" name="kit-opcion-2" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida</p>
+          <div class="ancho-opcion">
+            <label inert class="opcion">
+              <input type="radio" name="kit-opcion-3" autocomplete="off" checked>
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-paso">
+      <h2 id="titulo-paso" class="t-titulo-seccion">Paso</h2>
+      <p class="t-cuerpo-base nota">Un paso de la lista Qué sigue en la confirmación.</p>
+      <div class="estados">
+        <ol class="lista-pasos">
+          <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">1</span><span class="t-cuerpo-paso">Preparamos tu pedido.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-icono">
+      <h2 id="titulo-icono" class="t-titulo-seccion">Ícono de pedido confirmado</h2>
+      <p class="t-cuerpo-base nota">Ícono de la confirmación: círculo con borde naranja y marca de verificación Concreto claro.</p>
+      <div class="estados">
+        <span class="icono-confirmado"><img src="img/iconos/check.svg" alt=""></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-barra">
+      <h2 id="titulo-barra" class="t-titulo-seccion">Barra de confianza</h2>
+      <p class="t-cuerpo-base nota">Franja superior con las tres promesas de la tienda: envío en CDMX, cambios y pago al recibir.</p>
+      <div class="ancho-pagina">
+        <ul class="barra-confianza t-etiqueta-pequena">
+          <li>Envío a domicilio en CDMX</li>
+          <li>Cambios y devoluciones</li>
+          <li>Paga al recibir</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-favicon">
+      <h2 id="titulo-favicon" class="t-titulo-seccion">Favicon</h2>
+      <p class="t-cuerpo-base nota">Ícono de la pestaña del navegador, 32 x 32 px. Se exporta como SVG.</p>
+      <div class="estados">
+        <img src="img/favicon.svg" width="32" height="32" alt="">
+      </div>
+    </section>
+  </main>
+</body>
+</html>

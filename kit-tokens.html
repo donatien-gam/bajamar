@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kit de tokens · bajamar</title>
+  <title>Kit · Tokens · bajamar</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
   <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
@@ -14,27 +14,11 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/texto.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/kit.css">
 
-  <!-- Estilos solo de esta página de muestra (no son parte de la tienda) -->
+  <!-- Estilos solo de esta página (los compartidos del kit están en css/kit.css) -->
   <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--color-texto-principal);
-    }
-
-    main {
-      width: 1440px;
-      margin: 0 auto;
-      padding: var(--espacio-80) var(--espacio-120);
-    }
-
     section { margin-top: var(--espacio-80); }
-
-    h1, h2, p { margin: 0; }
-
-    .nota { color: var(--color-texto-secundario); margin-top: var(--espacio-8); }
 
     /* Muestras de color */
     .rejilla {
@@ -90,6 +74,15 @@
   </style>
 </head>
 <body class="fondo-pagina">
+  <nav class="kit-barra" aria-label="Niveles del kit">
+    <ul>
+      <li><a class="t-menu-enlace" href="kit-tokens.html" aria-current="page">Tokens</a></li>
+      <li><a class="t-menu-enlace" href="kit-atomos.html">Átomos</a></li>
+      <li><a class="t-menu-enlace" href="kit-moleculas.html">Moléculas</a></li>
+      <li><a class="t-menu-enlace" href="kit-organismos.html">Organismos</a></li>
+    </ul>
+  </nav>
+
   <main>
     <h1 class="t-display-checkout">Kit de tokens</h1>
     <p class="t-cuerpo-grande nota">Muestra de css/tokens.css y css/texto.css para comparar con la Tabla de tokens de la página 07 en Figma.</p>

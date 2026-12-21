@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit · Moléculas · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/kit.css">
+  <script src="js/componentes.js" defer></script>
+
+  <!-- Estilos solo de esta página (los compartidos del kit están en css/kit.css) -->
+  <style>
+    section { margin-top: var(--espacio-80); }
+    .bloque { margin-top: var(--espacio-24); }
+    /* Estas moléculas ocupan el ancho de su contenedor: aquí, la columna. */
+    .estado > .selector-talla,
+    .estado > .selector-punto,
+    .estado > .campo { width: 100%; }
+    /* La lista abierta flota sobre lo que sigue: aquí se le deja su lugar. */
+    .alto-filtro { min-height: 330px; }
+    /* El encabezado ocupa los 1440 px de la página, sin los márgenes del kit. */
+    .ancho-pagina { margin: var(--espacio-24) calc(-1 * var(--espacio-120)) 0; }
+  </style>
+</head>
+<body class="fondo-pagina">
+  <nav class="kit-barra" aria-label="Niveles del kit">
+    <ul>
+      <li><a class="t-menu-enlace" href="kit-tokens.html">Tokens</a></li>
+      <li><a class="t-menu-enlace" href="kit-atomos.html">Átomos</a></li>
+      <li><a class="t-menu-enlace" href="kit-moleculas.html" aria-current="page">Moléculas</a></li>
+      <li><a class="t-menu-enlace" href="kit-organismos.html">Organismos</a></li>
+    </ul>
+  </nav>
+
+  <!-- inert (atributo de HTML): la pieza es solo una muestra de su estado.
+       No recibe clics, hover ni foco. Solo se usa en el kit, no en la tienda. -->
+  <main>
+    <h1 class="t-display-checkout">Moléculas</h1>
+    <p class="t-cuerpo-grande nota">Combinan átomos en una pieza con una sola función. Lo que está en "Para probar" responde al mouse y al teclado; los estados son muestras fijas.</p>
+
+    <section aria-labelledby="titulo-filtro">
+      <h2 id="titulo-filtro" class="t-titulo-seccion">Filtro desplegable</h2>
+      <p class="t-cuerpo-base nota">Filtros Talla y Color del listado. Cerrado: solo el botón del filtro. Abierto: el botón con la lista de opciones debajo. Por ahora abre, cierra y marca; todavía no filtra productos.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Talla</p>
+          <div class="filtro">
+            <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="filtro-talla">Talla <span aria-hidden="true">▾</span></button>
+            <div class="filtro-lista" id="filtro-talla" role="group" aria-label="Talla" hidden>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="XS" autocomplete="off">XS</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="S" autocomplete="off">S</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="M" autocomplete="off">M</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="L" autocomplete="off">L</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="XL" autocomplete="off">XL</label>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Color</p>
+          <div class="filtro">
+            <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="filtro-color">Color <span aria-hidden="true">▾</span></button>
+            <div class="filtro-lista" id="filtro-color" role="group" aria-label="Color" hidden>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="azul-alberca" autocomplete="off"><span class="filtro-muestra color--azul-alberca" aria-hidden="true"></span>Azul alberca</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="carbon" autocomplete="off"><span class="filtro-muestra color--carbon" aria-hidden="true"></span>Carbón</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="concreto" autocomplete="off"><span class="filtro-muestra color--concreto" aria-hidden="true"></span>Concreto</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="alto-filtro">
+        <div class="estados estados--columnas">
+          <div class="estado">
+            <p class="t-etiqueta-pequena estado-nombre">Talla · Cerrado</p>
+            <div class="filtro" inert>
+              <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="filtro-1">Talla <span aria-hidden="true">▾</span></button>
+              <div class="filtro-lista" id="filtro-1" role="group" aria-label="Talla" hidden>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="XS" autocomplete="off">XS</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="S" autocomplete="off">S</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="M" autocomplete="off">M</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="L" autocomplete="off">L</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="XL" autocomplete="off">XL</label>
+              </div>
+            </div>
+          </div>
+          <div class="estado">
+            <p class="t-etiqueta-pequena estado-nombre">Talla · Abierto</p>
+            <div class="filtro" inert>
+              <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="true" aria-controls="filtro-2">Talla <span aria-hidden="true">▾</span></button>
+              <div class="filtro-lista" id="filtro-2" role="group" aria-label="Talla">
+                <label class="filtro-opcion casilla"><input type="checkbox" value="XS" autocomplete="off">XS</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="S" autocomplete="off">S</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="M" autocomplete="off">M</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="L" autocomplete="off">L</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="XL" autocomplete="off">XL</label>
+              </div>
+            </div>
+          </div>
+          <div class="estado">
+            <p class="t-etiqueta-pequena estado-nombre">Color · Cerrado</p>
+            <div class="filtro" inert>
+              <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="filtro-3">Color <span aria-hidden="true">▾</span></button>
+              <div class="filtro-lista" id="filtro-3" role="group" aria-label="Color" hidden>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="azul-alberca" autocomplete="off"><span class="filtro-muestra color--azul-alberca" aria-hidden="true"></span>Azul alberca</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="carbon" autocomplete="off"><span class="filtro-muestra color--carbon" aria-hidden="true"></span>Carbón</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="concreto" autocomplete="off"><span class="filtro-muestra color--concreto" aria-hidden="true"></span>Concreto</label>
+              </div>
+            </div>
+          </div>
+          <div class="estado">
+            <p class="t-etiqueta-pequena estado-nombre">Color · Abierto</p>
+            <div class="filtro" inert>
+              <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="true" aria-controls="filtro-4">Color <span aria-hidden="true">▾</span></button>
+              <div class="filtro-lista" id="filtro-4" role="group" aria-label="Color">
+                <label class="filtro-opcion casilla"><input type="checkbox" value="azul-alberca" autocomplete="off"><span class="filtro-muestra color--azul-alberca" aria-hidden="true"></span>Azul alberca</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="carbon" autocomplete="off"><span class="filtro-muestra color--carbon" aria-hidden="true"></span>Carbón</label>
+                <label class="filtro-opcion casilla"><input type="checkbox" value="concreto" autocomplete="off"><span class="filtro-muestra color--concreto" aria-hidden="true"></span>Concreto</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-selector-talla">
+      <h2 id="titulo-selector-talla" class="t-titulo-seccion">Selector de talla</h2>
+      <p class="t-cuerpo-base nota">Al elegir una talla, la otra se suelta. XL va agotada. Guía de tallas es solo texto por ahora. El mensaje de error sale si se intenta continuar sin talla, y se quita al elegir una.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 660px">
+        <div class="selector-talla" role="radiogroup" aria-label="Talla" aria-invalid="true" aria-describedby="talla-prueba-error">
+          <div class="selector-talla-cabeza">
+            <span class="t-etiqueta-campo">Talla</span>
+            <span class="t-enlace-base">Guía de tallas</span>
+          </div>
+          <div class="selector-talla-tallas">
+            <label class="talla t-talla-selector"><input type="radio" name="talla-prueba" value="S" autocomplete="off">S</label>
+            <label class="talla t-talla-selector"><input type="radio" name="talla-prueba" value="M" autocomplete="off">M</label>
+            <label class="talla t-talla-selector"><input type="radio" name="talla-prueba" value="L" autocomplete="off">L</label>
+            <label class="talla t-talla-selector"><input type="radio" name="talla-prueba" value="XL" autocomplete="off" disabled>XL</label>
+          </div>
+          <p class="mensaje-error t-opcion-titulo" id="talla-prueba-error">Elige una talla para continuar</p>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas" style="--columna: 580px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Ninguna</p>
+          <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
+            <div class="selector-talla-cabeza">
+              <span class="t-etiqueta-campo">Talla</span>
+              <span class="t-enlace-base">Guía de tallas</span>
+            </div>
+            <div class="selector-talla-tallas">
+              <label class="talla t-talla-selector"><input type="radio" name="talla-1" value="S" autocomplete="off">S</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-1" value="M" autocomplete="off">M</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-1" value="L" autocomplete="off">L</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-1" value="XL" autocomplete="off" disabled>XL</label>
+            </div>
+            <p class="mensaje-error t-opcion-titulo" id="talla-1-error">Elige una talla para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Ninguna · Error</p>
+          <div class="selector-talla" role="radiogroup" aria-label="Talla" aria-invalid="true" aria-describedby="talla-2-error" inert>
+            <div class="selector-talla-cabeza">
+              <span class="t-etiqueta-campo">Talla</span>
+              <span class="t-enlace-base">Guía de tallas</span>
+            </div>
+            <div class="selector-talla-tallas">
+              <label class="talla t-talla-selector"><input type="radio" name="talla-2" value="S" autocomplete="off">S</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-2" value="M" autocomplete="off">M</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-2" value="L" autocomplete="off">L</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-2" value="XL" autocomplete="off" disabled>XL</label>
+            </div>
+            <p class="mensaje-error t-opcion-titulo" id="talla-2-error">Elige una talla para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida S</p>
+          <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
+            <div class="selector-talla-cabeza">
+              <span class="t-etiqueta-campo">Talla</span>
+              <span class="t-enlace-base">Guía de tallas</span>
+            </div>
+            <div class="selector-talla-tallas">
+              <label class="talla t-talla-selector"><input type="radio" name="talla-3" value="S" autocomplete="off" checked>S</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-3" value="M" autocomplete="off">M</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-3" value="L" autocomplete="off">L</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-3" value="XL" autocomplete="off" disabled>XL</label>
+            </div>
+            <p class="mensaje-error t-opcion-titulo" id="talla-3-error">Elige una talla para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida M</p>
+          <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
+            <div class="selector-talla-cabeza">
+              <span class="t-etiqueta-campo">Talla</span>
+              <span class="t-enlace-base">Guía de tallas</span>
+            </div>
+            <div class="selector-talla-tallas">
+              <label class="talla t-talla-selector"><input type="radio" name="talla-4" value="S" autocomplete="off">S</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-4" value="M" autocomplete="off" checked>M</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-4" value="L" autocomplete="off">L</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-4" value="XL" autocomplete="off" disabled>XL</label>
+            </div>
+            <p class="mensaje-error t-opcion-titulo" id="talla-4-error">Elige una talla para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida L</p>
+          <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
+            <div class="selector-talla-cabeza">
+              <span class="t-etiqueta-campo">Talla</span>
+              <span class="t-enlace-base">Guía de tallas</span>
+            </div>
+            <div class="selector-talla-tallas">
+              <label class="talla t-talla-selector"><input type="radio" name="talla-5" value="S" autocomplete="off">S</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-5" value="M" autocomplete="off">M</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-5" value="L" autocomplete="off" checked>L</label>
+              <label class="talla t-talla-selector"><input type="radio" name="talla-5" value="XL" autocomplete="off" disabled>XL</label>
+            </div>
+            <p class="mensaje-error t-opcion-titulo" id="talla-5-error">Elige una talla para continuar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-selector-color">
+      <h2 id="titulo-selector-color" class="t-titulo-seccion">Selector de color</h2>
+      <p class="t-cuerpo-base nota">La muestra elegida lleva su borde y el nombre del color cambia.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 196px">
+        <div class="selector-color" role="radiogroup" aria-label="Color">
+          <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Azul alberca</span></p>
+          <div class="selector-color-muestras">
+            <label class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="color-prueba" value="azul-alberca" autocomplete="off" aria-label="Azul alberca" checked></label>
+            <label class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="color-prueba" value="carbon" autocomplete="off" aria-label="Carbón"></label>
+            <label class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="color-prueba" value="concreto" autocomplete="off" aria-label="Concreto"></label>
+          </div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Azul alberca</p>
+          <div class="selector-color" role="radiogroup" aria-label="Color" inert>
+            <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Azul alberca</span></p>
+            <div class="selector-color-muestras">
+              <label class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="color-1" value="azul-alberca" autocomplete="off" aria-label="Azul alberca" checked></label>
+              <label class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="color-1" value="carbon" autocomplete="off" aria-label="Carbón"></label>
+              <label class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="color-1" value="concreto" autocomplete="off" aria-label="Concreto"></label>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Carbón</p>
+          <div class="selector-color" role="radiogroup" aria-label="Color" inert>
+            <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Carbón</span></p>
+            <div class="selector-color-muestras">
+              <label class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="color-2" value="azul-alberca" autocomplete="off" aria-label="Azul alberca"></label>
+              <label class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="color-2" value="carbon" autocomplete="off" aria-label="Carbón" checked></label>
+              <label class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="color-2" value="concreto" autocomplete="off" aria-label="Concreto"></label>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Concreto</p>
+          <div class="selector-color" role="radiogroup" aria-label="Color" inert>
+            <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Concreto</span></p>
+            <div class="selector-color-muestras">
+              <label class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="color-3" value="azul-alberca" autocomplete="off" aria-label="Azul alberca"></label>
+              <label class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="color-3" value="carbon" autocomplete="off" aria-label="Carbón"></label>
+              <label class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="color-3" value="concreto" autocomplete="off" aria-label="Concreto" checked></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-linea">
+      <h2 id="titulo-linea" class="t-titulo-seccion">Línea del carrito</h2>
+      <p class="t-cuerpo-base nota">Producto dentro del carrito: foto, nombre, talla y color, precio, Control de cantidad y Eliminar. Sumar, restar y eliminar se programan con el carrito.</p>
+      <div class="bloque" style="width: 396px">
+        <article class="linea-carrito">
+          <img class="linea-carrito-foto" src="img/productos/trunk-liso.webp" alt="">
+          <div class="linea-carrito-datos">
+            <div class="linea-carrito-cabeza t-producto-nombre">
+              <p>Trunk liso</p>
+              <p><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+            <p class="linea-carrito-detalle t-etiqueta-detalle">Talla M · Azul</p>
+            <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+              <button type="button" aria-label="Restar" disabled>–</button>
+              <output>1</output>
+              <button type="button" aria-label="Sumar">+</button>
+            </div>
+            <button type="button" class="enlace-texto t-enlace-pequeno">Eliminar<span class="solo-lector"> Trunk liso</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-campo">
+      <h2 id="titulo-campo" class="t-titulo-seccion">Campo de formulario</h2>
+      <p class="t-cuerpo-base nota">Campo del checkout. Vacío: texto de ejemplo. Lleno: con el dato escrito. Foco: borde Concreto claro de 2 px. Error: borde rojo de 2 px y mensaje con punto rojo.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="estados estados--columnas" style="--columna: 412px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Normal</p>
+          <div class="campo">
+            <label class="t-etiqueta-campo-de-formulario" for="campo-prueba">Correo</label>
+            <input class="t-cuerpo-campo" id="campo-prueba" type="email" placeholder="tu@correo.com" autocomplete="off">
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Con error</p>
+          <div class="campo">
+            <label class="t-etiqueta-campo-de-formulario" for="campo-prueba-2">Correo</label>
+            <input class="t-cuerpo-campo" id="campo-prueba-2" type="email" placeholder="tu@correo.com" autocomplete="off" value="diego.salinas@correo.com" aria-invalid="true" aria-describedby="campo-prueba-2-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-prueba-2-error">Correo inválido</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas" style="--columna: 412px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Vacío</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-1">Correo</label>
+            <input class="t-cuerpo-campo" id="campo-1" type="email" placeholder="tu@correo.com" autocomplete="off">
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Lleno</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-2">Correo</label>
+            <input class="t-cuerpo-campo" id="campo-2" type="email" placeholder="tu@correo.com" autocomplete="off" value="diego.salinas@correo.com">
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Foco</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-3">Correo</label>
+            <input class="t-cuerpo-campo" id="campo-3" type="email" placeholder="tu@correo.com" autocomplete="off" value="diego.salinas@correo.com" data-estado="foco">
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Error</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-4">Correo</label>
+            <input class="t-cuerpo-campo" id="campo-4" type="email" placeholder="tu@correo.com" autocomplete="off" value="diego.salinas@correo.com" aria-invalid="true" aria-describedby="campo-4-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-4-error">Correo inválido</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-punto">
+      <h2 id="titulo-punto" class="t-titulo-seccion">Selector de punto de entrega</h2>
+      <p class="t-cuerpo-base nota">Al elegir un punto, el otro se suelta. En la tienda mide 840 px de ancho; las muestras fijas van más angostas para compararlas lado a lado.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 840px">
+        <div class="selector-punto" role="radiogroup" aria-label="Punto de entrega">
+          <label class="opcion">
+            <input type="radio" name="punto-prueba" value="norte" autocomplete="off" checked>
+            <span class="opcion-textos">
+              <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+              <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+            </span>
+          </label>
+          <label class="opcion">
+            <input type="radio" name="punto-prueba" value="centro" autocomplete="off">
+            <span class="opcion-textos">
+              <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+              <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+            </span>
+          </label>
+          <label class="opcion">
+            <input type="radio" name="punto-prueba" value="sur" autocomplete="off">
+            <span class="opcion-textos">
+              <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+              <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas" style="--columna: 373px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegido Norte</p>
+          <div class="selector-punto" role="radiogroup" aria-label="Punto de entrega" inert>
+            <label class="opcion">
+              <input type="radio" name="punto-1" value="norte" autocomplete="off" checked>
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="punto-1" value="centro" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="punto-1" value="sur" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegido Centro</p>
+          <div class="selector-punto" role="radiogroup" aria-label="Punto de entrega" inert>
+            <label class="opcion">
+              <input type="radio" name="punto-2" value="norte" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="punto-2" value="centro" autocomplete="off" checked>
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="punto-2" value="sur" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegido Sur</p>
+          <div class="selector-punto" role="radiogroup" aria-label="Punto de entrega" inert>
+            <label class="opcion">
+              <input type="radio" name="punto-3" value="norte" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="punto-3" value="centro" autocomplete="off">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="punto-3" value="sur" autocomplete="off" checked>
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-producto">
+      <h2 id="titulo-producto" class="t-titulo-seccion">Tarjeta de producto</h2>
+      <p class="t-cuerpo-base nota">Tarjeta del listado. Hover: tinte Concreto claro al 10 % sobre la foto. Agotado: foto al 55 %, sin enlace, sin hover y sin foco con teclado. Una talla agotada va tachada. Disponible responde al mouse y al teclado; Hover es una muestra fija.</p>
+      <div class="estados estados--columnas" style="--columna: 328px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Disponible</p>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#titulo-producto">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+              <ul class="tarjeta-producto-colores" aria-label="Colores">
+                <li class="color--azul-alberca"><span class="solo-lector">Azul alberca</span></li>
+                <li class="color--carbon"><span class="solo-lector">Carbón</span></li>
+                <li class="color--concreto"><span class="solo-lector">Concreto</span></li>
+              </ul>
+              <ul class="tarjeta-producto-tallas t-talla-tarjeta" aria-label="Tallas">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+                <li><s>XL</s><span class="solo-lector"> agotada</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <article class="tarjeta-producto" data-estado="hover" inert>
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#titulo-producto">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+              <ul class="tarjeta-producto-colores" aria-label="Colores">
+                <li class="color--azul-alberca"><span class="solo-lector">Azul alberca</span></li>
+                <li class="color--carbon"><span class="solo-lector">Carbón</span></li>
+                <li class="color--concreto"><span class="solo-lector">Concreto</span></li>
+              </ul>
+              <ul class="tarjeta-producto-tallas t-talla-tarjeta" aria-label="Tallas">
+                <li>XS</li>
+                <li>S</li>
+                <li>M</li>
+                <li>L</li>
+                <li><s>XL</s><span class="solo-lector"> agotada</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Agotado</p>
+          <article class="tarjeta-producto tarjeta-producto--agotado">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre">Trunk liso<span class="solo-lector"> (agotado)</span></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+              <ul class="tarjeta-producto-colores" aria-label="Colores">
+                <li class="color--azul-alberca"><span class="solo-lector">Azul alberca</span></li>
+                <li class="color--carbon"><span class="solo-lector">Carbón</span></li>
+                <li class="color--concreto"><span class="solo-lector">Concreto</span></li>
+              </ul>
+              <ul class="tarjeta-producto-tallas t-talla-tarjeta" aria-label="Tallas">
+                <li><s>XS</s><span class="solo-lector"> agotada</span></li>
+                <li><s>S</s><span class="solo-lector"> agotada</span></li>
+                <li><s>M</s><span class="solo-lector"> agotada</span></li>
+                <li><s>L</s><span class="solo-lector"> agotada</span></li>
+                <li><s>XL</s><span class="solo-lector"> agotada</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-corte">
+      <h2 id="titulo-corte" class="t-titulo-seccion">Tarjeta de corte</h2>
+      <p class="t-cuerpo-base nota">Entrada por corte en el listado (Brief, Trunk, Short). Hover: tinte Concreto claro al 10 % sobre la foto. Elegida: borde naranja de 2 px, número naranja y nombre en negrita. La primera responde al mouse y al teclado; las otras son muestras fijas.</p>
+      <div class="estados estados--columnas" style="--columna: 443px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Predeterminada</p>
+          <button type="button" class="tarjeta-corte" aria-pressed="false">
+            <span class="tarjeta-corte-foto"><img src="img/cortes/corte-trunk.webp" alt=""></span>
+            <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">02</span><span class="tarjeta-corte-nombre t-corte-nombre">Trunk</span></span>
+          </button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <button type="button" class="tarjeta-corte" aria-pressed="false" data-estado="hover" inert>
+            <span class="tarjeta-corte-foto"><img src="img/cortes/corte-trunk.webp" alt=""></span>
+            <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">02</span><span class="tarjeta-corte-nombre t-corte-nombre">Trunk</span></span>
+          </button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida</p>
+          <button type="button" class="tarjeta-corte" aria-pressed="true" inert>
+            <span class="tarjeta-corte-foto"><img src="img/cortes/corte-trunk.webp" alt=""></span>
+            <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">02</span><span class="tarjeta-corte-nombre t-corte-nombre">Trunk</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-totales">
+      <h2 id="titulo-totales" class="t-titulo-seccion">Totales del carrito</h2>
+      <p class="t-cuerpo-base nota">Totales del panel del carrito: subtotal, envío y total. El envío se suma en el checkout.</p>
+      <div class="bloque" style="width: 395px">
+        <div class="totales">
+          <dl>
+            <div class="t-cuerpo-base"><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+            <div class="t-cuerpo-base"><dt>Envío</dt><dd>Gratis al recoger o $100 a domicilio</dd></div>
+            <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total"><span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+          </dl>
+          <p class="t-cuerpo-pequeno">Eliges cómo recibirlo en el checkout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-encabezado-checkout">
+      <h2 id="titulo-encabezado-checkout" class="t-titulo-seccion">Encabezado del checkout</h2>
+      <p class="t-cuerpo-base nota">Encabezado reducido del checkout: logotipo y el enlace Volver al carrito. Sin menú, para que la persona no salga del pago.</p>
+      <div class="ancho-pagina">
+        <header class="encabezado-checkout">
+          <span class="logotipo t-marca-logotipo-encabezado">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+          <a class="enlace-texto enlace-texto--sin-subrayado t-menu-carrito" href="#titulo-encabezado-checkout">Volver al carrito</a>
+        </header>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-que-sigue">
+      <h2 id="titulo-que-sigue" class="t-titulo-seccion">Qué sigue</h2>
+      <p class="t-cuerpo-base nota">Lista de pasos después de pagar, en vidrio esmerilado. Usa el átomo Paso.</p>
+      <div class="bloque" style="width: 720px">
+        <div class="que-sigue">
+          <h3 class="t-titulo-seccion">Qué sigue</h3>
+          <ol>
+            <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">1</span><span class="t-cuerpo-paso">Preparamos tu pedido.</span></li>
+            <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">2</span><span class="t-cuerpo-paso">Lo recoges en Metro Bellas Artes el sábado 19 de diciembre, de 11:00 a 14:00.</span></li>
+            <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">3</span><span class="t-cuerpo-paso">Pagas el total al recibirlo.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-detalle">
+      <h2 id="titulo-detalle" class="t-titulo-seccion">Detalle del pedido</h2>
+      <p class="t-cuerpo-base nota">Detalle al final de la confirmación: entrega, forma de pago y total.</p>
+      <div class="bloque" style="width: 720px">
+        <dl class="detalle-pedido">
+          <div><dt class="t-etiqueta-detalle">Entrega</dt><dd class="t-cuerpo-campo">Metro Bellas Artes, Líneas 2 y 8 · Centro Histórico</dd></div>
+          <div><dt class="t-etiqueta-detalle">Pago</dt><dd class="t-cuerpo-campo">Al recibir · <span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+          <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total"><span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

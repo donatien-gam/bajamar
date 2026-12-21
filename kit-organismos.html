@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit · Organismos · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/kit.css">
+  <script src="js/componentes.js" defer></script>
+
+  <!-- Estilos solo de esta página (los compartidos del kit están en css/kit.css) -->
+  <style>
+    section { margin-top: var(--espacio-80); }
+    .bloque { margin-top: var(--espacio-24); }
+    /* Los organismos ocupan su ancho de Figma: aquí, la columna o la página. */
+    .estado > .selector-forma { width: 100%; }
+    /* Los organismos de 1440 px ocupan toda la página, sin los márgenes del kit. */
+    .ancho-pagina { margin: var(--espacio-24) calc(-1 * var(--espacio-120)) 0; }
+    .ancho-pagina--galeria { padding: 0 var(--espacio-40); }
+    .ancho-pagina--galeria .estado-nombre { margin-bottom: var(--espacio-12); }
+    .kit-margen { padding: 0 var(--espacio-40); }
+    /* Recuadro con su propio scroll, para probar la Cabecera fija sin tapar la barra del kit. */
+    .ventana {
+      height: 560px;
+      overflow-y: auto;
+      border-block: var(--grosor-fino) solid var(--color-borde-vidrio);
+    }
+    .ventana-relleno {
+      display: grid;
+      grid-template-columns: repeat(4, 328px);
+      justify-content: space-between;
+      row-gap: var(--espacio-40);
+      padding: var(--espacio-40);
+    }
+    /* Checkout armado: formulario de 840 px, 80 px de separación y resumen de 440 px. */
+    .kit-checkout {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--espacio-80);
+      padding: 0 var(--espacio-40);
+    }
+    .kit-checkout-formulario {
+      display: flex;
+      flex-direction: column;
+      gap: var(--espacio-48);
+      width: 840px;
+    }
+    /* El resumen queda fijo justo debajo de la barra del kit (60 px). */
+    .kit-checkout .resumen { --resumen-arriba: calc(60px + var(--espacio-24)); }
+  </style>
+</head>
+<body class="fondo-pagina">
+  <nav class="kit-barra" aria-label="Niveles del kit">
+    <ul>
+      <li><a class="t-menu-enlace" href="kit-tokens.html">Tokens</a></li>
+      <li><a class="t-menu-enlace" href="kit-atomos.html">Átomos</a></li>
+      <li><a class="t-menu-enlace" href="kit-moleculas.html">Moléculas</a></li>
+      <li><a class="t-menu-enlace" href="kit-organismos.html" aria-current="page">Organismos</a></li>
+    </ul>
+  </nav>
+
+  <!-- inert (atributo de HTML): la pieza es solo una muestra de su estado.
+       No recibe clics, hover ni foco. Solo se usa en el kit, no en la tienda.
+       Enlaces con href="#": su destino es [PENDIENTE] hasta tener las pantallas. -->
+  <main>
+    <h1 class="t-display-checkout">Organismos</h1>
+    <p class="t-cuerpo-grande nota">Secciones completas de las pantallas, hechas con los átomos y las moléculas aprobados. Lo que está en "Para probar" responde al mouse y al teclado; los estados son muestras fijas.</p>
+
+    <section aria-labelledby="titulo-encabezado">
+      <h2 id="titulo-encabezado" class="t-titulo-seccion">Encabezado del sitio</h2>
+      <p class="t-cuerpo-base nota">Encabezado de todas las páginas: logotipo, menú por corte y Carrito con contador. Sección activa: el número del corte va en negrita sobre un chip naranja con un borde Carbón de 1 px (aria-current="page" en el enlace). Hover: el tinte de los enlaces de texto. Para probar: Carrito abre el panel del carrito.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="ancho-pagina">
+        <header class="encabezado-sitio">
+          <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+          <nav aria-label="Menú">
+            <ul class="encabezado-menu">
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#" aria-current="page"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado" aria-expanded="false" aria-controls="panel-carrito"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[1]</span><span class="solo-lector">, 1 producto</span></button>
+        </header>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="ancho-pagina" inert>
+        <p class="t-etiqueta-pequena estado-nombre kit-margen">Sección activa: Ninguna</p>
+        <header class="encabezado-sitio">
+          <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+          <nav aria-label="Menú">
+            <ul class="encabezado-menu">
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+        </header>
+      </div>
+      <div class="ancho-pagina" inert>
+        <p class="t-etiqueta-pequena estado-nombre kit-margen">Sección activa: Brief</p>
+        <header class="encabezado-sitio">
+          <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+          <nav aria-label="Menú">
+            <ul class="encabezado-menu">
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#" aria-current="page"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+        </header>
+      </div>
+      <div class="ancho-pagina" inert>
+        <p class="t-etiqueta-pequena estado-nombre kit-margen">Sección activa: Trunk</p>
+        <header class="encabezado-sitio">
+          <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+          <nav aria-label="Menú">
+            <ul class="encabezado-menu">
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#" aria-current="page"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+        </header>
+      </div>
+      <div class="ancho-pagina" inert>
+        <p class="t-etiqueta-pequena estado-nombre kit-margen">Sección activa: Short</p>
+        <header class="encabezado-sitio">
+          <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+          <nav aria-label="Menú">
+            <ul class="encabezado-menu">
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#" aria-current="page"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+        </header>
+      </div>
+      <div class="ancho-pagina" inert>
+        <p class="t-etiqueta-pequena estado-nombre kit-margen">Sección activa: Accesorios</p>
+        <header class="encabezado-sitio">
+          <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+          <nav aria-label="Menú">
+            <ul class="encabezado-menu">
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+            <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#" aria-current="page"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+            </ul>
+          </nav>
+          <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+        </header>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-cabecera">
+      <h2 id="titulo-cabecera" class="t-titulo-seccion">Cabecera fija</h2>
+      <p class="t-cuerpo-base nota">Barra de confianza y Encabezado del sitio juntos, sobre el vidrio de la banda (Carbón al 80 % con desenfoque de 32 px). Queda fija arriba al bajar (position: sticky). Para probar: baja dentro del recuadro; las tarjetas solo son relleno. Al pasar las fotos claras por debajo, el chip naranja de Trunk se distingue por su borde Carbón.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="ancho-pagina ventana">
+        <div class="cabecera-fija">
+          <ul class="barra-confianza t-etiqueta-pequena">
+            <li>Envío a domicilio en CDMX</li>
+            <li>Cambios y devoluciones</li>
+            <li>Paga al recibir</li>
+          </ul>
+          <header class="encabezado-sitio">
+            <a class="logotipo t-marca-logotipo-encabezado" href="#">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+            <nav aria-label="Menú">
+              <ul class="encabezado-menu">
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#" aria-current="page"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+              </ul>
+            </nav>
+            <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado" aria-expanded="false" aria-controls="panel-carrito"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[1]</span><span class="solo-lector">, 1 producto</span></button>
+          </header>
+        </div>
+        <div class="ventana-relleno" inert>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+          <article class="tarjeta-producto">
+            <div class="tarjeta-producto-foto"><img src="img/productos/trunk-liso.webp" alt=""></div>
+            <div class="tarjeta-producto-datos">
+              <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="#">Trunk liso</a></h3>
+              <p class="t-cuerpo-base"><span class="monto"><span>$</span><span>549</span></span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-pie">
+      <h2 id="titulo-pie" class="t-titulo-seccion">Pie</h2>
+      <p class="t-cuerpo-base nota">Pie claro con los textos de ayuda y el logotipo. Envíos, Cambios y devoluciones, Guía de tallas y Contacto son solo texto: no se pueden tocar, como Guía de tallas en el Selector de talla.</p>
+      <div class="ancho-pagina">
+        <footer class="pie">
+          <ul class="pie-ayuda t-menu-pie">
+            <li>Envíos</li>
+            <li>Cambios y devoluciones</li>
+            <li>Guía de tallas</li>
+            <li>Contacto</li>
+          </ul>
+          <span class="logotipo logotipo--pie logotipo--claro t-marca-logotipo-pie">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+        </footer>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-galeria">
+      <h2 id="titulo-galeria" class="t-titulo-seccion">Galería del producto</h2>
+      <p class="t-cuerpo-base nota">Un clic en una vista la elige: crece a 448 × 600, las demás se recorren y la boya de la Línea de marea se mueve debajo de ella, con una transición suave. El color lo cambian las muestras del Selector de color. Para probar: elige un color y una vista, con el mouse o con el teclado.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque">
+        <div class="selector-color" role="radiogroup" aria-label="Color" data-galeria="galeria-prueba">
+          <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Azul alberca</span></p>
+          <div class="selector-color-muestras">
+            <label class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="color-galeria" value="azul-alberca" data-foto="azul" autocomplete="off" aria-label="Azul alberca" checked></label>
+            <label class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="color-galeria" value="carbon" data-foto="carbon" autocomplete="off" aria-label="Carbón"></label>
+            <label class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="color-galeria" value="concreto" data-foto="concreto" autocomplete="off" aria-label="Concreto"></label>
+          </div>
+        </div>
+      </div>
+      <div class="ancho-pagina ancho-pagina--galeria">
+        <div class="galeria" id="galeria-prueba" data-producto="trunk-liso" style="--elegida: 0">
+          <div class="galeria-fotos" role="group" aria-label="Vistas del producto">
+            <button type="button" class="vista" aria-pressed="true"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt="" data-foto="01-solo"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">02</span><span class="vista-nombre t-etiqueta-pequena">Puesto</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-02-puesto.webp" alt="" data-foto="02-puesto"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">03</span><span class="vista-nombre t-etiqueta-pequena">Tela de cerca</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-03-tela.webp" alt="" data-foto="03-tela"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">04</span><span class="vista-nombre t-etiqueta-pequena">Espalda</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-04-espalda.webp" alt="" data-foto="04-espalda"></span></button>
+          </div>
+          <div class="galeria-marea" aria-hidden="true"><span class="galeria-boya"></span><span class="galeria-marea-texto t-etiqueta-regla">Vista elegida</span></div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="ancho-pagina ancho-pagina--galeria">
+        <p class="t-etiqueta-pequena estado-nombre">Azul alberca · Elegida 01</p>
+        <div class="galeria" data-producto="trunk-liso" style="--elegida: 0" inert>
+          <div class="galeria-fotos" role="group" aria-label="Vistas del producto">
+            <button type="button" class="vista" aria-pressed="true"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt="" data-foto="01-solo"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">02</span><span class="vista-nombre t-etiqueta-pequena">Puesto</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-02-puesto.webp" alt="" data-foto="02-puesto"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">03</span><span class="vista-nombre t-etiqueta-pequena">Tela de cerca</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-03-tela.webp" alt="" data-foto="03-tela"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">04</span><span class="vista-nombre t-etiqueta-pequena">Espalda</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-04-espalda.webp" alt="" data-foto="04-espalda"></span></button>
+          </div>
+          <div class="galeria-marea" aria-hidden="true"><span class="galeria-boya"></span><span class="galeria-marea-texto t-etiqueta-regla">Vista elegida</span></div>
+        </div>
+      </div>
+      <div class="ancho-pagina ancho-pagina--galeria">
+        <p class="t-etiqueta-pequena estado-nombre">Carbón · Elegida 02</p>
+        <div class="galeria" data-producto="trunk-liso" style="--elegida: 1" inert>
+          <div class="galeria-fotos" role="group" aria-label="Vistas del producto">
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-carbon-01-solo.webp" alt="" data-foto="01-solo"></span></button>
+            <button type="button" class="vista" aria-pressed="true"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">02</span><span class="vista-nombre t-etiqueta-pequena">Puesto</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-carbon-02-puesto.webp" alt="" data-foto="02-puesto"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">03</span><span class="vista-nombre t-etiqueta-pequena">Tela de cerca</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-carbon-03-tela.webp" alt="" data-foto="03-tela"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">04</span><span class="vista-nombre t-etiqueta-pequena">Espalda</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-carbon-04-espalda.webp" alt="" data-foto="04-espalda"></span></button>
+          </div>
+          <div class="galeria-marea" aria-hidden="true"><span class="galeria-boya"></span><span class="galeria-marea-texto t-etiqueta-regla">Vista elegida</span></div>
+        </div>
+      </div>
+      <div class="ancho-pagina ancho-pagina--galeria">
+        <p class="t-etiqueta-pequena estado-nombre">Concreto · Elegida 03</p>
+        <div class="galeria" data-producto="trunk-liso" style="--elegida: 2" inert>
+          <div class="galeria-fotos" role="group" aria-label="Vistas del producto">
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-concreto-01-solo.webp" alt="" data-foto="01-solo"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">02</span><span class="vista-nombre t-etiqueta-pequena">Puesto</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-concreto-02-puesto.webp" alt="" data-foto="02-puesto"></span></button>
+            <button type="button" class="vista" aria-pressed="true"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">03</span><span class="vista-nombre t-etiqueta-pequena">Tela de cerca</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-concreto-03-tela.webp" alt="" data-foto="03-tela"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">04</span><span class="vista-nombre t-etiqueta-pequena">Espalda</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-concreto-04-espalda.webp" alt="" data-foto="04-espalda"></span></button>
+          </div>
+          <div class="galeria-marea" aria-hidden="true"><span class="galeria-boya"></span><span class="galeria-marea-texto t-etiqueta-regla">Vista elegida</span></div>
+        </div>
+      </div>
+      <div class="ancho-pagina ancho-pagina--galeria">
+        <p class="t-etiqueta-pequena estado-nombre">Azul alberca · Elegida 04</p>
+        <div class="galeria" data-producto="trunk-liso" style="--elegida: 3" inert>
+          <div class="galeria-fotos" role="group" aria-label="Vistas del producto">
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt="" data-foto="01-solo"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">02</span><span class="vista-nombre t-etiqueta-pequena">Puesto</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-02-puesto.webp" alt="" data-foto="02-puesto"></span></button>
+            <button type="button" class="vista" aria-pressed="false"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">03</span><span class="vista-nombre t-etiqueta-pequena">Tela de cerca</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-03-tela.webp" alt="" data-foto="03-tela"></span></button>
+            <button type="button" class="vista" aria-pressed="true"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">04</span><span class="vista-nombre t-etiqueta-pequena">Espalda</span></span><span class="vista-foto"><img src="img/galeria/trunk-liso-azul-04-espalda.webp" alt="" data-foto="04-espalda"></span></button>
+          </div>
+          <div class="galeria-marea" aria-hidden="true"><span class="galeria-boya"></span><span class="galeria-marea-texto t-etiqueta-regla">Vista elegida</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-entrega">
+      <h2 id="titulo-entrega" class="t-titulo-seccion">Selector de entrega</h2>
+      <p class="t-cuerpo-base nota">Envío a domicilio muestra los campos de dirección y la fecha de llegada (3 días después de hoy, calculada con JavaScript); Recoger en un punto muestra la lista de puntos y los campos de día y horario, con un fundido corto. Al elegir una forma, la otra se suelta (clic o flechas). Error: los campos obligatorios vacíos con el mensaje "Completa este campo para continuar". Referencias es opcional.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 840px">
+        <div class="selector-forma">
+          <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+            <label class="opcion">
+              <input type="radio" name="entrega-prueba-entrega" value="domicilio" autocomplete="off" data-entrega="domicilio" data-panel="entrega-prueba-domicilio" checked>
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Envío a domicilio</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Llega el <span data-llega>viernes 18 de diciembre</span> · $100</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="entrega-prueba-entrega" value="punto" autocomplete="off" data-entrega="punto" data-panel="entrega-prueba-punto">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+              </span>
+            </label>
+          </div>
+          <div class="selector-forma-panel" id="entrega-prueba-domicilio">
+            <div class="campo">
+              <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-calle">Calle y número</label>
+              <input class="t-cuerpo-campo" id="entrega-prueba-calle" type="text" placeholder="Calle 00" required autocomplete="address-line1">
+              <p class="mensaje-error t-cuerpo-pequeno" id="entrega-prueba-calle-error">Completa este campo para continuar</p>
+            </div>
+            <div class="fila-campos">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-colonia">Colonia</label>
+                <input class="t-cuerpo-campo" id="entrega-prueba-colonia" type="text" placeholder="Colonia" required autocomplete="address-level3">
+                <p class="mensaje-error t-cuerpo-pequeno" id="entrega-prueba-colonia-error">Completa este campo para continuar</p>
+              </div>
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-cp">Código postal</label>
+                <input class="t-cuerpo-campo" id="entrega-prueba-cp" type="text" placeholder="00000" required inputmode="numeric" autocomplete="postal-code">
+                <p class="mensaje-error t-cuerpo-pequeno" id="entrega-prueba-cp-error">Completa este campo para continuar</p>
+              </div>
+            </div>
+            <div class="fila-campos">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-alcaldia">Alcaldía</label>
+                <input class="t-cuerpo-campo" id="entrega-prueba-alcaldia" type="text" placeholder="Alcaldía" required autocomplete="address-level2">
+                <p class="mensaje-error t-cuerpo-pequeno" id="entrega-prueba-alcaldia-error">Completa este campo para continuar</p>
+              </div>
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-referencias">Referencias (opcional)</label>
+                <input class="t-cuerpo-campo" id="entrega-prueba-referencias" type="text" placeholder="Entre calles, color de fachada">
+              </div>
+            </div>
+          </div>
+          <div class="selector-forma-panel selector-forma-panel--punto" id="entrega-prueba-punto" hidden>
+            <p class="t-etiqueta-grupo" id="entrega-prueba-puntos-etiqueta">Elige tu punto de entrega</p>
+            <div class="selector-punto" role="radiogroup" aria-labelledby="entrega-prueba-puntos-etiqueta">
+              <label class="opcion">
+                <input type="radio" name="entrega-prueba-punto" value="norte" autocomplete="off">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="entrega-prueba-punto" value="centro" autocomplete="off" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="entrega-prueba-punto" value="sur" autocomplete="off">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+                </span>
+              </label>
+            </div>
+            <div class="fila-campos">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-dia">Día</label>
+                <span class="campo-lista"><select class="t-cuerpo-campo" id="entrega-prueba-dia" data-dias>
+                  <option>Sábado 19 de diciembre</option>
+                  <!-- js/componentes.js cambia esta opción por 5 días: desde 2 días después de hoy. -->
+                </select></span>
+              </div>
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-prueba-horario">Horario</label>
+                <span class="campo-lista"><select class="t-cuerpo-campo" id="entrega-prueba-horario">
+                  <option>11:00 a 14:00</option>
+                  <option>16:00 a 19:00</option>
+                  <!-- Los dos horarios para recoger. -->
+                </select></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas" style="--columna: 840px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Domicilio</p>
+          <div class="selector-forma" inert>
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+              <label class="opcion">
+                <input type="radio" name="entrega-1-entrega" value="domicilio" autocomplete="off" data-entrega="domicilio" data-panel="entrega-1-domicilio" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Envío a domicilio</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Llega el viernes 18 de diciembre · $100</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="entrega-1-entrega" value="punto" autocomplete="off" data-entrega="punto" data-panel="entrega-1-punto">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="entrega-1-domicilio">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-1-calle">Calle y número</label>
+                <input class="t-cuerpo-campo" id="entrega-1-calle" type="text" placeholder="Calle 00" required autocomplete="address-line1">
+                <p class="mensaje-error t-cuerpo-pequeno" id="entrega-1-calle-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-1-colonia">Colonia</label>
+                  <input class="t-cuerpo-campo" id="entrega-1-colonia" type="text" placeholder="Colonia" required autocomplete="address-level3">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="entrega-1-colonia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-1-cp">Código postal</label>
+                  <input class="t-cuerpo-campo" id="entrega-1-cp" type="text" placeholder="00000" required inputmode="numeric" autocomplete="postal-code">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="entrega-1-cp-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-1-alcaldia">Alcaldía</label>
+                  <input class="t-cuerpo-campo" id="entrega-1-alcaldia" type="text" placeholder="Alcaldía" required autocomplete="address-level2">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="entrega-1-alcaldia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-1-referencias">Referencias (opcional)</label>
+                  <input class="t-cuerpo-campo" id="entrega-1-referencias" type="text" placeholder="Entre calles, color de fachada">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Punto</p>
+          <div class="selector-forma" inert>
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+              <label class="opcion">
+                <input type="radio" name="entrega-2-entrega" value="domicilio" autocomplete="off" data-entrega="domicilio" data-panel="entrega-2-domicilio">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Envío a domicilio</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Llega el viernes 18 de diciembre · $100</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="entrega-2-entrega" value="punto" autocomplete="off" data-entrega="punto" data-panel="entrega-2-punto" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel selector-forma-panel--punto" id="entrega-2-punto">
+              <p class="t-etiqueta-grupo" id="entrega-2-puntos-etiqueta">Elige tu punto de entrega</p>
+              <div class="selector-punto" role="radiogroup" aria-labelledby="entrega-2-puntos-etiqueta">
+                <label class="opcion">
+                  <input type="radio" name="entrega-2-punto" value="norte" autocomplete="off">
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="entrega-2-punto" value="centro" autocomplete="off" checked>
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="entrega-2-punto" value="sur" autocomplete="off">
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+                  </span>
+                </label>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-2-dia">Día</label>
+                  <span class="campo-lista"><select class="t-cuerpo-campo" id="entrega-2-dia">
+                    <option>Sábado 19 de diciembre</option>
+                    <!-- Muestra fija: el texto de Figma. -->
+                  </select></span>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-2-horario">Horario</label>
+                  <span class="campo-lista"><select class="t-cuerpo-campo" id="entrega-2-horario">
+                    <option>11:00 a 14:00</option>
+                    <option>16:00 a 19:00</option>
+                    <!-- Los dos horarios para recoger. -->
+                  </select></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Error</p>
+          <div class="selector-forma" inert>
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+              <label class="opcion">
+                <input type="radio" name="entrega-3-entrega" value="domicilio" autocomplete="off" data-entrega="domicilio" data-panel="entrega-3-domicilio" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Envío a domicilio</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Llega el viernes 18 de diciembre · $100</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="entrega-3-entrega" value="punto" autocomplete="off" data-entrega="punto" data-panel="entrega-3-punto">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="entrega-3-domicilio">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="entrega-3-calle">Calle y número</label>
+                <input class="t-cuerpo-campo" id="entrega-3-calle" type="text" placeholder="Calle 00" required autocomplete="address-line1" aria-invalid="true" aria-describedby="entrega-3-calle-error">
+                <p class="mensaje-error t-cuerpo-pequeno" id="entrega-3-calle-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-3-colonia">Colonia</label>
+                  <input class="t-cuerpo-campo" id="entrega-3-colonia" type="text" placeholder="Colonia" required autocomplete="address-level3" aria-invalid="true" aria-describedby="entrega-3-colonia-error">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="entrega-3-colonia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-3-cp">Código postal</label>
+                  <input class="t-cuerpo-campo" id="entrega-3-cp" type="text" placeholder="00000" required inputmode="numeric" autocomplete="postal-code" aria-invalid="true" aria-describedby="entrega-3-cp-error">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="entrega-3-cp-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-3-alcaldia">Alcaldía</label>
+                  <input class="t-cuerpo-campo" id="entrega-3-alcaldia" type="text" placeholder="Alcaldía" required autocomplete="address-level2" aria-invalid="true" aria-describedby="entrega-3-alcaldia-error">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="entrega-3-alcaldia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="entrega-3-referencias">Referencias (opcional)</label>
+                  <input class="t-cuerpo-campo" id="entrega-3-referencias" type="text" placeholder="Entre calles, color de fachada">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-pago">
+      <h2 id="titulo-pago" class="t-titulo-seccion">Selector de pago</h2>
+      <p class="t-cuerpo-base nota">Tarjeta muestra los campos de la tarjeta; Pagar al recibir no pide datos extra. Al elegir una forma, la otra se suelta (clic o flechas). La tarjeta es solo de muestra: no se guarda ni se envía nada. Error: los campos vacíos de la tarjeta con el mensaje "Completa este campo para continuar".</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 840px">
+        <div class="selector-forma">
+          <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de pago">
+            <label class="opcion">
+              <input type="radio" name="pago-prueba-pago" value="tarjeta" autocomplete="off" data-pago="tarjeta" data-panel="pago-prueba-tarjeta" checked>
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Tarjeta de crédito o débito</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Pago en la página</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="pago-prueba-pago" value="recibir" autocomplete="off" data-pago="recibir">
+              <span class="opcion-textos">
+                <span class="opcion-titulo t-opcion-titulo">Pagar al recibir</span>
+                <span class="opcion-detalle t-cuerpo-pequeno">Pagas cuando tienes tu pedido en mano. Una garantía si es tu primera compra con Bajamar.</span>
+              </span>
+            </label>
+          </div>
+          <div class="selector-forma-panel" id="pago-prueba-tarjeta">
+            <div class="campo">
+              <label class="t-etiqueta-campo-de-formulario" for="pago-prueba-numero">Número de tarjeta</label>
+              <input class="t-cuerpo-campo" id="pago-prueba-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+              <p class="mensaje-error t-cuerpo-pequeno" id="pago-prueba-numero-error">Completa este campo para continuar</p>
+            </div>
+            <div class="fila-campos">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="pago-prueba-vencimiento">Vencimiento</label>
+                <input class="t-cuerpo-campo" id="pago-prueba-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                <p class="mensaje-error t-cuerpo-pequeno" id="pago-prueba-vencimiento-error">Completa este campo para continuar</p>
+              </div>
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="pago-prueba-codigo">Código de seguridad</label>
+                <input class="t-cuerpo-campo" id="pago-prueba-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                <p class="mensaje-error t-cuerpo-pequeno" id="pago-prueba-codigo-error">Completa este campo para continuar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas" style="--columna: 840px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Tarjeta</p>
+          <div class="selector-forma" inert>
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de pago">
+              <label class="opcion">
+                <input type="radio" name="pago-1-pago" value="tarjeta" autocomplete="off" data-pago="tarjeta" data-panel="pago-1-tarjeta" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Tarjeta de crédito o débito</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pago en la página</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="pago-1-pago" value="recibir" autocomplete="off" data-pago="recibir">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Pagar al recibir</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pagas cuando tienes tu pedido en mano. Una garantía si es tu primera compra con Bajamar.</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="pago-1-tarjeta">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="pago-1-numero">Número de tarjeta</label>
+                <input class="t-cuerpo-campo" id="pago-1-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+                <p class="mensaje-error t-cuerpo-pequeno" id="pago-1-numero-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="pago-1-vencimiento">Vencimiento</label>
+                  <input class="t-cuerpo-campo" id="pago-1-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="pago-1-vencimiento-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="pago-1-codigo">Código de seguridad</label>
+                  <input class="t-cuerpo-campo" id="pago-1-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="pago-1-codigo-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Al recibir</p>
+          <div class="selector-forma" inert>
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de pago">
+              <label class="opcion">
+                <input type="radio" name="pago-2-pago" value="tarjeta" autocomplete="off" data-pago="tarjeta" data-panel="pago-2-tarjeta">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Tarjeta de crédito o débito</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pago en la página</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="pago-2-pago" value="recibir" autocomplete="off" data-pago="recibir" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Pagar al recibir</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pagas cuando tienes tu pedido en mano. Una garantía si es tu primera compra con Bajamar.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Error</p>
+          <div class="selector-forma" inert>
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de pago">
+              <label class="opcion">
+                <input type="radio" name="pago-3-pago" value="tarjeta" autocomplete="off" data-pago="tarjeta" data-panel="pago-3-tarjeta" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Tarjeta de crédito o débito</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pago en la página</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="pago-3-pago" value="recibir" autocomplete="off" data-pago="recibir">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Pagar al recibir</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pagas cuando tienes tu pedido en mano. Una garantía si es tu primera compra con Bajamar.</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="pago-3-tarjeta">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="pago-3-numero">Número de tarjeta</label>
+                <input class="t-cuerpo-campo" id="pago-3-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-numero-error">
+                <p class="mensaje-error t-cuerpo-pequeno" id="pago-3-numero-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="pago-3-vencimiento">Vencimiento</label>
+                  <input class="t-cuerpo-campo" id="pago-3-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-vencimiento-error">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="pago-3-vencimiento-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="pago-3-codigo">Código de seguridad</label>
+                  <input class="t-cuerpo-campo" id="pago-3-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-codigo-error">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="pago-3-codigo-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen" class="t-titulo-seccion">Resumen del pedido</h2>
+      <p class="t-cuerpo-base nota">Resumen del checkout, en vidrio esmerilado, con el botón del pago adentro. Punto: recoger gratis, total $549 MXN. Domicilio: envío de $100, total $649 MXN. El botón dice "Confirmar y pagar" con tarjeta y "Confirmar pedido" al recibir. Editar abre el Panel del carrito, igual que Carrito.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar: el checkout armado</h3>
+      <p class="t-cuerpo-base nota">Baja la página: el resumen queda fijo (position: sticky). Cambia la entrega, el punto o el pago y el resumen cambia con ellos. Toca el botón con campos vacíos: se marcan en rojo y el foco va al primero. No se envía nada.</p>
+      <form class="checkout ancho-pagina kit-checkout" novalidate>
+        <div class="kit-checkout-formulario">
+          <div class="selector-forma">
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+              <label class="opcion">
+                <input type="radio" name="checkout-entrega" value="domicilio" autocomplete="off" data-entrega="domicilio" data-panel="checkout-domicilio" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Envío a domicilio</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Llega el <span data-llega>viernes 18 de diciembre</span> · $100</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="checkout-entrega" value="punto" autocomplete="off" data-entrega="punto" data-panel="checkout-punto">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="checkout-domicilio">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="checkout-calle">Calle y número</label>
+                <input class="t-cuerpo-campo" id="checkout-calle" type="text" placeholder="Calle 00" required autocomplete="address-line1">
+                <p class="mensaje-error t-cuerpo-pequeno" id="checkout-calle-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-colonia">Colonia</label>
+                  <input class="t-cuerpo-campo" id="checkout-colonia" type="text" placeholder="Colonia" required autocomplete="address-level3">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-colonia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-cp">Código postal</label>
+                  <input class="t-cuerpo-campo" id="checkout-cp" type="text" placeholder="00000" required inputmode="numeric" autocomplete="postal-code">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-cp-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-alcaldia">Alcaldía</label>
+                  <input class="t-cuerpo-campo" id="checkout-alcaldia" type="text" placeholder="Alcaldía" required autocomplete="address-level2">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-alcaldia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-referencias">Referencias (opcional)</label>
+                  <input class="t-cuerpo-campo" id="checkout-referencias" type="text" placeholder="Entre calles, color de fachada">
+                </div>
+              </div>
+            </div>
+            <div class="selector-forma-panel selector-forma-panel--punto" id="checkout-punto" hidden>
+              <p class="t-etiqueta-grupo" id="checkout-puntos-etiqueta">Elige tu punto de entrega</p>
+              <div class="selector-punto" role="radiogroup" aria-labelledby="checkout-puntos-etiqueta">
+                <label class="opcion">
+                  <input type="radio" name="checkout-punto" value="norte" autocomplete="off">
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="checkout-punto" value="centro" autocomplete="off" checked>
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="checkout-punto" value="sur" autocomplete="off">
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+                  </span>
+                </label>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-dia">Día</label>
+                  <span class="campo-lista"><select class="t-cuerpo-campo" id="checkout-dia" data-dias>
+                    <option>Sábado 19 de diciembre</option>
+                    <!-- js/componentes.js cambia esta opción por 5 días: desde 2 días después de hoy. -->
+                  </select></span>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-horario">Horario</label>
+                  <span class="campo-lista"><select class="t-cuerpo-campo" id="checkout-horario">
+                    <option>11:00 a 14:00</option>
+                    <option>16:00 a 19:00</option>
+                    <!-- Los dos horarios para recoger. -->
+                  </select></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="selector-forma">
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de pago">
+              <label class="opcion">
+                <input type="radio" name="checkout-pago" value="tarjeta" autocomplete="off" data-pago="tarjeta" data-panel="checkout-tarjeta" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Tarjeta de crédito o débito</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pago en la página</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="checkout-pago" value="recibir" autocomplete="off" data-pago="recibir">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Pagar al recibir</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pagas cuando tienes tu pedido en mano. Una garantía si es tu primera compra con Bajamar.</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="checkout-tarjeta">
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="checkout-numero">Número de tarjeta</label>
+                <input class="t-cuerpo-campo" id="checkout-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+                <p class="mensaje-error t-cuerpo-pequeno" id="checkout-numero-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-vencimiento">Vencimiento</label>
+                  <input class="t-cuerpo-campo" id="checkout-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-vencimiento-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-codigo">Código de seguridad</label>
+                  <input class="t-cuerpo-campo" id="checkout-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-codigo-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="resumen" aria-labelledby="checkout-resumen-titulo" data-subtotal="549">
+          <div class="resumen-cabeza">
+            <h2 class="t-titulo-seccion" id="checkout-resumen-titulo">Resumen</h2>
+            <button type="button" class="enlace-texto t-enlace-base" aria-expanded="false" aria-controls="panel-carrito">Editar</button>
+          </div>
+          <div class="resumen-producto">
+            <img src="img/productos/trunk-liso.webp" alt="">
+            <div class="resumen-producto-datos">
+              <div class="resumen-producto-cabeza t-producto-nombre"><p>Trunk liso</p><p><span class="monto"><span>$</span><span>549</span></span></p></div>
+              <p class="resumen-detalle t-etiqueta-detalle">Talla M · Azul · Cantidad: <span>1</span></p>
+            </div>
+          </div>
+          <hr class="resumen-linea">
+          <dl class="resumen-cuentas t-cuerpo-base">
+            <div><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+            <div><dt data-resumen="entrega">Recoger en Metro Bellas Artes</dt><dd data-resumen="envio">Gratis</dd></div>
+          </dl>
+          <hr class="resumen-linea">
+          <div class="resumen-total"><p class="t-etiqueta-total">Total</p><p class="t-precio-total"><span class="monto"><span>$</span><span data-resumen="total">549</span><span> MXN</span></span></p></div>
+          <p class="resumen-aviso t-cuerpo-pequeno" data-resumen="aviso">El mismo total que viste en el carrito.</p>
+          <button type="submit" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span><span data-resumen="boton">Confirmar pedido</span></button>
+        </aside>
+      </form>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados estados--columnas" style="--columna: 440px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Punto · Al recibir</p>
+          <aside class="resumen" aria-labelledby="resumen-1-titulo" data-subtotal="549" inert>
+            <div class="resumen-cabeza">
+              <h2 class="t-titulo-seccion" id="resumen-1-titulo">Resumen</h2>
+              <button type="button" class="enlace-texto t-enlace-base">Editar</button>
+            </div>
+            <div class="resumen-producto">
+              <img src="img/productos/trunk-liso.webp" alt="">
+              <div class="resumen-producto-datos">
+                <div class="resumen-producto-cabeza t-producto-nombre"><p>Trunk liso</p><p><span class="monto"><span>$</span><span>549</span></span></p></div>
+                <p class="resumen-detalle t-etiqueta-detalle">Talla M · Azul · Cantidad: <span>1</span></p>
+              </div>
+            </div>
+            <hr class="resumen-linea">
+            <dl class="resumen-cuentas t-cuerpo-base">
+              <div><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+              <div><dt data-resumen="entrega">Recoger en Metro Bellas Artes</dt><dd data-resumen="envio">Gratis</dd></div>
+            </dl>
+            <hr class="resumen-linea">
+            <div class="resumen-total"><p class="t-etiqueta-total">Total</p><p class="t-precio-total"><span class="monto"><span>$</span><span data-resumen="total">549</span><span> MXN</span></span></p></div>
+            <p class="resumen-aviso t-cuerpo-pequeno" data-resumen="aviso">El mismo total que viste en el carrito.</p>
+            <button type="button" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span><span data-resumen="boton">Confirmar pedido</span></button>
+          </aside>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Domicilio · Al recibir</p>
+          <aside class="resumen" aria-labelledby="resumen-2-titulo" data-subtotal="549" inert>
+            <div class="resumen-cabeza">
+              <h2 class="t-titulo-seccion" id="resumen-2-titulo">Resumen</h2>
+              <button type="button" class="enlace-texto t-enlace-base">Editar</button>
+            </div>
+            <div class="resumen-producto">
+              <img src="img/productos/trunk-liso.webp" alt="">
+              <div class="resumen-producto-datos">
+                <div class="resumen-producto-cabeza t-producto-nombre"><p>Trunk liso</p><p><span class="monto"><span>$</span><span>549</span></span></p></div>
+                <p class="resumen-detalle t-etiqueta-detalle">Talla M · Azul · Cantidad: <span>1</span></p>
+              </div>
+            </div>
+            <hr class="resumen-linea">
+            <dl class="resumen-cuentas t-cuerpo-base">
+              <div><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+              <div><dt data-resumen="entrega">Envío a domicilio</dt><dd data-resumen="envio"><span class="monto"><span>$</span><span>100</span></span></dd></div>
+            </dl>
+            <hr class="resumen-linea">
+            <div class="resumen-total"><p class="t-etiqueta-total">Total</p><p class="t-precio-total"><span class="monto"><span>$</span><span data-resumen="total">649</span><span> MXN</span></span></p></div>
+            <button type="button" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span><span data-resumen="boton">Confirmar pedido</span></button>
+          </aside>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Punto · Tarjeta</p>
+          <aside class="resumen" aria-labelledby="resumen-3-titulo" data-subtotal="549" inert>
+            <div class="resumen-cabeza">
+              <h2 class="t-titulo-seccion" id="resumen-3-titulo">Resumen</h2>
+              <button type="button" class="enlace-texto t-enlace-base">Editar</button>
+            </div>
+            <div class="resumen-producto">
+              <img src="img/productos/trunk-liso.webp" alt="">
+              <div class="resumen-producto-datos">
+                <div class="resumen-producto-cabeza t-producto-nombre"><p>Trunk liso</p><p><span class="monto"><span>$</span><span>549</span></span></p></div>
+                <p class="resumen-detalle t-etiqueta-detalle">Talla M · Azul · Cantidad: <span>1</span></p>
+              </div>
+            </div>
+            <hr class="resumen-linea">
+            <dl class="resumen-cuentas t-cuerpo-base">
+              <div><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+              <div><dt data-resumen="entrega">Recoger en Metro Bellas Artes</dt><dd data-resumen="envio">Gratis</dd></div>
+            </dl>
+            <hr class="resumen-linea">
+            <div class="resumen-total"><p class="t-etiqueta-total">Total</p><p class="t-precio-total"><span class="monto"><span>$</span><span data-resumen="total">549</span><span> MXN</span></span></p></div>
+            <p class="resumen-aviso t-cuerpo-pequeno" data-resumen="aviso">El mismo total que viste en el carrito.</p>
+            <button type="button" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span><span data-resumen="boton">Confirmar y pagar</span></button>
+          </aside>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Domicilio · Tarjeta</p>
+          <aside class="resumen" aria-labelledby="resumen-4-titulo" data-subtotal="549" inert>
+            <div class="resumen-cabeza">
+              <h2 class="t-titulo-seccion" id="resumen-4-titulo">Resumen</h2>
+              <button type="button" class="enlace-texto t-enlace-base">Editar</button>
+            </div>
+            <div class="resumen-producto">
+              <img src="img/productos/trunk-liso.webp" alt="">
+              <div class="resumen-producto-datos">
+                <div class="resumen-producto-cabeza t-producto-nombre"><p>Trunk liso</p><p><span class="monto"><span>$</span><span>549</span></span></p></div>
+                <p class="resumen-detalle t-etiqueta-detalle">Talla M · Azul · Cantidad: <span>1</span></p>
+              </div>
+            </div>
+            <hr class="resumen-linea">
+            <dl class="resumen-cuentas t-cuerpo-base">
+              <div><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+              <div><dt data-resumen="entrega">Envío a domicilio</dt><dd data-resumen="envio"><span class="monto"><span>$</span><span>100</span></span></dd></div>
+            </dl>
+            <hr class="resumen-linea">
+            <div class="resumen-total"><p class="t-etiqueta-total">Total</p><p class="t-precio-total"><span class="monto"><span>$</span><span data-resumen="total">649</span><span> MXN</span></span></p></div>
+            <button type="button" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span><span data-resumen="boton">Confirmar y pagar</span></button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-panel">
+      <h2 id="titulo-panel" class="t-titulo-seccion">Panel del carrito</h2>
+      <p class="t-cuerpo-base nota">Panel lateral del carrito, en vidrio esmerilado, sobre la página atenuada (Carbón al 60 %). Entra por la derecha. Lleva la Línea del carrito, los Totales del carrito, Ir a pagar y Seguir comprando. Cerrar, la tecla Escape o un clic en la página atenuada lo cierran y el foco vuelve a Carrito. Sumar, restar y eliminar se programan con el carrito.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <p class="t-cuerpo-base nota">Toca Carrito en el Encabezado del sitio o en la Cabecera fija, Editar en el Resumen del checkout armado, o este botón del kit.</p>
+      <div class="bloque">
+        <button type="button" class="boton boton--secundario t-boton-secundario" aria-expanded="false" aria-controls="panel-carrito">Abrir el panel del carrito</button>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Muestra fija</h3>
+      <div class="bloque">
+        <aside class="panel-carrito" aria-labelledby="panel-muestra-titulo" inert>
+          <div class="panel-carrito-cabeza">
+            <h2 class="t-titulo-panel" id="panel-muestra-titulo">Tu carrito (1)</h2>
+            <button type="button" class="panel-carrito-cerrar enlace-texto enlace-texto--sin-subrayado t-etiqueta-numero-elegido">Cerrar <span aria-hidden="true">✕</span></button>
+          </div>
+          <article class="linea-carrito">
+            <img class="linea-carrito-foto" src="img/productos/trunk-liso.webp" alt="">
+            <div class="linea-carrito-datos">
+              <div class="linea-carrito-cabeza t-producto-nombre">
+                <p>Trunk liso</p>
+                <p><span class="monto"><span>$</span><span>549</span></span></p>
+              </div>
+              <p class="linea-carrito-detalle t-etiqueta-detalle">Talla M · Azul</p>
+              <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+                <button type="button" aria-label="Restar" disabled>–</button>
+                <output>1</output>
+                <button type="button" aria-label="Sumar">+</button>
+              </div>
+              <button type="button" class="enlace-texto t-enlace-pequeno">Eliminar<span class="solo-lector"> Trunk liso</span></button>
+            </div>
+          </article>
+          <div class="totales">
+            <dl>
+              <div class="t-cuerpo-base"><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+              <div class="t-cuerpo-base"><dt>Envío</dt><dd>Gratis al recoger o $100 a domicilio</dd></div>
+              <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total"><span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+            </dl>
+            <p class="t-cuerpo-pequeno">Eliges cómo recibirlo en el checkout.</p>
+          </div>
+          <a class="boton t-boton-principal" href="#"><span class="boton-boya" aria-hidden="true"></span>Ir a pagar</a>
+          <a class="panel-carrito-seguir enlace-texto t-enlace-base" href="#">Seguir comprando</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Panel del carrito de verdad: lo abren los botones con aria-controls="panel-carrito". -->
+  <div class="panel-carrito-fondo" hidden></div>
+  <aside class="panel-carrito panel-carrito--flotante" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="panel-carrito-titulo" hidden>
+    <div class="panel-carrito-cabeza">
+      <h2 class="t-titulo-panel" id="panel-carrito-titulo">Tu carrito (1)</h2>
+      <button type="button" class="panel-carrito-cerrar enlace-texto enlace-texto--sin-subrayado t-etiqueta-numero-elegido">Cerrar <span aria-hidden="true">✕</span></button>
+    </div>
+    <article class="linea-carrito">
+      <img class="linea-carrito-foto" src="img/productos/trunk-liso.webp" alt="">
+      <div class="linea-carrito-datos">
+        <div class="linea-carrito-cabeza t-producto-nombre">
+          <p>Trunk liso</p>
+          <p><span class="monto"><span>$</span><span>549</span></span></p>
+        </div>
+        <p class="linea-carrito-detalle t-etiqueta-detalle">Talla M · Azul</p>
+        <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+          <button type="button" aria-label="Restar" disabled>–</button>
+          <output>1</output>
+          <button type="button" aria-label="Sumar">+</button>
+        </div>
+        <button type="button" class="enlace-texto t-enlace-pequeno">Eliminar<span class="solo-lector"> Trunk liso</span></button>
+      </div>
+    </article>
+    <div class="totales">
+      <dl>
+        <div class="t-cuerpo-base"><dt>Subtotal</dt><dd><span class="monto"><span>$</span><span>549</span></span></dd></div>
+        <div class="t-cuerpo-base"><dt>Envío</dt><dd>Gratis al recoger o $100 a domicilio</dd></div>
+        <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total"><span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+      </dl>
+      <p class="t-cuerpo-pequeno">Eliges cómo recibirlo en el checkout.</p>
+    </div>
+    <a class="boton t-boton-principal" href="#"><span class="boton-boya" aria-hidden="true"></span>Ir a pagar</a>
+    <a class="panel-carrito-seguir enlace-texto t-enlace-base" href="#">Seguir comprando</a>
+  </aside>
+</body>
+</html>

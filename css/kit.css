@@ -1,0 +1,97 @@
+/* =========================================================
+   Bajamar · Páginas del kit (kit-tokens, kit-atomos,
+   kit-moleculas, kit-organismos)
+   Solo para las páginas de muestra, no para la tienda.
+   Necesita css/tokens.css y css/texto.css cargados antes.
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--color-texto-principal);
+}
+
+h1, h2, p { margin: 0; }
+
+main {
+  width: 1440px;
+  margin: 0 auto;
+  padding: var(--espacio-80) var(--espacio-120);
+}
+
+.nota {
+  color: var(--color-texto-secundario);
+  margin-top: var(--espacio-8);
+}
+
+/* ---------- Ejemplos de estados (Átomos, Moléculas, Organismos) ---------- */
+
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-40);
+  margin-top: var(--espacio-24);
+}
+/* Columnas iguales, para que cada estado quede alineado entre filas.
+   El ancho se cambia con style="--columna: 443px". */
+.estados--columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--columna, 260px));
+}
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-12);
+}
+.estado-nombre { color: var(--color-texto-secundario); }
+.subtitulo { margin: var(--espacio-40) 0 0; color: var(--color-texto-secundario); }
+
+/* ---------- Barra de niveles del kit ----------
+   Enlaces normales: una página por nivel.
+   La página actual lleva aria-current="page" y se marca en naranja. */
+
+.kit-barra {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  /* Carbón sólido, no la banda de vidrio (Carbón 80 %): con vidrio, el enlace
+     naranja de la página actual baja a 4.08:1 sobre lo más claro de la foto
+     y a 2.66:1 cuando pasa contenido claro por debajo. Sólido: 4.73:1 siempre.
+     Solo cambia la barra del kit; el token de vidrio sigue igual. */
+  background: var(--color-superficie-pagina);
+  border-bottom: var(--grosor-fino) solid var(--color-borde-vidrio);
+}
+
+.kit-barra ul {
+  display: flex;
+  gap: var(--espacio-40);
+  width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--espacio-120);
+  list-style: none;
+}
+
+.kit-barra a {
+  display: block;
+  padding: var(--espacio-20) 0 var(--espacio-16);
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+  border-bottom: var(--grosor-elegido) solid transparent;
+}
+
+.kit-barra a:hover {
+  color: var(--color-texto-principal);
+}
+
+.kit-barra a[aria-current="page"] {
+  color: var(--color-texto-acento);
+  border-bottom-color: var(--color-borde-elegido);
+}
+
+.kit-barra a:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
+}

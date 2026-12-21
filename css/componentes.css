@@ -1,0 +1,1617 @@
+/* =========================================================
+   Bajamar · Componentes del UI kit (página 07 de Figma)
+   Necesita css/tokens.css y css/texto.css cargados antes.
+
+   El texto de cada componente usa su clase .t-… en el HTML
+   (la misma que el estilo de texto de Figma).
+
+   data-estado="hover" / "presionado" solo sirve para mostrar
+   un estado fijo en las páginas del kit. La tienda no lo usa:
+   ahí los estados salen solos con el mouse y el teclado.
+
+   Hover: un solo estilo en todo el kit, un tinte del 10 % y nunca
+   un borde. Sobre oscuro: --color-superficie-hover-sobre-oscuro.
+   Cuando la pieza ya tiene color de fondo, el tinte va encima como
+   un linear-gradient del mismo color en los dos extremos: es la
+   forma en CSS de poner una capa de color sobre otra.
+   Lo elegido y lo deshabilitado no cambian con el hover.
+   ========================================================= */
+
+
+/* ---------- Oculto ----------
+   El atributo hidden siempre oculta, aunque la pieza tenga su propio
+   display (paneles de entrega y de pago, panel del carrito). */
+[hidden] { display: none !important; }
+
+
+/* ---------- Foco con teclado (igual que la barra del kit) ---------- */
+
+.boton:focus-visible,
+.control-pequeno:focus-visible,
+.talla:has(:focus-visible),
+.muestra-de-color:has(:focus-visible),
+.vista:focus-visible,
+.cantidad button:focus-visible,
+.casilla input:focus-visible,
+.opcion:has(:focus-visible),
+.enlace-texto:focus-visible,
+.tarjeta-producto:has(:focus-visible),
+.tarjeta-corte:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
+}
+
+
+/* =========================================================
+   Átomo: Botón
+   <button class="boton t-boton-principal">…</button>
+   <button class="boton boton--secundario t-boton-secundario">…</button>
+   ========================================================= */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-14);
+  margin: 0;
+  padding: var(--espacio-20) var(--espacio-32);
+  border: 0;
+  border-radius: var(--radio-recto);
+  background: var(--color-superficie-clara);
+  color: var(--color-texto-sobre-claro);
+  cursor: pointer;
+}
+
+/* Boya naranja del botón principal (adorno: va con aria-hidden="true"). */
+.boton-boya {
+  flex: none;
+  /* Figma tiene aquí un valor escrito (10 × 10), no una variable. */
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radio-circulo);
+  background: var(--color-acento-boya);
+}
+
+/* Principal · Hover: tinte Carbón al 10 % encima del fondo claro.
+   Figma no tiene una variable para este 10 %: se calcula desde
+   --prim-carbon. */
+.boton:hover:not(:disabled),
+.boton[data-estado="hover"] {
+  --tinte: color-mix(in srgb, var(--prim-carbon) 10%, transparent);
+  background-image: linear-gradient(var(--tinte), var(--tinte));
+}
+
+/* Principal · Presionado */
+.boton:active:not(:disabled),
+.boton[data-estado="presionado"] {
+  background: var(--color-superficie-presionado-claro);
+}
+
+/* Principal · Deshabilitado */
+.boton:disabled {
+  background: var(--color-superficie-deshabilitada);
+  color: var(--color-texto-deshabilitado);
+  cursor: not-allowed;
+}
+.boton:disabled .boton-boya {
+  background: var(--color-texto-deshabilitado);
+}
+
+
+/* ---------- Secundario: solo borde ---------- */
+
+.boton--secundario {
+  /* Figma tiene aquí un valor escrito (18 px arriba y abajo), no una
+     variable. Así el botón mide 57 px de alto, como en Figma. */
+  padding: 18px var(--espacio-32);
+  border: var(--grosor-boton) solid var(--color-borde-fuerte);
+  background: transparent;
+  color: var(--color-texto-principal);
+}
+
+.boton--secundario:hover:not(:disabled),
+.boton--secundario[data-estado="hover"] {
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+.boton--secundario:active:not(:disabled),
+.boton--secundario[data-estado="presionado"] {
+  background: var(--color-superficie-presionado-sobre-oscuro);
+}
+
+.boton--secundario:disabled {
+  background: transparent;
+  border-color: var(--color-borde-sutil);
+  color: var(--color-texto-deshabilitado);
+}
+
+
+/* =========================================================
+   Átomo: Control pequeño (filtros y botones chicos)
+   <button class="control-pequeno t-control-pequeno" aria-pressed="false">Talla ▾</button>
+   Activo = filtro aplicado: aria-pressed="true".
+   ========================================================= */
+
+.control-pequeno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  /* Figma tiene aquí un valor escrito (11 px arriba y abajo), no una
+     variable. Así el control mide 42 px de alto, como en Figma. */
+  padding: 11px var(--espacio-16);
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  border-radius: var(--radio-recto);
+  background: var(--color-superficie-control);
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+
+.control-pequeno:hover,
+.control-pequeno[data-estado="hover"] {
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+/* Activo: borde naranja de 2 px (1 px de borde + 1 px por dentro,
+   sin cambiar el tamaño) y el texto como el estilo
+   Etiqueta/Número elegido de Figma (14 px en negrita).
+   También en el Filtro desplegable: abierto o con algo marcado. */
+.control-pequeno[aria-pressed="true"],
+.control-pequeno[aria-expanded="true"],
+.filtro:has(:checked) > .control-pequeno {
+  border-color: var(--color-borde-elegido);
+  box-shadow: inset 0 0 0 var(--grosor-fino) var(--color-borde-elegido);
+  background: var(--color-superficie-control);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   Átomo: Logotipo
+   <span class="logotipo t-marca-logotipo-encabezado">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+   Pie: agrega logotipo--pie y usa t-marca-logotipo-pie.
+   Fondo claro: agrega logotipo--claro.
+   ========================================================= */
+
+.logotipo {
+  display: inline-flex;
+  align-items: flex-end;
+  /* Figma tiene aquí un valor escrito (3 px entre el texto y la boya),
+     no una variable. */
+  gap: 3px;
+  color: var(--color-texto-principal);
+}
+
+.logotipo-boya {
+  flex: none;
+  /* Figma tiene aquí valores escritos (boya de 9 px, a 8 px de la base),
+     no variables. */
+  width: 9px;
+  height: 9px;
+  margin-bottom: 8px;
+  border-radius: var(--radio-circulo);
+  background: var(--color-acento-boya);
+}
+
+.logotipo--pie .logotipo-boya {
+  /* Figma tiene aquí valores escritos (boya de 8 px, a 7 px de la base),
+     no variables. */
+  width: 8px;
+  height: 8px;
+  margin-bottom: 7px;
+}
+
+.logotipo--claro {
+  color: var(--color-texto-sobre-claro);
+}
+
+
+/* =========================================================
+   Átomo: Talla
+   <label class="talla t-talla-selector"><input type="radio" name="talla" value="M">M</label>
+   Es un radio real: se elige una sola talla por grupo (mismo name),
+   con clic o con las flechas del teclado, sin JavaScript.
+   Elegida: checked. Agotada: disabled.
+   ========================================================= */
+
+.talla {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Figma tiene aquí un valor escrito (165 × 60), no una variable. */
+  width: 165px;
+  height: 60px;
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  border-radius: var(--radio-recto);
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+
+/* El radio cubre toda la pieza, pero no se ve: lo que se ve es el borde. */
+.talla input,
+.muestra-de-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.talla:hover,
+.talla[data-estado="hover"] {
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+/* Elegida: borde naranja de 2 px por dentro y texto como el estilo
+   Talla/Selector elegida de Figma (negrita). */
+.talla:has(:checked) {
+  background: transparent;
+  border-color: var(--color-borde-elegido);
+  box-shadow: inset 0 0 0 var(--grosor-fino) var(--color-borde-elegido);
+  font-weight: 700;
+}
+
+.talla:has(:disabled) {
+  background: transparent;
+  border-color: var(--color-borde-sutil);
+  color: var(--color-texto-deshabilitado);
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   Átomo: Muestra de color
+   <label class="muestra-de-color muestra-de-color--azul-alberca">
+     <input type="radio" name="color" value="azul-alberca" aria-label="Azul alberca">
+   </label>
+   Colores: --azul-alberca, --carbon y --concreto. Elegida: checked.
+   ========================================================= */
+
+.muestra-de-color {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--espacio-6);
+  /* Figma tiene aquí valores escritos (56 × 32 y subrayado de 3 px),
+     no variables. */
+  width: 56px;
+  cursor: pointer;
+}
+
+.muestra-de-color::before {
+  content: "";
+  box-sizing: border-box;
+  height: 32px;
+  border: var(--grosor-fino) solid var(--color-borde-control);
+}
+
+/* El subrayado siempre ocupa su lugar; solo se pinta en la elegida. */
+.muestra-de-color::after {
+  content: "";
+  height: 3px;
+}
+
+.muestra-de-color--azul-alberca::before { background: var(--color-producto-azul-alberca); }
+.muestra-de-color--carbon::before { background: var(--color-producto-carbon); }
+.muestra-de-color--concreto::before { background: var(--color-producto-concreto); }
+
+/* Hover: el tinte va encima del color. */
+.muestra-de-color:hover:not(:has(:checked))::before,
+.muestra-de-color[data-estado="hover"]::before {
+  background-image: linear-gradient(var(--color-superficie-hover-sobre-oscuro), var(--color-superficie-hover-sobre-oscuro));
+}
+
+.muestra-de-color:has(:checked)::before {
+  border: var(--grosor-elegido) solid var(--color-borde-fuerte);
+}
+.muestra-de-color:has(:checked)::after {
+  background: var(--color-acento-boya);
+}
+
+
+/* =========================================================
+   Átomo: Vista de galería
+   <button class="vista" aria-pressed="false">
+     <span class="vista-pie"><span class="vista-numero t-etiqueta-numero">01</span><span class="vista-nombre t-etiqueta-pequena">Solo</span></span>
+     <span class="vista-foto"><img src="…" alt=""></span>
+   </button>
+   Elegida: aria-pressed="true".
+   ========================================================= */
+
+.vista {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  /* Figma tiene aquí valores escritos (foto de 288 × 520; elegida,
+     448 × 600), no variables. */
+  width: 288px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.vista-pie {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-8);
+}
+
+.vista-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 520px;
+}
+
+.vista-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover: el tinte va encima de la foto. */
+.vista[aria-pressed="false"]:hover .vista-foto::after,
+.vista[data-estado="hover"] .vista-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+.vista[aria-pressed="true"] { width: 448px; }
+.vista[aria-pressed="true"] .vista-foto { height: 600px; }
+
+/* Borde naranja por dentro, encima de la foto. */
+.vista[aria-pressed="true"] .vista-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--grosor-elegido) solid var(--color-borde-elegido);
+}
+
+/* Número y nombre como el estilo Etiqueta/Número elegido de Figma. */
+.vista[aria-pressed="true"] .vista-pie span {
+  font-size: 14px;
+  font-weight: 700;
+}
+.vista[aria-pressed="true"] .vista-numero { color: var(--color-texto-acento); }
+
+
+/* =========================================================
+   Átomo: Control de cantidad
+   <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
+     <button type="button" aria-label="Restar" disabled>–</button>
+     <output>1</output>
+     <button type="button" aria-label="Sumar">+</button>
+   </div>
+   En 1, Restar va con disabled. No hay cantidad máxima: Sumar nunca
+   se deshabilita.
+   ========================================================= */
+
+.cantidad {
+  display: inline-flex;
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  color: var(--color-texto-principal);
+}
+
+.cantidad button,
+.cantidad output {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Tamaño escrito en Figma (36 × 36); coincide con --espacio-36. */
+  width: var(--espacio-36);
+  height: var(--espacio-36);
+  margin: 0;
+  padding: 0;
+}
+
+.cantidad button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Hover: solo el signo que está bajo el mouse. */
+.cantidad button:hover:not(:disabled),
+.cantidad button[data-estado="hover"] {
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+.cantidad button:disabled {
+  color: var(--color-texto-deshabilitado);
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   Átomo: Casilla
+   <label class="casilla t-cuerpo-base"><input type="checkbox">Texto</label>
+   ========================================================= */
+
+.casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-12);
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+
+/* El cuadro y el círculo son los controles reales, dibujados como en Figma. */
+.casilla input,
+.opcion input {
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  place-content: center;
+  /* Figma tiene aquí valores escritos (20 × 20, marca de 10 × 10),
+     no variables. */
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: var(--grosor-elegido) solid var(--color-borde-casilla);
+  border-radius: var(--radio-recto);
+  cursor: inherit;
+}
+
+/* Hover: el tinte llena el cuadro, también al pasar sobre el texto. */
+.casilla:hover input:not(:checked),
+.casilla[data-estado="hover"] input {
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+.casilla input:checked,
+.opcion input:checked {
+  border-color: var(--color-borde-elegido);
+}
+
+.casilla input:checked::before,
+.opcion input:checked::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: inherit;
+  background: var(--color-acento-boya);
+}
+
+
+/* =========================================================
+   Átomo: Opción (radio en tarjeta)
+   <label class="opcion">
+     <input type="radio" name="entrega">
+     <span class="opcion-textos">
+       <span class="opcion-titulo t-opcion-titulo">…</span>
+       <span class="opcion-detalle t-cuerpo-pequeno">…</span>
+     </span>
+   </label>
+   Ocupa el ancho de su contenedor (412 px en el kit, 840 px en
+   los puntos de entrega).
+   ========================================================= */
+
+.opcion {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-16);
+  width: 100%;
+  padding: var(--espacio-20);
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  background: var(--color-superficie-campo);
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+
+.opcion input { border-radius: var(--radio-circulo); }
+/* El contorno del teclado va en toda la tarjeta, no en el círculo. */
+.opcion input:focus-visible { outline: none; }
+
+.opcion-textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-6);
+}
+
+.opcion-detalle { color: var(--color-texto-secundario); }
+
+/* Hover: el tinte va encima del fondo Carbón 55 %; el borde no cambia. */
+.opcion:hover:not(:has(:checked)),
+.opcion[data-estado="hover"] {
+  background-image: linear-gradient(var(--color-superficie-hover-sobre-oscuro), var(--color-superficie-hover-sobre-oscuro));
+}
+
+/* Elegida: borde naranja de 2 px por dentro (sin cambiar el tamaño)
+   y título como el estilo Opción/Título elegida de Figma (negrita). */
+.opcion:has(:checked) {
+  border-color: var(--color-borde-elegido);
+  box-shadow: inset 0 0 0 var(--grosor-fino) var(--color-borde-elegido);
+}
+.opcion:has(:checked) .opcion-titulo { font-weight: 700; }
+
+
+/* =========================================================
+   Átomo: Paso (va dentro de una lista <ol>)
+   <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">1</span><span class="t-cuerpo-paso">…</span></li>
+   ========================================================= */
+
+.paso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-16);
+  color: var(--color-texto-principal);
+  list-style: none;
+}
+
+.paso-numero {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Tamaño escrito en Figma (32 × 32); coincide con --espacio-32. */
+  width: var(--espacio-32);
+  height: var(--espacio-32);
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  border-radius: var(--radio-circulo);
+  color: var(--color-texto-acento);
+}
+
+
+/* =========================================================
+   Átomo: Ícono de pedido confirmado (adorno)
+   <span class="icono-confirmado"><img src="img/iconos/check.svg" alt=""></span>
+   ========================================================= */
+
+.icono-confirmado {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Figma tiene aquí un valor escrito (72 × 72), no una variable. */
+  width: 72px;
+  height: 72px;
+  border: var(--grosor-elegido) solid var(--color-borde-elegido);
+  border-radius: var(--radio-circulo);
+}
+
+
+/* =========================================================
+   Átomo: Barra de confianza
+   <ul class="barra-confianza t-etiqueta-pequena"><li>…</li><li>…</li><li>…</li></ul>
+   ========================================================= */
+
+.barra-confianza {
+  display: flex;
+  justify-content: center;
+  gap: var(--espacio-20);
+  margin: 0;
+  padding: var(--espacio-12) 0;
+  border-bottom: var(--grosor-fino) solid var(--color-borde-sutil);
+  color: var(--color-texto-principal);
+  list-style: none;
+}
+
+/* La diagonal es un adorno: el texto vacío después de "/" evita que
+   el lector de pantalla la lea. */
+.barra-confianza li + li::before {
+  content: "/" / "";
+  margin-right: var(--espacio-20);
+  font-weight: 400;
+}
+
+
+/* #########################################################
+   MOLÉCULAS
+   Combinan átomos. Las que ocupan "el ancho de su contenedor"
+   miden en el kit lo mismo que en Figma.
+   ######################################################### */
+
+
+/* =========================================================
+   Piezas compartidas por varias moléculas
+   ========================================================= */
+
+/* Enlace de texto subrayado (Guía de tallas, Eliminar).
+   El tinte de hover sale 4 px alrededor, sin mover nada. */
+.enlace-texto {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-principal);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.enlace-texto--sin-subrayado { text-decoration: none; }
+
+.enlace-texto:hover {
+  background: var(--color-superficie-hover-sobre-oscuro);
+  box-shadow: 0 0 0 var(--espacio-4) var(--color-superficie-hover-sobre-oscuro);
+}
+
+/* Mensaje de error con su punto rojo. Todos los mensajes de error
+   van en rojo.
+   <p class="mensaje-error t-cuerpo-pequeno">…</p> */
+.mensaje-error {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-10);
+  margin: 0;
+  color: var(--color-estado-error);
+}
+.mensaje-error::before {
+  content: "";
+  flex: none;
+  /* Figma tiene aquí un valor escrito (8 × 8); coincide con --espacio-8. */
+  width: var(--espacio-8);
+  height: var(--espacio-8);
+  border-radius: var(--radio-circulo);
+  background: var(--color-estado-error);
+}
+
+/* Cantidad de dinero: "$", número y MXN en elementos separados.
+   <span class="monto"><span>$</span><span>549</span><span> MXN</span></span> */
+.monto { white-space: nowrap; }
+
+/* Texto que solo oye el lector de pantalla. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Molécula: Filtro desplegable
+   <div class="filtro">
+     <button class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="lista-talla">Talla <span aria-hidden="true">▾</span></button>
+     <div class="filtro-lista" id="lista-talla" role="group" aria-label="Talla" hidden>
+       <label class="filtro-opcion casilla"><input type="checkbox" value="XS">XS</label>
+     </div>
+   </div>
+   Cada opción usa el átomo Casilla. Color: agrega, antes del nombre,
+   <span class="filtro-muestra color--azul-alberca" aria-hidden="true"></span>
+   (o color--carbon, color--concreto).
+   Abrir y cerrar: js/componentes.js. Filtrar productos: después.
+   ========================================================= */
+
+.filtro {
+  position: relative;
+  display: inline-block;
+}
+
+.filtro-lista {
+  position: absolute;
+  /* Figma tiene aquí valores escritos (6 px bajo el botón, 220 px de
+     ancho); la separación coincide con --espacio-6. */
+  top: calc(100% + var(--espacio-6));
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 220px;
+  padding: var(--espacio-8) 0;
+  border: var(--grosor-fino) solid var(--color-borde-vidrio);
+  background: var(--color-superficie-vidrio-panel);
+}
+
+.filtro-opcion {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-12);
+  /* Figma tiene aquí un valor escrito (40 px de alto); coincide con
+     --espacio-40. */
+  height: var(--espacio-40);
+  padding: 0 var(--espacio-16);
+  color: var(--color-texto-principal);
+  /* Este texto no tiene estilo de texto en Figma: valores escritos. */
+  font: 500 15px/normal "Archivo Narrow", sans-serif;
+  cursor: pointer;
+}
+
+/* El hover y la marca son los de la Casilla: el cuadro se tiñe y,
+   marcado, se llena de naranja. */
+
+/* Muestra del color, solo para ver (el nombre va escrito al lado). */
+.filtro-muestra {
+  box-sizing: border-box;
+  flex: none;
+  /* Figma tiene aquí un valor escrito (16 × 16); coincide con --espacio-16. */
+  width: var(--espacio-16);
+  height: var(--espacio-16);
+  border: var(--grosor-fino) solid var(--color-borde-casilla);
+  border-radius: var(--radio-circulo);
+}
+
+
+/* =========================================================
+   Molécula: Selector de talla
+   <div class="selector-talla" role="radiogroup" aria-label="Talla">
+     <div class="selector-talla-cabeza"><span class="t-etiqueta-campo">Talla</span> …Guía de tallas…</div>
+     <div class="selector-talla-tallas"> …átomos Talla con el mismo name… </div>
+     <p class="mensaje-error t-opcion-titulo">Elige una talla para continuar</p>
+   </div>
+   Falta elegir: aria-invalid="true" en el grupo. El borde rojo y el
+   mensaje se quitan solos al elegir una talla.
+   ========================================================= */
+
+.selector-talla {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-14);
+  color: var(--color-texto-principal);
+}
+
+.selector-talla-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Guía de tallas: por ahora solo texto, no se puede tocar. */
+
+.selector-talla-tallas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.selector-talla .talla { width: auto; }
+
+/* Las tallas van pegadas: comparten el borde, sin duplicarlo. */
+.selector-talla .talla + .talla { border-left-width: 0; }
+.selector-talla .talla + .talla:has(:checked) {
+  box-shadow:
+    inset 0 0 0 var(--grosor-fino) var(--color-borde-elegido),
+    inset var(--grosor-elegido) 0 0 var(--color-borde-elegido);
+}
+/* El contorno del teclado queda por encima de la talla vecina. */
+.selector-talla .talla:has(:focus-visible) { z-index: 1; }
+
+.selector-talla .mensaje-error { display: none; }
+.selector-talla[aria-invalid="true"]:not(:has(:checked)) .mensaje-error { display: flex; }
+.selector-talla[aria-invalid="true"]:not(:has(:checked)) .selector-talla-tallas {
+  box-shadow: 0 0 0 var(--grosor-elegido) var(--color-borde-error);
+}
+
+
+/* =========================================================
+   Molécula: Selector de color
+   <div class="selector-color" role="radiogroup" aria-label="Color">
+     <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Azul alberca</span></p>
+     <div class="selector-color-muestras"> …átomos Muestra de color con el mismo name… </div>
+   </div>
+   El nombre cambia con js/componentes.js.
+   ========================================================= */
+
+.selector-color {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-14);
+  color: var(--color-texto-principal);
+}
+
+.selector-color-etiqueta {
+  display: flex;
+  gap: var(--espacio-10);
+  margin: 0;
+}
+
+.selector-color-muestras {
+  display: flex;
+  gap: var(--espacio-14);
+}
+
+
+/* =========================================================
+   Molécula: Línea del carrito
+   Usa el átomo Control de cantidad. Ocupa el ancho de su
+   contenedor (396 px en Figma).
+   ========================================================= */
+
+.linea-carrito {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-20);
+  color: var(--color-texto-principal);
+}
+
+.linea-carrito-foto {
+  flex: none;
+  /* Figma tiene aquí un valor escrito (96 × 116), no una variable. */
+  width: 96px;
+  height: 116px;
+  object-fit: cover;
+}
+
+.linea-carrito-datos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-10);
+}
+
+.linea-carrito-cabeza {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+}
+.linea-carrito-cabeza p,
+.linea-carrito-detalle { margin: 0; }
+.linea-carrito-detalle { color: var(--color-texto-secundario); }
+
+
+/* =========================================================
+   Molécula: Campo de formulario
+   <div class="campo">
+     <label class="t-etiqueta-campo-de-formulario" for="correo">Correo</label>
+     <input class="t-cuerpo-campo" id="correo" type="email" placeholder="tu@correo.com">
+     <p class="mensaje-error t-cuerpo-pequeno" id="correo-error">Correo inválido</p>
+   </div>
+   Error: aria-invalid="true" y aria-describedby="correo-error" en el
+   <input>. Sin error, el mensaje no se ve.
+   ========================================================= */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  color: var(--color-texto-principal);
+}
+
+.campo input {
+  box-sizing: border-box;
+  width: 100%;
+  /* Figma tiene aquí un valor escrito (56 px de alto); coincide con
+     --espacio-56. */
+  height: var(--espacio-56);
+  margin: 0;
+  padding: 0 var(--espacio-16);
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  border-radius: var(--radio-recto);
+  background: var(--color-superficie-campo);
+  color: var(--color-texto-principal);
+}
+
+.campo input::placeholder {
+  color: var(--color-texto-secundario);
+  opacity: 1;
+}
+
+/* Foco: borde claro de 2 px por dentro (1 px + 1 px, sin mover el texto).
+   Es el estado Foco de Figma; reemplaza al contorno de los demás. */
+.campo input:focus,
+.campo input[data-estado="foco"] {
+  outline: none;
+  border-color: var(--color-borde-fuerte);
+  box-shadow: inset 0 0 0 var(--grosor-fino) var(--color-borde-fuerte);
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--color-borde-error);
+  box-shadow: inset 0 0 0 var(--grosor-fino) var(--color-borde-error);
+}
+/* Con error y foco a la vez: el borde sigue rojo y el foco se ve afuera. */
+.campo input[aria-invalid="true"]:focus {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
+}
+
+.campo .mensaje-error { display: none; }
+.campo:has([aria-invalid="true"]) .mensaje-error { display: flex; }
+
+
+/* =========================================================
+   Molécula: Selector de punto de entrega
+   <div class="selector-punto" role="radiogroup" aria-label="Punto de entrega">
+     …átomos Opción con el mismo name…
+   </div>
+   ========================================================= */
+
+.selector-punto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+
+/* =========================================================
+   Molécula: Tarjeta de producto
+   <article class="tarjeta-producto">
+     <div class="tarjeta-producto-foto"><img src="…" alt=""></div>
+     <div class="tarjeta-producto-datos">
+       <h3 class="tarjeta-producto-nombre t-producto-nombre"><a href="…">Trunk liso</a></h3>
+       …precio, colores y tallas…
+     </div>
+   </article>
+   Toda la tarjeta se puede tocar: el enlace del nombre la cubre.
+   Agotado: agrega tarjeta-producto--agotado y el nombre va sin enlace
+   (no se abre, no tiene hover ni foco). Talla agotada: <s>.
+   ========================================================= */
+
+.tarjeta-producto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  /* Figma tiene aquí valores escritos (foto de 328 × 360), no variables. */
+  width: 328px;
+  color: var(--color-texto-principal);
+}
+
+.tarjeta-producto-foto,
+.tarjeta-corte-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.tarjeta-producto-foto { height: 360px; }
+
+.tarjeta-producto-foto img,
+.tarjeta-corte-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover de las dos tarjetas: tinte encima de la foto, sin borde.
+   La tarjeta Agotado no tiene hover. */
+.tarjeta-producto:not(.tarjeta-producto--agotado):hover .tarjeta-producto-foto::after,
+.tarjeta-producto[data-estado="hover"] .tarjeta-producto-foto::after,
+.tarjeta-corte[aria-pressed="false"]:hover .tarjeta-corte-foto::after,
+.tarjeta-corte[data-estado="hover"] .tarjeta-corte-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+
+/* Agotado: foto al 55 % (valor escrito en Figma). */
+.tarjeta-producto--agotado .tarjeta-producto-foto img { opacity: 0.55; }
+
+.tarjeta-producto-datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-10);
+}
+.tarjeta-producto-datos p,
+.tarjeta-producto-nombre { margin: 0; }
+
+.tarjeta-producto-nombre a {
+  color: inherit;
+  text-decoration: none;
+  outline: none; /* El contorno se dibuja en toda la tarjeta. */
+}
+.tarjeta-producto-nombre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tarjeta-producto-colores,
+.tarjeta-producto-tallas {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tarjeta-producto-colores {
+  gap: var(--espacio-6);
+  padding: var(--espacio-2) 0;
+}
+.tarjeta-producto-colores li {
+  box-sizing: border-box;
+  /* Figma tiene aquí un valor escrito (14 × 14); coincide con --espacio-14. */
+  width: var(--espacio-14);
+  height: var(--espacio-14);
+  border: var(--grosor-fino) solid var(--color-borde-control);
+}
+.color--azul-alberca { background: var(--color-producto-azul-alberca); }
+.color--carbon { background: var(--color-producto-carbon); }
+.color--concreto { background: var(--color-producto-concreto); }
+
+.tarjeta-producto-tallas { gap: var(--espacio-12); }
+.tarjeta-producto-tallas s { color: var(--color-texto-secundario); }
+
+
+/* =========================================================
+   Molécula: Tarjeta de corte
+   <button class="tarjeta-corte" aria-pressed="false">
+     <span class="tarjeta-corte-foto"><img src="…" alt=""></span>
+     <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">02</span><span class="tarjeta-corte-nombre t-corte-nombre">Trunk</span></span>
+   </button>
+   Elegida: aria-pressed="true".
+   ========================================================= */
+
+.tarjeta-corte {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--espacio-14);
+  /* Figma tiene aquí valores escritos (foto de 443 × 240), no variables. */
+  width: 443px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+.tarjeta-corte-foto { height: 240px; }
+
+.tarjeta-corte-pie {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-10);
+}
+
+/* Elegida: borde naranja por dentro, encima de la foto; nombre como el
+   estilo Etiqueta/Total de Figma (negrita). */
+.tarjeta-corte[aria-pressed="true"] .tarjeta-corte-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--grosor-elegido) solid var(--color-borde-elegido);
+}
+.tarjeta-corte[aria-pressed="true"] .tarjeta-corte-numero { color: var(--color-texto-acento); }
+.tarjeta-corte[aria-pressed="true"] .tarjeta-corte-nombre { font-weight: 700; }
+
+
+/* =========================================================
+   Moléculas: Totales del carrito y Detalle del pedido
+   Listas <dl>: cada fila es un <div> con <dt> y <dd>.
+   Ocupan el ancho de su contenedor (395 y 720 px en Figma).
+   ========================================================= */
+
+.totales,
+.detalle-pedido {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--color-texto-principal);
+}
+.totales { gap: var(--espacio-12); }
+.detalle-pedido { gap: var(--espacio-16); }
+
+.totales dl,
+.detalle-pedido dd,
+.totales dd,
+.totales p { margin: 0; }
+
+.totales dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+.totales dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+.totales p { color: var(--color-texto-secundario); }
+
+.totales .fila-total,
+.detalle-pedido .fila-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: var(--grosor-fino) solid var(--color-borde-linea);
+}
+.totales .fila-total { padding-top: var(--espacio-12); }
+.detalle-pedido .fila-total { padding-top: var(--espacio-16); }
+
+.detalle-pedido {
+  padding-top: var(--espacio-16);
+  border-top: var(--grosor-fino) solid var(--color-borde-linea);
+}
+.detalle-pedido > div:not(.fila-total) {
+  display: flex;
+  gap: var(--espacio-24);
+}
+.detalle-pedido > div:not(.fila-total) dt {
+  flex: none;
+  /* Figma tiene aquí un valor escrito (120 px); coincide con --espacio-120. */
+  width: var(--espacio-120);
+}
+
+
+/* =========================================================
+   Molécula: Encabezado del checkout
+   <header class="encabezado-checkout"> …Logotipo… …Volver al carrito… </header>
+   ========================================================= */
+
+.encabezado-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-24) var(--espacio-40);
+}
+
+
+/* =========================================================
+   Molécula: Qué sigue (vidrio esmerilado)
+   <section class="que-sigue"><h2 class="t-titulo-seccion">Qué sigue</h2><ol> …átomos Paso… </ol></section>
+   ========================================================= */
+
+.que-sigue {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-20);
+  padding: var(--espacio-32);
+  border: var(--grosor-fino) solid var(--color-borde-vidrio);
+  background: var(--color-superficie-vidrio-tarjeta);
+  /* Desenfoque de 32 px: efecto de Figma, no una variable. */
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  color: var(--color-texto-principal);
+}
+.que-sigue h2,
+.que-sigue h3,
+.que-sigue ol { margin: 0; }
+.que-sigue ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-20);
+  padding: 0;
+}
+
+
+/* #########################################################
+   ORGANISMOS
+   Secciones completas de las pantallas. Combinan átomos y
+   moléculas ya aprobados; aquí solo va su acomodo.
+   ######################################################### */
+
+
+/* Piezas pequeñas que agregan los organismos a lo ya aprobado */
+
+/* Un Botón también puede ser un enlace (Ir a pagar). */
+a.boton { text-decoration: none; }
+
+/* Campo de formulario con lista (Día y Horario del punto de entrega).
+   Mismo aspecto que el campo de texto; la flecha ▾ va a la derecha. */
+.campo select {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--espacio-56);
+  margin: 0;
+  padding: 0 var(--espacio-40) 0 var(--espacio-16);
+  border: var(--grosor-fino) solid var(--color-borde-control);
+  border-radius: var(--radio-recto);
+  background: var(--color-superficie-campo);
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+.campo select option {
+  background: var(--color-superficie-pagina);
+  color: var(--color-texto-principal);
+}
+.campo-lista { position: relative; display: block; }
+.campo-lista::after {
+  content: "▾" / "";
+  position: absolute;
+  top: 50%;
+  right: var(--espacio-16);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.campo select:focus {
+  outline: none;
+  border-color: var(--color-borde-fuerte);
+  box-shadow: inset 0 0 0 var(--grosor-fino) var(--color-borde-fuerte);
+}
+
+/* Aparece con un fundido corto (paneles de entrega y de pago).
+   La duración es de código: Figma no la escribe. */
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+/* =========================================================
+   Organismo: Encabezado del sitio
+   <header class="encabezado-sitio">
+     Logotipo · <nav> con el menú por corte · botón Carrito
+   </header>
+   Sección activa: aria-current="page" en el enlace del corte.
+   El número va entonces sobre el chip naranja.
+   ========================================================= */
+
+.encabezado-sitio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-24) var(--espacio-40);
+  color: var(--color-texto-principal);
+}
+
+.encabezado-sitio a.logotipo { text-decoration: none; }
+.encabezado-sitio a.logotipo:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
+}
+
+.encabezado-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-36);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Enlaces del menú y botón Carrito: usan .enlace-texto (mismo tinte
+   de hover y mismo foco), sin subrayado. */
+.encabezado-menu .enlace-texto,
+.encabezado-carrito {
+  display: flex;
+  align-items: center;
+}
+.encabezado-menu .enlace-texto { gap: var(--espacio-8); }
+.encabezado-carrito { gap: var(--espacio-6); }
+
+/* Chip de la sección activa: número en Carbón, en negrita, sobre naranja.
+   Borde Carbón de 1 px por fuera (no cambia el tamaño): cuando pasa
+   contenido claro bajo la Cabecera fija, el naranja contra el fondo baja
+   a 2.66:1; con el borde, la orilla del chip es naranja contra Carbón,
+   4.73:1, pase lo que pase por debajo. */
+.encabezado-menu [aria-current="page"] .encabezado-numero {
+  /* Figma tiene aquí valores escritos (2 px arriba y abajo, 5 px a los
+     lados y esquinas de 4 px), no variables. */
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--color-acento-boya);
+  box-shadow: 0 0 0 var(--grosor-fino) var(--color-texto-sobre-claro);
+  color: var(--color-texto-sobre-claro);
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   Organismo: Cabecera fija (Listado y Producto)
+   <div class="cabecera-fija"> Barra de confianza + Encabezado del sitio </div>
+   Queda fija arriba al bajar (position: sticky; top: 0).
+   ========================================================= */
+
+.cabecera-fija {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-superficie-vidrio-banda);
+  /* Desenfoque de 32 px: efecto de Figma, no una variable. */
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+}
+
+
+/* =========================================================
+   Organismo: Pie
+   <footer class="pie"> textos de ayuda · Logotipo (pie, claro) </footer>
+   Es claro: el texto va en Carbón. Los textos de ayuda (Envíos,
+   Cambios y devoluciones, Guía de tallas, Contacto) son solo texto:
+   no se pueden tocar, sin subrayado, sin hover y sin foco, como Guía
+   de tallas en el Selector de talla.
+   ========================================================= */
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-36) var(--espacio-40);
+  background: var(--color-superficie-clara);
+  color: var(--color-texto-sobre-claro);
+}
+
+.pie-ayuda {
+  display: flex;
+  gap: var(--espacio-36);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+
+/* =========================================================
+   Organismo: Galería del producto
+   <div class="galeria" style="--elegida: 0">
+     <div class="galeria-fotos" role="group" aria-label="Vistas del producto"> 4 átomos Vista de galería </div>
+     <div class="galeria-marea" aria-hidden="true"> boya y "Vista elegida" </div>
+   </div>
+   Un clic en una vista la elige (js/componentes.js): crece a 448 × 600,
+   las demás se recorren y la boya se mueve debajo de ella.
+   --elegida es el número de la vista elegida, contando desde 0.
+   ========================================================= */
+
+.galeria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  /* Figma: 4 vistas, la elegida de 448 y las otras de 288, separadas 16. */
+  width: 1360px;
+}
+
+.galeria-fotos {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--espacio-16);
+}
+
+/* Transición suave de tamaño y de la boya. La duración es de código:
+   Figma no la escribe. */
+.galeria .vista,
+.galeria .vista-foto {
+  transition: width 300ms ease, height 300ms ease;
+}
+
+/* Línea de marea: raya base, una marca corta cada 16 px y una larga
+   cada 80 px. Figma tiene aquí valores escritos sin variable; los
+   colores son Concreto claro al 45 % (--color-borde-control), al 25 %
+   (--color-borde-linea) y al 50 % (sin variable: se calcula). */
+.galeria-marea {
+  --marca-larga: color-mix(in srgb, var(--prim-concreto-claro) 50%, transparent);
+  --marca-corta: var(--color-borde-linea);
+  position: relative;
+  height: var(--espacio-40);
+  padding-bottom: var(--espacio-4);
+  box-sizing: content-box;
+  background:
+    linear-gradient(var(--color-borde-control), var(--color-borde-control)) 0 10px / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--marca-larga) 0 1px, transparent 1px 80px) 0 11px / calc(100% + 1px) 14px no-repeat,
+    repeating-linear-gradient(to right,
+      transparent 0 16px, var(--marca-corta) 16px 17px,
+      transparent 17px 32px, var(--marca-corta) 32px 33px,
+      transparent 33px 48px, var(--marca-corta) 48px 49px,
+      transparent 49px 64px, var(--marca-corta) 64px 65px,
+      transparent 65px 80px) 0 11px / 100% 7px no-repeat;
+}
+
+/* La boya va al centro de la vista elegida: cada vista chica mide 288
+   más 16 de separación, y la mitad de la elegida es 224. */
+.galeria-boya,
+.galeria-marea-texto {
+  position: absolute;
+  left: calc(var(--elegida, 0) * (288px + var(--espacio-16)) + 224px);
+  transition: left 300ms ease;
+}
+.galeria-boya {
+  top: var(--espacio-2);
+  width: var(--espacio-16);
+  height: var(--espacio-16);
+  margin-left: calc(-1 * var(--espacio-8));
+  border-radius: var(--radio-circulo);
+  background: var(--color-acento-boya);
+}
+.galeria-marea-texto {
+  /* Figma: 22 px desde arriba y 16 px a la derecha del centro de la boya. */
+  top: 22px;
+  margin-left: var(--espacio-16);
+  color: var(--color-texto-acento);
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   Organismos: Selector de entrega y Selector de pago
+   <div class="selector-forma">
+     <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+       2 átomos Opción (radio con el mismo name; data-panel="id del panel")
+     </div>
+     <div class="selector-forma-panel" id="…"> campos de esa forma </div>
+   </div>
+   Al elegir una opción se ve solo su panel (js/componentes.js).
+   Sin panel (Pagar al recibir): no se muestran campos.
+   Error: aria-invalid="true" en cada campo obligatorio vacío.
+   ========================================================= */
+
+.selector-forma {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-20);
+  color: var(--color-texto-principal);
+}
+
+.selector-forma-opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--espacio-16);
+}
+
+.selector-forma-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  animation: aparecer 200ms ease;
+}
+.selector-forma-panel--punto { gap: var(--espacio-20); }
+.selector-forma-panel p { margin: 0; }
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-16);
+}
+
+
+/* =========================================================
+   Organismo: Resumen del pedido (vidrio esmerilado)
+   <aside class="resumen"> cabeza · producto · cuentas · total · botón </aside>
+   El botón del pago va adentro. Queda fijo al bajar
+   (position: sticky): ningún contenedor de arriba lleva
+   overflow: hidden, y el resumen (481 px) es más bajo que la ventana.
+   --resumen-arriba: distancia al borde de arriba de la ventana.
+   ========================================================= */
+
+.resumen {
+  position: sticky;
+  top: var(--resumen-arriba, var(--espacio-56));
+  align-self: flex-start;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-20);
+  /* Figma tiene aquí un valor escrito (440 px de ancho), no una variable. */
+  width: 440px;
+  padding: var(--espacio-32);
+  border: var(--grosor-fino) solid var(--color-borde-vidrio);
+  background: var(--color-superficie-vidrio-tarjeta);
+  /* Desenfoque de 32 px: efecto de Figma, no una variable. */
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  color: var(--color-texto-principal);
+}
+.resumen h2,
+.resumen h3,
+.resumen p,
+.resumen dl,
+.resumen dd { margin: 0; }
+
+.resumen-cabeza,
+.resumen-producto-cabeza,
+.resumen-cuentas > div,
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+}
+.resumen-cabeza,
+.resumen-total { align-items: center; }
+
+.resumen-producto {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-16);
+}
+.resumen-producto img {
+  flex: none;
+  /* Figma tiene aquí un valor escrito (72 × 88), no una variable. */
+  width: 72px;
+  height: 88px;
+  object-fit: cover;
+}
+.resumen-producto-datos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+.resumen-detalle { color: var(--color-texto-secundario); }
+
+.resumen-linea {
+  height: var(--grosor-fino);
+  margin: 0;
+  border: 0;
+  background: var(--color-borde-linea);
+}
+
+.resumen-cuentas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-20);
+}
+
+.resumen-aviso { color: var(--color-texto-secundario); }
+.resumen .boton { width: 100%; }
+
+
+/* =========================================================
+   Organismo: Panel del carrito (vidrio esmerilado)
+   <div class="panel-carrito-fondo"></div>
+   <aside class="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="…">
+     cabeza · Línea del carrito · Totales del carrito · Ir a pagar · Seguir comprando
+   </aside>
+   Entra por la derecha sobre la página atenuada (Carbón al 60 %).
+   Abrir: el botón Carrito del encabezado (aria-expanded). Cerrar: el
+   botón Cerrar, la tecla Escape o un clic en la página atenuada.
+   ========================================================= */
+
+.panel-carrito {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* Figma tiene aquí valores escritos (460 × 900): el alto es el de la
+     ventana. */
+  width: 460px;
+  height: 900px;
+  padding: var(--espacio-32);
+  border-left: var(--grosor-fino) solid var(--color-borde-vidrio);
+  background: var(--color-superficie-vidrio-panel);
+  /* Desenfoque de 32 px: efecto de Figma, no una variable. */
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  color: var(--color-texto-principal);
+}
+.panel-carrito h2 { margin: 0; }
+
+.panel-carrito-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--espacio-32);
+}
+
+/* Lo de abajo (totales y botones) queda pegado al pie del panel. */
+.panel-carrito .totales {
+  margin-top: auto;
+  margin-bottom: var(--espacio-24);
+}
+.panel-carrito .boton { align-self: flex-start; }
+.panel-carrito-seguir {
+  align-self: center;
+  margin-top: var(--espacio-16);
+}
+
+/* En la tienda: fijo a la derecha, del alto de la ventana. */
+.panel-carrito--flotante {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 11;
+  height: 100vh;
+  transform: translateX(100%);
+  transition: transform 300ms ease;
+}
+.panel-carrito--flotante.abierto { transform: none; }
+
+/* Página atenuada detrás del panel. Figma usa Carbón al 60 % sin
+   variable; es el mismo valor que --color-superficie-capa-sobre-foto. */
+.panel-carrito-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--color-superficie-capa-sobre-foto);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.panel-carrito-fondo.abierto { opacity: 1; }
+
+/* Quien pide menos movimiento ve los cambios sin animación. */
+@media (prefers-reduced-motion: reduce) {
+  .galeria .vista,
+  .galeria .vista-foto,
+  .galeria-boya,
+  .galeria-marea-texto,
+  .panel-carrito--flotante,
+  .panel-carrito-fondo { transition: none; }
+  .selector-forma-panel { animation: none; }
+}
