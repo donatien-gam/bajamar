@@ -2,13 +2,146 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>bajamar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trajes de baño · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
+  <script src="js/componentes.js" defer></script>
 </head>
-<body>
-  <main>
-    <p>bajamar: sitio en construcción</p>
+<!-- Pantalla 01 · Listado. Figma, página 06, "User flow hifi V.4", "Hi-fi · 01 Listado".
+     index.html?corte=trunk abre el listado con un corte elegido. -->
+<body class="fondo-pagina">
+  <!-- Organismo: Cabecera fija (Barra de confianza + Encabezado del sitio) -->
+  <div class="cabecera-fija">
+    <ul class="barra-confianza t-etiqueta-pequena">
+      <li>Envío a domicilio en CDMX</li>
+      <li>Cambios y devoluciones</li>
+      <li>Paga al recibir</li>
+    </ul>
+    <header class="encabezado-sitio">
+      <a class="logotipo t-marca-logotipo-encabezado" href="index.html">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+      <nav aria-label="Menú">
+        <ul class="encabezado-menu">
+          <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=brief" data-corte="brief"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+          <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=trunk" data-corte="trunk"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+          <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=short" data-corte="short"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+          <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=accesorios" data-corte="accesorios"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado" aria-expanded="false" aria-controls="panel-carrito"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+    </header>
+  </div>
+
+  <main class="listado">
+    <div class="listado-cabeza contenedor">
+      <nav class="migas" aria-label="Migas de pan">
+        <ol class="t-etiqueta-pequena">
+          <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html">Inicio</a></li>
+          <li><span class="migas-actual" aria-current="page" data-listado="miga">Trajes de baño</span></li>
+        </ol>
+      </nav>
+      <h1 class="listado-titulo t-display-listado" data-listado="titulo">Trajes de baño</h1>
+
+      <!-- Entrada por corte: 3 Tarjetas de corte. Elegida (aria-pressed) filtra el listado. -->
+      <div class="listado-cortes" role="group" aria-label="Cortes">
+        <button type="button" class="tarjeta-corte" aria-pressed="false" data-corte="brief">
+          <span class="tarjeta-corte-foto"><img src="img/cortes/corte-brief.webp" alt=""></span>
+          <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">01</span><span class="tarjeta-corte-nombre t-corte-nombre">Brief</span></span>
+        </button>
+        <button type="button" class="tarjeta-corte" aria-pressed="false" data-corte="trunk">
+          <span class="tarjeta-corte-foto"><img src="img/cortes/corte-trunk.webp" alt=""></span>
+          <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">02</span><span class="tarjeta-corte-nombre t-corte-nombre">Trunk</span></span>
+        </button>
+        <button type="button" class="tarjeta-corte" aria-pressed="false" data-corte="short">
+          <span class="tarjeta-corte-foto"><img src="img/cortes/corte-short.webp" alt=""></span>
+          <span class="tarjeta-corte-pie"><span class="tarjeta-corte-numero t-etiqueta-numero-elegido">03</span><span class="tarjeta-corte-nombre t-corte-nombre">Short</span></span>
+        </button>
+      </div>
+
+      <div class="listado-herramientas">
+        <!-- Molécula: Filtro desplegable (Talla y Color). Marcar una opción filtra al momento. -->
+        <div class="listado-filtros">
+          <div class="filtro">
+            <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="filtro-talla">Talla <span aria-hidden="true">▾</span></button>
+            <div class="filtro-lista" id="filtro-talla" role="group" aria-label="Talla" hidden>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="XS" autocomplete="off">XS</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="S" autocomplete="off">S</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="M" autocomplete="off">M</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="L" autocomplete="off">L</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="XL" autocomplete="off">XL</label>
+            </div>
+          </div>
+          <div class="filtro">
+            <button type="button" class="control-pequeno t-control-pequeno" aria-expanded="false" aria-controls="filtro-color">Color <span aria-hidden="true">▾</span></button>
+            <div class="filtro-lista" id="filtro-color" role="group" aria-label="Color" hidden>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="azul-alberca" autocomplete="off"><span class="filtro-muestra color--azul-alberca" aria-hidden="true"></span>Azul alberca</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="carbon" autocomplete="off"><span class="filtro-muestra color--carbon" aria-hidden="true"></span>Carbón</label>
+              <label class="filtro-opcion casilla"><input type="checkbox" value="concreto" autocomplete="off"><span class="filtro-muestra color--concreto" aria-hidden="true"></span>Concreto</label>
+            </div>
+          </div>
+        </div>
+        <div class="listado-orden">
+          <p class="t-cuerpo-base" data-listado="conteo" aria-live="polite" tabindex="-1">12 productos · Precios en MXN</p>
+          <!-- Átomo: Control pequeño. Activo (aria-pressed) mientras ordena por precio. -->
+          <button type="button" class="control-pequeno t-control-pequeno" aria-pressed="false" data-listado="orden">Ordenar: precio <span aria-hidden="true">▾</span><span class="solo-lector" data-listado="orden-estado"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banda de vidrio esmerilado con las Tarjetas de producto (las arma js/tienda.js). -->
+    <section class="banda-vidrio listado-banda" aria-label="Productos">
+      <div class="listado-productos contenedor" data-listado="productos"></div>
+      <div class="listado-vacio contenedor" data-listado="vacio" hidden>
+        <!-- Texto aprobado por Donatien; Figma no lo tiene. -->
+        <p class="t-cuerpo-grande">Ningún producto coincide con estos filtros</p>
+        <button type="button" class="boton boton--secundario t-boton-secundario" data-listado="limpiar">Limpiar filtros</button>
+      </div>
+    </section>
   </main>
+
+  <!-- Organismo: Pie -->
+  <footer class="pie">
+    <ul class="pie-ayuda t-menu-pie">
+      <li>Envíos</li>
+      <li>Cambios y devoluciones</li>
+      <li>Guía de tallas</li>
+      <li>Contacto</li>
+    </ul>
+    <span class="logotipo logotipo--pie logotipo--claro t-marca-logotipo-pie">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+  </footer>
+
+  <!-- Pantalla 03 · Organismo: Panel del carrito. Lo abre Carrito; lo llena js/tienda.js. -->
+  <div class="panel-carrito-fondo" hidden></div>
+  <aside class="panel-carrito panel-carrito--flotante" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="panel-carrito-titulo" hidden>
+    <div class="panel-carrito-cabeza">
+      <h2 class="t-titulo-panel" id="panel-carrito-titulo">Tu carrito (0)</h2>
+      <button type="button" class="panel-carrito-cerrar enlace-texto enlace-texto--sin-subrayado t-etiqueta-numero-elegido">Cerrar <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="panel-carrito-lineas" data-carrito="lineas"></div>
+    <!-- Carrito vacío: el enlace al Listado es "Seguir comprando", más abajo. -->
+    <p class="panel-carrito-vacio t-cuerpo-base" data-carrito="vacio" hidden>Tu carrito está vacío</p>
+    <div class="totales" data-carrito="totales">
+      <dl>
+        <div class="t-cuerpo-base"><dt>Subtotal</dt><dd data-carrito="subtotal"></dd></div>
+        <div class="t-cuerpo-base"><dt>Envío</dt><dd>Gratis al recoger o $100 a domicilio</dd></div>
+        <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total" data-carrito="total"></dd></div>
+      </dl>
+      <p class="t-cuerpo-pequeno">Eliges cómo recibirlo en el checkout.</p>
+    </div>
+    <a class="boton t-boton-principal" href="checkout.html" data-carrito="ir-a-pagar"><span class="boton-boya" aria-hidden="true"></span>Ir a pagar</a>
+    <a class="panel-carrito-seguir enlace-texto t-enlace-base" href="index.html">Seguir comprando</a>
+  </aside>
 </body>
 </html>

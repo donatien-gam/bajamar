@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar compra · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+</head>
+<!-- Pantalla 04 · Checkout. Figma, página 06, "User flow hifi V.4", "Hi-fi · 04 Checkout".
+     Con el carrito vacío, vuelve al listado. -->
+<body class="fondo-pagina">
+
+  <!-- Molécula: Encabezado del checkout. Sin menú, para no salir del pago.
+       Volver al carrito abre el Panel del carrito, igual que Editar. -->
+  <header class="encabezado-checkout">
+    <span class="logotipo t-marca-logotipo-encabezado">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+    <button type="button" class="enlace-texto enlace-texto--sin-subrayado t-menu-carrito" aria-expanded="false" aria-controls="panel-carrito">Volver al carrito</button>
+  </header>
+
+  <main>
+    <!-- Compra como invitado. novalidate: los errores los marca js/componentes.js
+         con el estilo del kit. Nada se envía: la tarjeta es solo de muestra. -->
+    <form class="checkout checkout-pagina" novalidate>
+      <div class="checkout-formulario">
+        <h1 class="t-display-checkout">Finalizar compra</h1>
+
+        <section class="checkout-seccion" aria-labelledby="titulo-contacto">
+          <h2 class="t-titulo-seccion" id="titulo-contacto">1. Contacto</h2>
+          <div class="fila-campos">
+            <div class="campo">
+              <label class="t-etiqueta-campo-de-formulario" for="checkout-correo">Correo</label>
+              <input class="t-cuerpo-campo" id="checkout-correo" type="email" placeholder="tu@correo.com" required autocomplete="email">
+              <p class="mensaje-error t-cuerpo-pequeno" id="checkout-correo-error" data-vacio="Completa este campo para continuar" data-formato="Correo inválido">Completa este campo para continuar</p>
+            </div>
+            <div class="campo">
+              <label class="t-etiqueta-campo-de-formulario" for="checkout-telefono">Teléfono</label>
+              <input class="t-cuerpo-campo" id="checkout-telefono" type="tel" required inputmode="tel" autocomplete="tel">
+              <p class="mensaje-error t-cuerpo-pequeno" id="checkout-telefono-error">Completa este campo para continuar</p>
+            </div>
+          </div>
+          <label class="casilla t-cuerpo-base"><input type="checkbox" autocomplete="off">Quiero recibir novedades por correo</label>
+        </section>
+
+        <section class="checkout-seccion" aria-labelledby="titulo-entrega">
+          <h2 class="t-titulo-seccion" id="titulo-entrega">2. Entrega</h2>
+          <!-- Organismo: Selector de entrega. Como Figma, empieza en Recoger en un punto. -->
+          <div class="selector-forma">
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de entrega">
+              <label class="opcion">
+                <input type="radio" name="entrega" value="domicilio" autocomplete="off" data-entrega="domicilio" data-panel="checkout-domicilio">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Envío a domicilio</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Llega el <span data-llega>viernes 18 de diciembre</span> · $100</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="entrega" value="punto" autocomplete="off" data-entrega="punto" data-panel="checkout-punto" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Recoger en un punto de entrega</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Eliges el punto, el día y el horario · Gratis</span>
+                </span>
+              </label>
+            </div>
+            <div class="selector-forma-panel" id="checkout-domicilio" hidden>
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="checkout-calle">Calle y número</label>
+                <input class="t-cuerpo-campo" id="checkout-calle" type="text" placeholder="Calle 00" required autocomplete="address-line1">
+                <p class="mensaje-error t-cuerpo-pequeno" id="checkout-calle-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-colonia">Colonia</label>
+                  <input class="t-cuerpo-campo" id="checkout-colonia" type="text" placeholder="Colonia" required autocomplete="address-level3">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-colonia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-cp">Código postal</label>
+                  <input class="t-cuerpo-campo" id="checkout-cp" type="text" placeholder="00000" required inputmode="numeric" autocomplete="postal-code">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-cp-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-alcaldia">Alcaldía</label>
+                  <input class="t-cuerpo-campo" id="checkout-alcaldia" type="text" placeholder="Alcaldía" required autocomplete="address-level2">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-alcaldia-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-referencias">Referencias (opcional)</label>
+                  <input class="t-cuerpo-campo" id="checkout-referencias" type="text" placeholder="Entre calles, color de fachada">
+                </div>
+              </div>
+            </div>
+            <div class="selector-forma-panel selector-forma-panel--punto" id="checkout-punto">
+              <p class="t-etiqueta-grupo" id="checkout-puntos-etiqueta">Elige tu punto de entrega</p>
+              <div class="selector-punto" role="radiogroup" aria-labelledby="checkout-puntos-etiqueta">
+                <label class="opcion">
+                  <input type="radio" name="punto" value="norte" autocomplete="off">
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Indios Verdes</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Norte · Línea 3 · Gustavo A. Madero</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="punto" value="centro" autocomplete="off" checked>
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Bellas Artes</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Centro · Líneas 2 y 8 · Centro Histórico</span>
+                  </span>
+                </label>
+                <label class="opcion">
+                  <input type="radio" name="punto" value="sur" autocomplete="off">
+                  <span class="opcion-textos">
+                    <span class="opcion-titulo t-opcion-titulo">Metro Taxqueña</span>
+                    <span class="opcion-detalle t-cuerpo-pequeno">Sur · Línea 2 · Coyoacán</span>
+                  </span>
+                </label>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-dia">Día</label>
+                  <span class="campo-lista"><select class="t-cuerpo-campo" id="checkout-dia" data-dias>
+                    <option>Sábado 19 de diciembre</option>
+                    <!-- js/componentes.js cambia esta opción por 5 días: desde 2 días después de hoy. -->
+                  </select></span>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-horario">Horario</label>
+                  <span class="campo-lista"><select class="t-cuerpo-campo" id="checkout-horario">
+                    <option>11:00 a 14:00</option>
+                    <option>16:00 a 19:00</option>
+                  </select></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="checkout-seccion" aria-labelledby="titulo-pago">
+          <h2 class="t-titulo-seccion" id="titulo-pago">3. Pago</h2>
+          <!-- Organismo: Selector de pago. Como Figma, empieza en Pagar al recibir. -->
+          <div class="selector-forma">
+            <div class="selector-forma-opciones" role="radiogroup" aria-label="Forma de pago">
+              <label class="opcion">
+                <input type="radio" name="pago" value="tarjeta" autocomplete="off" data-pago="tarjeta" data-panel="checkout-tarjeta">
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Tarjeta de crédito o débito</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pago en la página</span>
+                </span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="pago" value="recibir" autocomplete="off" data-pago="recibir" checked>
+                <span class="opcion-textos">
+                  <span class="opcion-titulo t-opcion-titulo">Pagar al recibir</span>
+                  <span class="opcion-detalle t-cuerpo-pequeno">Pagas cuando tienes tu pedido en mano. Una garantía si es tu primera compra con Bajamar.</span>
+                </span>
+              </label>
+            </div>
+            <!-- Tarjeta: solo de muestra. autocomplete="off" y nada se guarda ni se envía. -->
+            <div class="selector-forma-panel" id="checkout-tarjeta" hidden>
+              <div class="campo">
+                <label class="t-etiqueta-campo-de-formulario" for="checkout-numero">Número de tarjeta</label>
+                <input class="t-cuerpo-campo" id="checkout-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+                <p class="mensaje-error t-cuerpo-pequeno" id="checkout-numero-error">Completa este campo para continuar</p>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-vencimiento">Vencimiento</label>
+                  <input class="t-cuerpo-campo" id="checkout-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-vencimiento-error">Completa este campo para continuar</p>
+                </div>
+                <div class="campo">
+                  <label class="t-etiqueta-campo-de-formulario" for="checkout-codigo">Código de seguridad</label>
+                  <input class="t-cuerpo-campo" id="checkout-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                  <p class="mensaje-error t-cuerpo-pequeno" id="checkout-codigo-error">Completa este campo para continuar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Organismo: Resumen del pedido. position: sticky, con el botón adentro.
+           Ningún contenedor de arriba lleva overflow: hidden. -->
+      <aside class="resumen" aria-labelledby="checkout-resumen-titulo" data-subtotal="0">
+        <div class="resumen-cabeza">
+          <h2 class="t-titulo-seccion" id="checkout-resumen-titulo">Resumen</h2>
+          <button type="button" class="enlace-texto t-enlace-base" aria-expanded="false" aria-controls="panel-carrito">Editar</button>
+        </div>
+        <!-- Los productos del carrito (js/tienda.js). -->
+        <div class="resumen-productos" data-resumen="productos"></div>
+        <hr class="resumen-linea">
+        <dl class="resumen-cuentas t-cuerpo-base">
+          <div><dt>Subtotal</dt><dd data-resumen="subtotal"></dd></div>
+          <div><dt data-resumen="entrega">Recoger en Metro Bellas Artes</dt><dd data-resumen="envio">Gratis</dd></div>
+        </dl>
+        <hr class="resumen-linea">
+        <div class="resumen-total"><p class="t-etiqueta-total">Total</p><p class="t-precio-total"><span class="monto"><span>$</span><span data-resumen="total"></span><span> MXN</span></span></p></div>
+        <p class="resumen-aviso t-cuerpo-pequeno" data-resumen="aviso">El mismo total que viste en el carrito.</p>
+        <button type="submit" class="boton t-boton-principal"><span class="boton-boya" aria-hidden="true"></span><span data-resumen="boton">Confirmar pedido</span></button>
+      </aside>
+    </form>
+  </main>
+
+  <!-- Pantalla 03 · Organismo: Panel del carrito. Lo abre Carrito; lo llena js/tienda.js. -->
+  <div class="panel-carrito-fondo" hidden></div>
+  <aside class="panel-carrito panel-carrito--flotante" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="panel-carrito-titulo" hidden>
+    <div class="panel-carrito-cabeza">
+      <h2 class="t-titulo-panel" id="panel-carrito-titulo">Tu carrito (0)</h2>
+      <button type="button" class="panel-carrito-cerrar enlace-texto enlace-texto--sin-subrayado t-etiqueta-numero-elegido">Cerrar <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="panel-carrito-lineas" data-carrito="lineas"></div>
+    <!-- Carrito vacío: el enlace al Listado es "Seguir comprando", más abajo. -->
+    <p class="panel-carrito-vacio t-cuerpo-base" data-carrito="vacio" hidden>Tu carrito está vacío</p>
+    <div class="totales" data-carrito="totales">
+      <dl>
+        <div class="t-cuerpo-base"><dt>Subtotal</dt><dd data-carrito="subtotal"></dd></div>
+        <div class="t-cuerpo-base"><dt>Envío</dt><dd>Gratis al recoger o $100 a domicilio</dd></div>
+        <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total" data-carrito="total"></dd></div>
+      </dl>
+      <p class="t-cuerpo-pequeno">Eliges cómo recibirlo en el checkout.</p>
+    </div>
+    <a class="boton t-boton-principal" href="checkout.html" data-carrito="ir-a-pagar"><span class="boton-boya" aria-hidden="true"></span>Ir a pagar</a>
+    <a class="panel-carrito-seguir enlace-texto t-enlace-base" href="index.html">Seguir comprando</a>
+  </aside>
+</body>
+</html>

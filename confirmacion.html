@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido confirmado · bajamar</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: solo los pesos que usan los estilos de texto de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/texto.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+</head>
+<!-- Pantalla 05 · Confirmación. Figma, página 06, "User flow hifi V.4", "Hi-fi · 05 Confirmación". -->
+<body class="fondo-pagina">
+
+  <!-- Organismo: Encabezado del sitio, sin sección activa (Figma no usa aquí la Cabecera fija). -->
+  <header class="encabezado-sitio">
+    <a class="logotipo t-marca-logotipo-encabezado" href="index.html">bajamar<span class="logotipo-boya" aria-hidden="true"></span></a>
+    <nav aria-label="Menú">
+      <ul class="encabezado-menu">
+        <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=brief" data-corte="brief"><span class="encabezado-numero t-menu-numero">01</span><span class="t-menu-enlace">Brief</span></a></li>
+        <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=trunk" data-corte="trunk"><span class="encabezado-numero t-menu-numero">02</span><span class="t-menu-enlace">Trunk</span></a></li>
+        <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=short" data-corte="short"><span class="encabezado-numero t-menu-numero">03</span><span class="t-menu-enlace">Short</span></a></li>
+        <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html?corte=accesorios" data-corte="accesorios"><span class="encabezado-numero t-menu-numero">04</span><span class="t-menu-enlace">Accesorios</span></a></li>
+      </ul>
+    </nav>
+    <button type="button" class="encabezado-carrito enlace-texto enlace-texto--sin-subrayado" aria-expanded="false" aria-controls="panel-carrito"><span class="t-menu-carrito">Carrito</span><span class="t-menu-contador" aria-hidden="true">[0]</span><span class="solo-lector">, 0 productos</span></button>
+  </header>
+
+  <!-- Sin pedido guardado se ve el ejemplo de Figma; con pedido, js/tienda.js
+       pone su número, su entrega, su pago y su total. -->
+  <main class="confirmacion" data-confirmacion="pagina">
+    <div class="confirmacion-columna">
+      <!-- Átomo: Ícono de pedido confirmado -->
+      <span class="icono-confirmado"><img src="img/iconos/check.svg" alt=""></span>
+
+      <div class="confirmacion-titulo">
+        <h1 class="t-display-confirmacion">Pedido <span data-confirmacion="numero">#1048</span> confirmado</h1>
+        <p class="t-cuerpo-grande">Te enviamos el detalle a tu correo.</p>
+      </div>
+
+      <!-- Molécula: Qué sigue -->
+      <div class="que-sigue">
+        <h2 class="t-titulo-seccion">Qué sigue</h2>
+        <ol>
+          <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">1</span><span class="t-cuerpo-paso">Preparamos tu pedido.</span></li>
+          <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">2</span><span class="t-cuerpo-paso" data-confirmacion="paso-entrega">Lo recoges en Metro Bellas Artes el sábado 19 de diciembre, de 11:00 a 14:00.</span></li>
+          <li class="paso"><span class="paso-numero t-etiqueta-numero-elegido">3</span><span class="t-cuerpo-paso" data-confirmacion="paso-pago">Pagas el total al recibirlo.</span></li>
+        </ol>
+      </div>
+
+      <!-- WhatsApp y correo: solo texto, sin enlace, como los del Pie. -->
+      <p class="t-cuerpo-campo">¿Dudas con tu pedido? Escríbenos por <span class="confirmacion-destacado">WhatsApp</span> o <span class="confirmacion-destacado">correo</span>.</p>
+
+      <!-- Molécula: Detalle del pedido -->
+      <dl class="detalle-pedido">
+        <div><dt class="t-etiqueta-detalle">Entrega</dt><dd class="t-cuerpo-campo" data-confirmacion="detalle-entrega">Metro Bellas Artes, Líneas 2 y 8 · Centro Histórico</dd></div>
+        <div><dt class="t-etiqueta-detalle">Pago</dt><dd class="t-cuerpo-campo" data-confirmacion="detalle-pago">Al recibir · <span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+        <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total" data-confirmacion="detalle-total"><span class="monto"><span>$</span><span>549</span><span> MXN</span></span></dd></div>
+      </dl>
+
+      <div class="confirmacion-acciones">
+        <a class="boton boton--secundario t-boton-secundario" href="index.html">Seguir comprando</a>
+        <!-- Crear cuenta es opcional: solo texto, no hay pantalla de cuenta. -->
+        <p class="t-cuerpo-base">Guarda tus datos para tu próxima compra. <span class="confirmacion-destacado">Crear cuenta</span></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Organismo: Pie -->
+  <footer class="pie">
+    <ul class="pie-ayuda t-menu-pie">
+      <li>Envíos</li>
+      <li>Cambios y devoluciones</li>
+      <li>Guía de tallas</li>
+      <li>Contacto</li>
+    </ul>
+    <span class="logotipo logotipo--pie logotipo--claro t-marca-logotipo-pie">bajamar<span class="logotipo-boya" aria-hidden="true"></span></span>
+  </footer>
+
+  <!-- Pantalla 03 · Organismo: Panel del carrito. Lo abre Carrito; lo llena js/tienda.js. -->
+  <div class="panel-carrito-fondo" hidden></div>
+  <aside class="panel-carrito panel-carrito--flotante" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="panel-carrito-titulo" hidden>
+    <div class="panel-carrito-cabeza">
+      <h2 class="t-titulo-panel" id="panel-carrito-titulo">Tu carrito (0)</h2>
+      <button type="button" class="panel-carrito-cerrar enlace-texto enlace-texto--sin-subrayado t-etiqueta-numero-elegido">Cerrar <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="panel-carrito-lineas" data-carrito="lineas"></div>
+    <!-- Carrito vacío: el enlace al Listado es "Seguir comprando", más abajo. -->
+    <p class="panel-carrito-vacio t-cuerpo-base" data-carrito="vacio" hidden>Tu carrito está vacío</p>
+    <div class="totales" data-carrito="totales">
+      <dl>
+        <div class="t-cuerpo-base"><dt>Subtotal</dt><dd data-carrito="subtotal"></dd></div>
+        <div class="t-cuerpo-base"><dt>Envío</dt><dd>Gratis al recoger o $100 a domicilio</dd></div>
+        <div class="fila-total"><dt class="t-etiqueta-total">Total</dt><dd class="t-precio-total" data-carrito="total"></dd></div>
+      </dl>
+      <p class="t-cuerpo-pequeno">Eliges cómo recibirlo en el checkout.</p>
+    </div>
+    <a class="boton t-boton-principal" href="checkout.html" data-carrito="ir-a-pagar"><span class="boton-boya" aria-hidden="true"></span>Ir a pagar</a>
+    <a class="panel-carrito-seguir enlace-texto t-enlace-base" href="index.html">Seguir comprando</a>
+  </aside>
+</body>
+</html>

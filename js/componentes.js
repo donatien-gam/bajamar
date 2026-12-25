@@ -137,9 +137,10 @@ const crearMonto = (numero) => {
 document.querySelectorAll('form.checkout').forEach((formulario) => {
   const resumen = formulario.querySelector('.resumen');
   const parte = (nombre) => resumen.querySelector(`[data-resumen="${nombre}"]`);
-  const subtotal = Number(resumen.dataset.subtotal);
 
   const actualizar = () => {
+    // Se lee cada vez: en la tienda cambia si editas el carrito.
+    const subtotal = Number(resumen.dataset.subtotal);
     const aDomicilio = formulario.querySelector('[data-entrega="domicilio"]').checked;
     const conTarjeta = formulario.querySelector('[data-pago="tarjeta"]').checked;
     const punto = formulario.querySelector('.selector-punto input:checked');
@@ -160,13 +161,24 @@ document.querySelectorAll('form.checkout').forEach((formulario) => {
     evento.preventDefault(); // Nunca se envía.
     const obligatorios = [...formulario.querySelectorAll('input[required]')]
       .filter((campo) => !campo.closest('[hidden]'));
-    const vacios = obligatorios.filter((campo) => !campo.value.trim());
-    obligatorios.forEach((campo) => marcarError(campo, vacios.includes(campo)));
+    // Un correo escrito mal también es error: "Correo inválido".
+    const malEscrito = (campo) => campo.type === 'email' && campo.value.trim() && !campo.validity.valid;
+    const vacios = obligatorios.filter((campo) => !campo.value.trim() || malEscrito(campo));
+    obligatorios.forEach((campo) => {
+      const mensaje = campo.closest('.campo').querySelector('.mensaje-error');
+      if (mensaje && mensaje.dataset.formato) {
+        mensaje.textContent = malEscrito(campo) ? mensaje.dataset.formato : mensaje.dataset.vacio;
+      }
+      marcarError(campo, vacios.includes(campo));
+    });
     if (vacios.length) {
       vacios[0].focus({ preventScroll: true });
       vacios[0].scrollIntoView({ block: 'center', behavior: menosMovimiento ? 'auto' : 'smooth' });
+      return;
     }
-    // Con todo lleno, en la tienda se abre Confirmación (se programa con las pantallas).
+    // Todo lleno: la tienda (js/tienda.js) guarda el pedido y abre Confirmación.
+    // En el kit nadie escucha este aviso y no pasa nada más.
+    formulario.dispatchEvent(new CustomEvent('checkout:listo', { bubbles: true }));
   });
 });
 
@@ -206,9 +218,15 @@ if (panel) {
     abridores.forEach((abridor) => abridor.setAttribute('aria-expanded', 'false'));
     espera = setTimeout(() => { panel.hidden = true; fondo.hidden = true; }, menosMovimiento ? 0 : 300);
     if (quienAbrio) quienAbrio.focus();
+    document.dispatchEvent(new CustomEvent('panel-carrito:cerrado'));
   };
 
   abridores.forEach((boton) => boton.addEventListener('click', () => abrir(boton)));
+  // La tienda también lo abre y lo cierra con un aviso: "Agregar al carrito"
+  // lo abre (y el foco vuelve a ese botón al cerrar); "Ir a pagar" lo cierra
+  // si ya estás en el checkout.
+  document.addEventListener('panel-carrito:abrir', (evento) => abrir(evento.detail));
+  document.addEventListener('panel-carrito:cerrar', cerrar);
   panel.querySelector('.panel-carrito-cerrar').addEventListener('click', cerrar);
   fondo.addEventListener('click', cerrar);
   document.addEventListener('keydown', (evento) => {

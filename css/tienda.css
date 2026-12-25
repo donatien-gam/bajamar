@@ -1,0 +1,459 @@
+/* =========================================================
+   Bajamar · Pantallas de la tienda
+   Solo el acomodo de las 5 pantallas (márgenes, columnas, bandas).
+   Las piezas (átomos, moléculas, organismos) están en
+   css/componentes.css y no se cambian aquí.
+   Medidas de Figma, página 06, "User flow hifi V.4".
+   Necesita tokens.css, texto.css, styles.css y componentes.css antes.
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  /* Solo escritorio: el diseño es de 1440 px y se ajusta hasta 1024.
+     Más angosto no hay diseño: aparece la barra para moverse de lado.
+     (1000 y no 1024: la barra de scroll ocupa parte de la ventana.) */
+  min-width: 1000px;
+  color: var(--color-texto-principal);
+}
+
+h1, h2, p { margin: 0; }
+
+/* Un solo ancho para todas las secciones: 1440 px como máximo, al
+   centro, con los 40 px de Figma a cada lado. En una ventana más
+   angosta se encoge el contenido, no los márgenes. */
+.contenedor {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--espacio-40);
+}
+
+/* Los encabezados y el pie van de lado a lado, pero su contenido se
+   alinea con el del contenedor: 1360 px al centro. */
+.encabezado-sitio,
+.encabezado-checkout,
+.pie {
+  padding-inline: max(var(--espacio-40), calc((100% - 1360px) / 2));
+}
+
+/* Banda de vidrio esmerilado, de lado a lado (productos y galería).
+   Mismo vidrio que la Cabecera fija: Carbón al 80 % con desenfoque de
+   32 px, y una línea arriba y abajo. */
+.banda-vidrio {
+  border-block: var(--grosor-fino) solid var(--color-borde-vidrio);
+  background: var(--color-superficie-vidrio-banda);
+  /* Desenfoque de 32 px: efecto de Figma, no una variable. */
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+}
+
+/* Migas de pan: "Inicio / Trajes de baño". La diagonal es un adorno
+   que el lector de pantalla no lee, como en la Barra de confianza.
+   Figma no usa aquí estilos de texto: se usa Etiqueta pequeña
+   (12 px) y la última va en negrita. */
+.migas ol {
+  display: flex;
+  gap: var(--espacio-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.migas li + li::before {
+  content: "/" / "";
+  margin-right: var(--espacio-10);
+  font-weight: 400;
+}
+.migas-actual { font-weight: 700; }
+
+
+/* =========================================================
+   Pantalla 01 · Listado
+   ========================================================= */
+
+/* Por encima de la banda de productos: así la lista del filtro
+   abierto queda encima de las tarjetas. */
+.listado-cabeza {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--espacio-40);
+  padding-bottom: var(--espacio-56);
+}
+.listado-titulo { margin-top: var(--espacio-28); }
+
+.listado-cortes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-16);
+  margin-top: var(--espacio-48);
+}
+
+.listado-herramientas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--espacio-56);
+}
+.listado-filtros {
+  display: flex;
+  gap: var(--espacio-8);
+}
+.listado-orden {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-20);
+}
+
+/* Cuatro tarjetas por fila, 16 px entre ellas y 48 px entre filas. */
+.listado-banda {
+  padding-block: var(--espacio-40);
+  /* 96 px antes del Pie (Figma: "Espacio antes del pie"). */
+  margin-bottom: calc(var(--espacio-56) + var(--espacio-40));
+}
+.listado-productos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-48) var(--espacio-16);
+}
+
+/* Las tarjetas llenan su columna y la foto guarda la proporción de
+   Figma (443 × 240 y 328 × 360). */
+.listado-cortes .tarjeta-corte,
+.listado-productos .tarjeta-producto { width: 100%; }
+.listado-cortes .tarjeta-corte-foto {
+  height: auto;
+  aspect-ratio: 443 / 240;
+}
+.listado-productos .tarjeta-producto-foto {
+  height: auto;
+  aspect-ratio: 328 / 360;
+}
+
+/* Ningún producto cumple los filtros: mensaje y Limpiar filtros. */
+.listado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-24);
+  padding-block: var(--espacio-80);
+}
+
+
+/* =========================================================
+   Pantalla 02 · Página de producto
+   ========================================================= */
+
+/* La banda de vidrio va detrás de las fotos (680 px de alto en Figma)
+   y la Línea de marea queda debajo, sobre la foto de fondo. */
+.producto-galeria {
+  position: relative;
+  padding: var(--espacio-8) 0 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.producto-galeria::before {
+  content: "";
+  position: absolute;
+  /* Figma: la banda mide 680 px y termina 27 px antes que la galería. */
+  inset: 0 0 27px;
+  border-block: var(--grosor-fino) solid var(--color-borde-vidrio);
+  background: var(--color-superficie-vidrio-banda);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+}
+/* La galería ocupa el ancho del contenedor. Las vistas guardan las
+   medidas de Figma en proporción: en 1360 px, la elegida mide 448 y las
+   otras 288 (1312 px en total, más 3 separaciones de 16). */
+.producto-galeria .galeria {
+  container-type: inline-size;
+  position: relative;
+  width: min(1360px, 100% - 2 * var(--espacio-40));
+  margin-inline: auto;
+}
+.producto-galeria .galeria-fotos,
+.producto-galeria .galeria-marea {
+  --vista-parte: calc((100cqi - 3 * var(--espacio-16)) / 1312);
+  --vista-chica: calc(var(--vista-parte) * 288);
+  --vista-elegida: calc(var(--vista-parte) * 448);
+}
+.producto-galeria .vista { width: var(--vista-chica); }
+.producto-galeria .vista-foto { height: calc(var(--vista-parte) * 520); }
+.producto-galeria .vista[aria-pressed="true"] { width: var(--vista-elegida); }
+.producto-galeria .vista[aria-pressed="true"] .vista-foto { height: calc(var(--vista-parte) * 600); }
+.producto-galeria .galeria-boya,
+.producto-galeria .galeria-marea-texto {
+  left: calc(var(--elegida, 0) * (var(--vista-chica) + var(--espacio-16)) + var(--vista-elegida) / 2);
+}
+
+/* Dos columnas: 620 px (nombre y detalles) y 660 px (elegir y comprar),
+   separadas 80 px. En una ventana más angosta se encogen juntas; la de
+   comprar nunca baja de 440 px. */
+.producto-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 620fr) minmax(440px, 660fr);
+  align-items: start;
+  gap: clamp(var(--espacio-40), 5.5vw, var(--espacio-80));
+  padding-top: var(--espacio-40);
+  /* Figma: 104 px antes del Pie. */
+  padding-bottom: calc(var(--espacio-80) + var(--espacio-24));
+}
+
+.producto-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-28);
+  container-type: inline-size;
+}
+/* 132 px en la columna de 620 (Figma); más angosta, en proporción.
+   "estampado" es más ancho que la columna: usa parte de la separación
+   de 80 px en vez de partirse en dos. */
+.producto-nombre {
+  font-size: min(132px, 21.29cqi);
+  line-height: 0.88;
+}
+
+.producto-precio {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-14);
+}
+
+.producto-linea {
+  height: var(--grosor-fino);
+  margin: 0;
+  border: 0;
+  background: var(--color-borde-linea);
+}
+
+.producto-tela {
+  display: flex;
+  gap: var(--espacio-20);
+}
+.producto-tela-foto {
+  flex: none;
+  /* Figma tiene aquí un valor escrito (120 × 120), no una variable. */
+  width: 120px;
+  height: 120px;
+}
+.producto-tela-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.producto-tela-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-10);
+}
+/* Figma: "Tela" en negrita (13 px); no tiene estilo de texto propio. */
+.producto-tela-titulo { font-weight: 700; }
+
+/* Descripción y Cuidados: se abren y cierran (<details>). El signo
+   cambia de + a –. Hover: el tinte de siempre; foco: el contorno del kit. */
+.acordeon { border-bottom: var(--grosor-fino) solid var(--color-borde-linea); }
+.acordeon summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-20) 0;
+  list-style: none;
+  cursor: pointer;
+}
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary::after {
+  content: "+" / "";
+  font: 400 22px/1 "Archivo", sans-serif;
+}
+.acordeon[open] summary::after { content: "–" / ""; }
+.acordeon summary:hover {
+  background: var(--color-superficie-hover-sobre-oscuro);
+  box-shadow: 0 0 0 var(--espacio-4) var(--color-superficie-hover-sobre-oscuro);
+}
+.acordeon summary:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
+}
+.acordeon p { padding-bottom: var(--espacio-20); }
+.acordeon:first-child { border-top: var(--grosor-fino) solid var(--color-borde-linea); }
+
+.producto-compra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-28);
+  /* Figma: 44 px más abajo que la columna izquierda. */
+  padding-top: calc(var(--espacio-40) + var(--espacio-4));
+}
+/* "Agregar al carrito" sube hasta aquí: queda a la vista bajo la Cabecera fija. */
+.producto-compra .selector-talla { scroll-margin-top: 140px; }
+
+/* Medidas por talla: tabla de tres columnas iguales. */
+.producto-medidas {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+.producto-medidas th,
+.producto-medidas td {
+  padding: var(--espacio-10) 0;
+  font-weight: inherit;
+}
+.producto-medidas thead tr { border-bottom: var(--grosor-fino) solid var(--color-borde-control); }
+.producto-medidas tbody tr { border-bottom: var(--grosor-fino) solid var(--color-borde-sutil); }
+.producto-medidas tbody th { font-weight: 600; }
+
+.producto-agregar {
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+/* Envío, cambios y pago: tres líneas con su número naranja sobre un
+   chip de vidrio (Carbón al 85 % con desenfoque de 12 px). */
+.producto-confianza {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-14);
+}
+.producto-confianza ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-14);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.producto-confianza li {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-16);
+}
+.producto-confianza-numero {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Figma tiene aquí valores escritos (25 × 24, esquinas de 4 px). */
+  width: 25px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--color-superficie-vidrio-tarjeta);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--color-texto-acento);
+}
+
+
+/* =========================================================
+   Pantalla 03 · Panel del carrito
+   Con varias líneas, solo la lista baja dentro del panel: los
+   totales y los botones quedan siempre a la vista.
+   ========================================================= */
+
+.panel-carrito-lineas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-borde-control) transparent;
+}
+.panel-carrito-vacio { color: var(--color-texto-secundario); }
+
+
+/* =========================================================
+   Pantalla 04 · Checkout
+   Formulario de 840 px, 80 px de separación y Resumen de 440 px. En una
+   ventana más angosta se encogen; el Resumen nunca baja de 360 px.
+   Ningún contenedor del Resumen lleva overflow: hidden (rompe el sticky).
+   ========================================================= */
+
+.checkout-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 840fr) minmax(360px, 440fr);
+  align-items: start;
+  gap: clamp(var(--espacio-40), 5.5vw, var(--espacio-80));
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--espacio-56) var(--espacio-40) var(--espacio-120);
+}
+
+.checkout-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-48);
+  container-type: inline-size;
+}
+/* 88 px en el formulario de 840 (Figma); más angosto, en proporción. */
+.checkout-formulario > h1 { font-size: min(88px, 10.47cqi); }
+.checkout-pagina .resumen { width: 100%; }
+
+.checkout-seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-20);
+}
+.checkout-seccion > .fila-campos,
+.checkout-seccion > .selector-forma { width: 100%; }
+
+/* Con varios productos, la lista baja dentro del Resumen (el Resumen
+   nunca pasa del alto de la ventana). Esta lista es hija del Resumen,
+   no un contenedor de arriba: el sticky sigue funcionando. */
+.resumen-productos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  max-height: 232px;
+  overflow-y: auto;
+  /* Barra de scroll delgada, del color de las líneas. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-borde-control) transparent;
+}
+
+/* Los campos con error quedan a la vista al subir a ellos. */
+.checkout-pagina .campo input { scroll-margin-block: var(--espacio-120); }
+
+
+/* =========================================================
+   Pantalla 05 · Confirmación
+   Una columna de 720 px al centro.
+   ========================================================= */
+
+.confirmacion {
+  padding: var(--espacio-80) 0 var(--espacio-120);
+}
+.confirmacion-columna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-32);
+  width: 720px;
+  margin-inline: auto;
+}
+.confirmacion-columna > .que-sigue,
+.confirmacion-columna > .detalle-pedido { width: 100%; }
+
+.confirmacion-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+}
+
+/* WhatsApp, correo y Crear cuenta: solo texto, sin enlace ni subrayado.
+   Conservan el peso de Figma (600), como "Cómo funcionan" en Producto. */
+.confirmacion-destacado { font-weight: 600; }
+
+.confirmacion-acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-32);
+}
