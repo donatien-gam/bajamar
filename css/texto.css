@@ -60,7 +60,8 @@
 .t-etiqueta-detalle,
 .t-etiqueta-grupo,
 .t-etiqueta-campo-de-formulario,
-.t-etiqueta-regla {
+.t-etiqueta-regla,
+.t-titulo-acordeon {
   text-transform: uppercase;
 }
 
@@ -83,3 +84,4 @@
 .t-etiqueta-grupo             { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
 .t-etiqueta-campo-de-formulario { font: 500 13px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
 .t-etiqueta-regla             { font: 500 11px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }
+.t-titulo-acordeon            { font: 600 16px/normal "Archivo Narrow", sans-serif; letter-spacing: 0.08em; }

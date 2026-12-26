@@ -871,7 +871,7 @@
 /* =========================================================
    Molécula: Desplegable de medidas
    <div class="desplegable-medidas">
-     <h2><button type="button" aria-expanded="false" aria-controls="medidas">Guía de tallas</button></h2>
+     <h2><button class="t-titulo-acordeon" type="button" aria-expanded="false" aria-controls="medidas">Guía de tallas</button></h2>
      <div id="medidas" hidden><table>…</table></div>
    </div>
    Cerrado al entrar. El botón lo abre y lo cierra (js/componentes.js) y
@@ -885,7 +885,8 @@
 .desplegable-medidas h2 { margin: 0; }
 
 /* Descripción y Cuidados (.acordeon, más abajo) usan la misma
-   línea de título. En Figma no es un estilo de texto: va escrita aquí. */
+   línea de título. La letra es la clase .t-titulo-acordeon (css/texto.css);
+   aquí solo se fija el alto de la línea, 24 px. */
 .desplegable-medidas button,
 .acordeon summary {
   display: flex;
@@ -897,10 +898,8 @@
   border: 0;
   background: transparent;
   color: inherit;
-  font: 600 16px/24px "Archivo Narrow", sans-serif;
-  letter-spacing: 0.08em;
+  line-height: 24px;
   text-align: left;
-  text-transform: uppercase;
   list-style: none;
   cursor: pointer;
 }
@@ -945,7 +944,7 @@
 /* =========================================================
    Molécula: Acordeón
    <details class="acordeon">
-     <summary>Descripción</summary>
+     <summary class="t-titulo-acordeon">Descripción</summary>
      <p class="t-cuerpo-descripcion">…</p>
    </details>
    Descripción y Cuidados de la página de producto. <details> abre y
