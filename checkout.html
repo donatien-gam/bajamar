@@ -43,12 +43,12 @@
           <div class="fila-campos">
             <div class="campo">
               <label class="t-etiqueta-campo-de-formulario" for="checkout-correo">Correo</label>
-              <input class="t-cuerpo-campo" id="checkout-correo" type="email" placeholder="tu@correo.com" required autocomplete="email">
-              <p class="mensaje-error t-cuerpo-pequeno" id="checkout-correo-error" data-vacio="Completa este campo para continuar" data-formato="Correo inválido">Completa este campo para continuar</p>
+              <input class="t-cuerpo-campo" id="checkout-correo" type="email" data-valida="correo" placeholder="tu@correo.com" required autocomplete="email">
+              <p class="mensaje-error t-cuerpo-pequeno" id="checkout-correo-error">Completa este campo para continuar</p>
             </div>
             <div class="campo">
               <label class="t-etiqueta-campo-de-formulario" for="checkout-telefono">Teléfono</label>
-              <input class="t-cuerpo-campo" id="checkout-telefono" type="tel" required inputmode="tel" autocomplete="tel">
+              <input class="t-cuerpo-campo" id="checkout-telefono" type="tel" data-valida="telefono" placeholder="Ej. 55 0000 0000" required inputmode="tel" autocomplete="tel">
               <p class="mensaje-error t-cuerpo-pequeno" id="checkout-telefono-error">Completa este campo para continuar</p>
             </div>
           </div>
@@ -174,18 +174,18 @@
             <div class="selector-forma-panel" id="checkout-tarjeta" hidden>
               <div class="campo">
                 <label class="t-etiqueta-campo-de-formulario" for="checkout-numero">Número de tarjeta</label>
-                <input class="t-cuerpo-campo" id="checkout-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+                <input class="t-cuerpo-campo" id="checkout-numero" type="text" data-valida="tarjeta" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
                 <p class="mensaje-error t-cuerpo-pequeno" id="checkout-numero-error">Completa este campo para continuar</p>
               </div>
               <div class="fila-campos">
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="checkout-vencimiento">Vencimiento</label>
-                  <input class="t-cuerpo-campo" id="checkout-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                  <input class="t-cuerpo-campo" id="checkout-vencimiento" type="text" data-valida="vencimiento" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
                   <p class="mensaje-error t-cuerpo-pequeno" id="checkout-vencimiento-error">Completa este campo para continuar</p>
                 </div>
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="checkout-codigo">Código de seguridad</label>
-                  <input class="t-cuerpo-campo" id="checkout-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                  <input class="t-cuerpo-campo" id="checkout-codigo" type="text" data-valida="cvc" placeholder="CVC" required inputmode="numeric" autocomplete="off">
                   <p class="mensaje-error t-cuerpo-pequeno" id="checkout-codigo-error">Completa este campo para continuar</p>
                 </div>
               </div>

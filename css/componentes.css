@@ -31,6 +31,7 @@
 .talla:has(:focus-visible),
 .muestra-de-color:has(:focus-visible),
 .vista:focus-visible,
+.miniatura:focus-visible,
 .cantidad button:focus-visible,
 .casilla input:focus-visible,
 .opcion:has(:focus-visible),
@@ -388,6 +389,82 @@
 
 
 /* =========================================================
+   Átomo: Miniatura de galería
+   <button type="button" class="miniatura" aria-label="Ver foto 01, Solo"><img src="…" alt=""></button>
+   Elegida: aria-current="true". Un clic baja a esa foto (js/componentes.js).
+   ========================================================= */
+
+.miniatura {
+  position: relative;
+  display: block;
+  flex: none;
+  /* Figma tiene aquí valores escritos (80 × 107), no variables. */
+  width: 80px;
+  height: 107px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.miniatura img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover: el tinte va encima de la foto. */
+.miniatura:not([aria-current="true"]):hover::after,
+.miniatura[data-estado="hover"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-superficie-hover-sobre-oscuro);
+}
+/* Elegida: borde naranja por dentro, encima de la foto. */
+.miniatura[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--grosor-elegido) solid var(--color-borde-elegido);
+}
+
+
+/* =========================================================
+   Átomo: Foto de galería
+   <figure class="foto-galeria">
+     <figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">01</span><span>Solo</span></figcaption>
+     <img src="…" alt="…">
+   </figure>
+   Llena el ancho de su columna; la foto guarda la proporción de Figma
+   (584 × 746).
+   ========================================================= */
+
+.foto-galeria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  margin: 0;
+  color: var(--color-texto-principal);
+}
+.foto-galeria figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-8);
+  /* Figma: 19 px de alto, para que la primera miniatura quede a la par. */
+  line-height: 19px;
+}
+.foto-galeria-numero { color: var(--color-texto-acento); }
+.foto-galeria img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 584 / 746;
+  object-fit: cover;
+}
+
+
+/* =========================================================
    Átomo: Control de cantidad
    <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad">
      <button type="button" aria-label="Restar" disabled>–</button>
@@ -624,7 +701,7 @@
    Piezas compartidas por varias moléculas
    ========================================================= */
 
-/* Enlace de texto subrayado (Guía de tallas, Eliminar).
+/* Enlace de texto subrayado (Eliminar, Editar).
    El tinte de hover sale 4 px alrededor, sin mover nada. */
 .enlace-texto {
   margin: 0;
@@ -743,7 +820,7 @@
 /* =========================================================
    Molécula: Selector de talla
    <div class="selector-talla" role="radiogroup" aria-label="Talla">
-     <div class="selector-talla-cabeza"><span class="t-etiqueta-campo">Talla</span> …Guía de tallas…</div>
+     <div class="selector-talla-cabeza"><span class="t-etiqueta-campo">Talla</span></div>
      <div class="selector-talla-tallas"> …átomos Talla con el mismo name… </div>
      <p class="mensaje-error t-opcion-titulo">Elige una talla para continuar</p>
    </div>
@@ -763,7 +840,6 @@
   align-items: center;
   justify-content: space-between;
 }
-/* Guía de tallas: por ahora solo texto, no se puede tocar. */
 
 .selector-talla-tallas {
   display: grid;
@@ -788,6 +864,79 @@
 .selector-talla[aria-invalid="true"]:not(:has(:checked)) .selector-talla-tallas {
   box-shadow: 0 0 0 var(--grosor-elegido) var(--color-borde-error);
 }
+
+
+/* =========================================================
+   Molécula: Desplegable de medidas
+   <div class="desplegable-medidas">
+     <h2><button type="button" aria-expanded="false" aria-controls="medidas">Guía de tallas</button></h2>
+     <div id="medidas" hidden><table>…</table></div>
+   </div>
+   Cerrado al entrar. El botón lo abre y lo cierra (js/componentes.js) y
+   el signo cambia de + a –.
+   ========================================================= */
+
+.desplegable-medidas {
+  border-top: var(--grosor-fino) solid var(--color-borde-linea);
+  color: var(--color-texto-principal);
+}
+.desplegable-medidas h2 { margin: 0; }
+
+/* Descripción y Cuidados (.acordeon, en css/tienda.css) usan la misma
+   línea de título. En Figma no es un estilo de texto: va escrita aquí. */
+.desplegable-medidas button,
+.acordeon summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: var(--espacio-20) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 600 16px/24px "Archivo Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+.desplegable-medidas button::after,
+.acordeon summary::after {
+  content: "+" / "";
+  font: 400 22px/24px "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+.desplegable-medidas button[aria-expanded="true"]::after,
+.acordeon[open] summary::after { content: "−" / ""; }
+.desplegable-medidas button:hover,
+.desplegable-medidas button[data-estado="hover"],
+.acordeon summary:hover { background: var(--color-superficie-hover-sobre-oscuro); }
+/* Por dentro: la línea ocupa todo el ancho de su columna. */
+.desplegable-medidas button:focus-visible,
+.acordeon summary:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: 0;
+}
+
+/* Tabla de tres columnas iguales. */
+.desplegable-medidas table {
+  width: 100%;
+  margin-bottom: var(--espacio-20);
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+.desplegable-medidas th,
+.desplegable-medidas td {
+  padding: var(--espacio-10) 0;
+  font-weight: inherit;
+}
+.desplegable-medidas thead tr { border-bottom: var(--grosor-fino) solid var(--color-borde-control); }
+.desplegable-medidas tbody tr { border-bottom: var(--grosor-fino) solid var(--color-borde-sutil); }
+/* Figma: la talla va en Archivo Narrow seminegrita de 15 px. */
+.desplegable-medidas tbody th { font: 600 15px/20px "Archivo Narrow", sans-serif; }
 
 
 /* =========================================================
@@ -862,7 +1011,7 @@
    <div class="campo">
      <label class="t-etiqueta-campo-de-formulario" for="correo">Correo</label>
      <input class="t-cuerpo-campo" id="correo" type="email" placeholder="tu@correo.com">
-     <p class="mensaje-error t-cuerpo-pequeno" id="correo-error">Correo inválido</p>
+     <p class="mensaje-error t-cuerpo-pequeno" id="correo-error">Escribe un correo válido para continuar</p>
    </div>
    Error: aria-invalid="true" y aria-describedby="correo-error" en el
    <input>. Sin error, el mensaje no se ve.
@@ -1330,6 +1479,48 @@ a.boton { text-decoration: none; }
   list-style: none;
 }
 
+
+
+/* =========================================================
+   Organismo: Galería apilada (página de producto)
+   <div class="galeria-apilada">
+     <nav class="galeria-miniaturas" aria-label="Fotos del producto"> átomos Miniatura de galería </nav>
+     <div class="galeria-apilada-fotos"> átomos Foto de galería </div>
+   </div>
+   Solo las fotos se mueven al bajar: las miniaturas son fijas y la de la
+   foto en pantalla queda Elegida (js/componentes.js).
+   Con una sola foto no lleva miniaturas y la foto ocupa todo el ancho.
+   ========================================================= */
+
+.galeria-apilada {
+  /* Dónde queda la foto elegida: bajo la Cabecera fija (122 px) más los
+     32 px de aire de Figma. */
+  --galeria-arriba: 154px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-16);
+}
+.galeria-miniaturas {
+  position: sticky;
+  /* 31 px: pie de foto (19) y su separación (12). */
+  top: calc(var(--galeria-arriba) + 31px);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  margin-top: 31px;
+}
+.galeria-apilada-fotos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  min-width: 0;
+}
+.galeria-apilada .foto-galeria { scroll-margin-top: var(--galeria-arriba); }
+/* Una sola foto: ocupa también el lugar de las miniaturas (680 × 746),
+   casi la proporción del archivo (656 × 720). Figma no tiene este caso. */
+.galeria-apilada--una .foto-galeria img { aspect-ratio: 680 / 746; }
 
 
 /* =========================================================

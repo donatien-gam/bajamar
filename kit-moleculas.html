@@ -135,13 +135,12 @@
 
     <section aria-labelledby="titulo-selector-talla">
       <h2 id="titulo-selector-talla" class="t-titulo-seccion">Selector de talla</h2>
-      <p class="t-cuerpo-base nota">Al elegir una talla, la otra se suelta. XL va agotada. Guía de tallas es solo texto por ahora. El mensaje de error sale si se intenta continuar sin talla, y se quita al elegir una.</p>
+      <p class="t-cuerpo-base nota">Al elegir una talla, la otra se suelta. XL va agotada. El mensaje de error sale si se intenta continuar sin talla, y se quita al elegir una.</p>
       <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
       <div class="bloque" style="width: 660px">
         <div class="selector-talla" role="radiogroup" aria-label="Talla" aria-invalid="true" aria-describedby="talla-prueba-error">
           <div class="selector-talla-cabeza">
             <span class="t-etiqueta-campo">Talla</span>
-            <span class="t-enlace-base">Guía de tallas</span>
           </div>
           <div class="selector-talla-tallas">
             <label class="talla t-talla-selector"><input type="radio" name="talla-prueba" value="S" autocomplete="off">S</label>
@@ -159,7 +158,6 @@
           <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
             <div class="selector-talla-cabeza">
               <span class="t-etiqueta-campo">Talla</span>
-              <span class="t-enlace-base">Guía de tallas</span>
             </div>
             <div class="selector-talla-tallas">
               <label class="talla t-talla-selector"><input type="radio" name="talla-1" value="S" autocomplete="off">S</label>
@@ -175,7 +173,6 @@
           <div class="selector-talla" role="radiogroup" aria-label="Talla" aria-invalid="true" aria-describedby="talla-2-error" inert>
             <div class="selector-talla-cabeza">
               <span class="t-etiqueta-campo">Talla</span>
-              <span class="t-enlace-base">Guía de tallas</span>
             </div>
             <div class="selector-talla-tallas">
               <label class="talla t-talla-selector"><input type="radio" name="talla-2" value="S" autocomplete="off">S</label>
@@ -191,7 +188,6 @@
           <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
             <div class="selector-talla-cabeza">
               <span class="t-etiqueta-campo">Talla</span>
-              <span class="t-enlace-base">Guía de tallas</span>
             </div>
             <div class="selector-talla-tallas">
               <label class="talla t-talla-selector"><input type="radio" name="talla-3" value="S" autocomplete="off" checked>S</label>
@@ -207,7 +203,6 @@
           <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
             <div class="selector-talla-cabeza">
               <span class="t-etiqueta-campo">Talla</span>
-              <span class="t-enlace-base">Guía de tallas</span>
             </div>
             <div class="selector-talla-tallas">
               <label class="talla t-talla-selector"><input type="radio" name="talla-4" value="S" autocomplete="off">S</label>
@@ -223,7 +218,6 @@
           <div class="selector-talla" role="radiogroup" aria-label="Talla" inert>
             <div class="selector-talla-cabeza">
               <span class="t-etiqueta-campo">Talla</span>
-              <span class="t-enlace-base">Guía de tallas</span>
             </div>
             <div class="selector-talla-tallas">
               <label class="talla t-talla-selector"><input type="radio" name="talla-5" value="S" autocomplete="off">S</label>
@@ -232,6 +226,40 @@
               <label class="talla t-talla-selector"><input type="radio" name="talla-5" value="XL" autocomplete="off" disabled>XL</label>
             </div>
             <p class="mensaje-error t-opcion-titulo" id="talla-5-error">Elige una talla para continuar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-medidas">
+      <h2 id="titulo-medidas" class="t-titulo-seccion">Desplegable de medidas</h2>
+      <p class="t-cuerpo-base nota">Guía de tallas: las medidas de cada talla, debajo del Selector de talla. Cerrado ocupa una sola línea, para que Agregar al carrito se vea sin bajar. El signo cambia de + a −.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 620px">
+          <div class="desplegable-medidas">
+            <h3 style="margin: 0"><button type="button" aria-expanded="false" aria-controls="medidas-prueba">Guía de tallas</button></h3>
+            <div id="medidas-prueba" hidden><table><caption class="solo-lector">Guía de tallas</caption><thead class="t-etiqueta-pequena"><tr><th scope="col">Talla</th><th scope="col">Cintura</th><th scope="col">Largo</th></tr></thead><tbody class="t-cuerpo-base"><tr><th scope="row">XS</th><td>71–76 cm</td><td>40 cm</td></tr><tr><th scope="row">S</th><td>76–81 cm</td><td>41 cm</td></tr><tr><th scope="row">M</th><td>81–86 cm</td><td>42 cm</td></tr><tr><th scope="row">L</th><td>86–91 cm</td><td>43 cm</td></tr><tr><th scope="row">XL</th><td>91–97 cm</td><td>44 cm</td></tr></tbody></table></div>
+          </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados</h3>
+      <div class="estados">
+        <div class="estado" style="width: 560px">
+          <p class="t-etiqueta-pequena estado-nombre">Cerrado</p>
+          <div class="desplegable-medidas" inert style="width: 100%">
+            <h3 style="margin: 0"><button type="button" aria-expanded="false" aria-controls="medidas-cerrado">Guía de tallas</button></h3>
+            <div id="medidas-cerrado" hidden><table><caption class="solo-lector">Guía de tallas</caption><thead class="t-etiqueta-pequena"><tr><th scope="col">Talla</th><th scope="col">Cintura</th><th scope="col">Largo</th></tr></thead><tbody class="t-cuerpo-base"><tr><th scope="row">XS</th><td>71–76 cm</td><td>40 cm</td></tr><tr><th scope="row">S</th><td>76–81 cm</td><td>41 cm</td></tr><tr><th scope="row">M</th><td>81–86 cm</td><td>42 cm</td></tr><tr><th scope="row">L</th><td>86–91 cm</td><td>43 cm</td></tr><tr><th scope="row">XL</th><td>91–97 cm</td><td>44 cm</td></tr></tbody></table></div>
+          </div>
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <div class="desplegable-medidas" inert style="width: 100%">
+            <h3 style="margin: 0"><button type="button" aria-expanded="false" aria-controls="medidas-hover" data-estado="hover">Guía de tallas</button></h3>
+            <div id="medidas-hover" hidden><table><caption class="solo-lector">Guía de tallas</caption><thead class="t-etiqueta-pequena"><tr><th scope="col">Talla</th><th scope="col">Cintura</th><th scope="col">Largo</th></tr></thead><tbody class="t-cuerpo-base"><tr><th scope="row">XS</th><td>71–76 cm</td><td>40 cm</td></tr><tr><th scope="row">S</th><td>76–81 cm</td><td>41 cm</td></tr><tr><th scope="row">M</th><td>81–86 cm</td><td>42 cm</td></tr><tr><th scope="row">L</th><td>86–91 cm</td><td>43 cm</td></tr><tr><th scope="row">XL</th><td>91–97 cm</td><td>44 cm</td></tr></tbody></table></div>
+          </div>
+        </div>
+        <div class="estado" style="width: 560px">
+          <p class="t-etiqueta-pequena estado-nombre">Abierto</p>
+          <div class="desplegable-medidas" inert style="width: 100%">
+            <h3 style="margin: 0"><button type="button" aria-expanded="true" aria-controls="medidas-abierto">Guía de tallas</button></h3>
+            <div id="medidas-abierto"><table><caption class="solo-lector">Guía de tallas</caption><thead class="t-etiqueta-pequena"><tr><th scope="col">Talla</th><th scope="col">Cintura</th><th scope="col">Largo</th></tr></thead><tbody class="t-cuerpo-base"><tr><th scope="row">XS</th><td>71–76 cm</td><td>40 cm</td></tr><tr><th scope="row">S</th><td>76–81 cm</td><td>41 cm</td></tr><tr><th scope="row">M</th><td>81–86 cm</td><td>42 cm</td></tr><tr><th scope="row">L</th><td>86–91 cm</td><td>43 cm</td></tr><tr><th scope="row">XL</th><td>91–97 cm</td><td>44 cm</td></tr></tbody></table></div>
           </div>
         </div>
       </div>
@@ -329,7 +357,7 @@
           <div class="campo">
             <label class="t-etiqueta-campo-de-formulario" for="campo-prueba-2">Correo</label>
             <input class="t-cuerpo-campo" id="campo-prueba-2" type="email" placeholder="tu@correo.com" autocomplete="off" value="diego.salinas@correo.com" aria-invalid="true" aria-describedby="campo-prueba-2-error">
-            <p class="mensaje-error t-cuerpo-pequeno" id="campo-prueba-2-error">Correo inválido</p>
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-prueba-2-error">Escribe un correo válido para continuar</p>
           </div>
         </div>
       </div>
@@ -361,7 +389,58 @@
           <div class="campo" inert>
             <label class="t-etiqueta-campo-de-formulario" for="campo-4">Correo</label>
             <input class="t-cuerpo-campo" id="campo-4" type="email" placeholder="tu@correo.com" autocomplete="off" value="diego.salinas@correo.com" aria-invalid="true" aria-describedby="campo-4-error">
-            <p class="mensaje-error t-cuerpo-pequeno" id="campo-4-error">Correo inválido</p>
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-4-error">Escribe un correo válido para continuar</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Mensajes de cada dato (muestras fijas)</h3>
+      <p class="t-cuerpo-base nota">Vacío, todos dicen "Completa este campo para continuar". Mal escrito, cada uno dice qué falta. Se prueban en checkout.html, con el botón del Resumen.</p>
+      <div class="estados estados--columnas" style="--columna: 412px">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Teléfono · Vacío</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-5">Teléfono</label>
+            <input class="t-cuerpo-campo" id="campo-5" type="tel" placeholder="Ej. 55 0000 0000" autocomplete="off">
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Teléfono · Error</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-6">Teléfono</label>
+            <input class="t-cuerpo-campo" id="campo-6" type="tel" placeholder="Ej. 55 0000 0000" autocomplete="off" value="48" aria-invalid="true" aria-describedby="campo-6-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-6-error">Escribe los 10 dígitos para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Número de tarjeta · Error</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-7">Número de tarjeta</label>
+            <input class="t-cuerpo-campo" id="campo-7" type="text" placeholder="1234 1234 1234 1234" autocomplete="off" value="1234 12" aria-invalid="true" aria-describedby="campo-7-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-7-error">Escribe los 16 dígitos para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Vencimiento · Error</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-8">Vencimiento</label>
+            <input class="t-cuerpo-campo" id="campo-8" type="text" placeholder="MM/AA" autocomplete="off" value="13/30" aria-invalid="true" aria-describedby="campo-8-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-8-error">Escribe mes y año (MM/AA) para continuar</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Vencimiento · Error</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-9">Vencimiento</label>
+            <input class="t-cuerpo-campo" id="campo-9" type="text" placeholder="MM/AA" autocomplete="off" value="01/20" aria-invalid="true" aria-describedby="campo-9-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-9-error">Esta tarjeta ya venció</p>
+          </div>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Código de seguridad · Error</p>
+          <div class="campo" inert>
+            <label class="t-etiqueta-campo-de-formulario" for="campo-10">Código de seguridad</label>
+            <input class="t-cuerpo-campo" id="campo-10" type="text" placeholder="CVC" autocomplete="off" value="12" aria-invalid="true" aria-describedby="campo-10-error">
+            <p class="mensaje-error t-cuerpo-pequeno" id="campo-10-error">Escribe los 3 dígitos para continuar</p>
           </div>
         </div>
       </div>

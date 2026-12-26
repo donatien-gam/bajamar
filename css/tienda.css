@@ -144,170 +144,77 @@ h1, h2, p { margin: 0; }
 
 /* =========================================================
    Pantalla 02 · Página de producto
+   Figma, página 06, "Producto · Opción B v3".
    ========================================================= */
 
-/* La banda de vidrio va detrás de las fotos (680 px de alto en Figma)
-   y la Línea de marea queda debajo, sobre la foto de fondo. */
-.producto-galeria {
-  position: relative;
-  padding: var(--espacio-8) 0 0;
-  border: 0;
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.producto-galeria::before {
-  content: "";
-  position: absolute;
-  /* Figma: la banda mide 680 px y termina 27 px antes que la galería. */
-  inset: 0 0 27px;
-  border-block: var(--grosor-fino) solid var(--color-borde-vidrio);
-  background: var(--color-superficie-vidrio-banda);
-  -webkit-backdrop-filter: blur(32px);
-  backdrop-filter: blur(32px);
-}
-/* La galería ocupa el ancho del contenedor. Las vistas guardan las
-   medidas de Figma en proporción: en 1360 px, la elegida mide 448 y las
-   otras 288 (1312 px en total, más 3 separaciones de 16). */
-.producto-galeria .galeria {
-  container-type: inline-size;
-  position: relative;
-  width: min(1360px, 100% - 2 * var(--espacio-40));
-  margin-inline: auto;
-}
-.producto-galeria .galeria-fotos,
-.producto-galeria .galeria-marea {
-  --vista-parte: calc((100cqi - 3 * var(--espacio-16)) / 1312);
-  --vista-chica: calc(var(--vista-parte) * 288);
-  --vista-elegida: calc(var(--vista-parte) * 448);
-}
-.producto-galeria .vista { width: var(--vista-chica); }
-.producto-galeria .vista-foto { height: calc(var(--vista-parte) * 520); }
-.producto-galeria .vista[aria-pressed="true"] { width: var(--vista-elegida); }
-.producto-galeria .vista[aria-pressed="true"] .vista-foto { height: calc(var(--vista-parte) * 600); }
-.producto-galeria .galeria-boya,
-.producto-galeria .galeria-marea-texto {
-  left: calc(var(--elegida, 0) * (var(--vista-chica) + var(--espacio-16)) + var(--vista-elegida) / 2);
-}
-
-/* Dos columnas: 620 px (nombre y detalles) y 660 px (elegir y comprar),
-   separadas 80 px. En una ventana más angosta se encogen juntas; la de
-   comprar nunca baja de 440 px. */
+/* Dos columnas que comparten los 1360 px: galería de 680 (miniaturas 80 +
+   16 + fotos 584) y, a 40 px, información de 640. En una ventana más
+   angosta se encogen juntas; la información nunca baja de 440 px. */
 .producto-contenido {
   display: grid;
-  grid-template-columns: minmax(0, 620fr) minmax(440px, 660fr);
+  grid-template-columns: minmax(0, 680fr) minmax(440px, 640fr);
   align-items: start;
-  gap: clamp(var(--espacio-40), 5.5vw, var(--espacio-80));
-  padding-top: var(--espacio-40);
-  /* Figma: 104 px antes del Pie. */
-  padding-bottom: calc(var(--espacio-80) + var(--espacio-24));
+  gap: var(--espacio-40);
+  /* Llena la ventana aunque haya una sola foto: el Pie (100 px) queda abajo. */
+  min-height: calc(100vh - 122px - 100px);
 }
+.producto-contenido > .galeria-apilada { padding-block: var(--espacio-32); }
 
+/* La información se queda fija bajo la Cabecera (122 px) mientras pasan
+   las fotos. Si no cabe en la ventana, baja dentro de su columna, como en
+   Figma. Es fija solo dentro de .producto-contenido: termina antes del Pie. */
 .producto-info {
+  position: sticky;
+  top: 122px;
+  max-height: calc(100vh - 122px);
+  /* 8 px a cada lado para que el foco y los números no se corten. */
+  margin-left: calc(-1 * var(--espacio-8));
+  padding: var(--espacio-24) var(--espacio-8) var(--espacio-40);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-borde-control) transparent;
+}
+.producto-bloques {
   display: flex;
   flex-direction: column;
-  gap: var(--espacio-28);
+  gap: var(--espacio-12);
+  max-width: 620px;
   container-type: inline-size;
 }
-/* 132 px en la columna de 620 (Figma); más angosta, en proporción.
-   "estampado" es más ancho que la columna: usa parte de la separación
-   de 80 px en vez de partirse en dos. */
+/* 132 px en la columna de 620 (Figma); más angosta, en proporción. */
 .producto-nombre {
   font-size: min(132px, 21.29cqi);
   line-height: 0.88;
 }
+/* "estampado" no cabe a 132 px: baja a 120 para no partirse en dos. */
+.producto-nombre--largo { font-size: min(120px, 19.35cqi); }
 
 .producto-precio {
   display: flex;
   align-items: baseline;
   gap: var(--espacio-14);
-}
-
-.producto-linea {
-  height: var(--grosor-fino);
-  margin: 0;
-  border: 0;
-  background: var(--color-borde-linea);
+  /* Más aire para el precio: 24 px arriba y abajo (12 + los 12 entre bloques). */
+  margin-block: var(--espacio-12);
 }
 
 .producto-tela {
   display: flex;
-  gap: var(--espacio-20);
-}
-.producto-tela-foto {
-  flex: none;
-  /* Figma tiene aquí un valor escrito (120 × 120), no una variable. */
-  width: 120px;
-  height: 120px;
-}
-.producto-tela-foto img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.producto-tela-texto {
-  display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--espacio-10);
 }
 /* Figma: "Tela" en negrita (13 px); no tiene estilo de texto propio. */
 .producto-tela-titulo { font-weight: 700; }
 
-/* Descripción y Cuidados: se abren y cierran (<details>). El signo
-   cambia de + a –. Hover: el tinte de siempre; foco: el contorno del kit. */
+/* Descripción y Cuidados: se abren y cierran (<details>). La línea del
+   título es la del Desplegable de medidas, en css/componentes.css. */
 .acordeon { border-bottom: var(--grosor-fino) solid var(--color-borde-linea); }
-.acordeon summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--espacio-20) 0;
-  list-style: none;
-  cursor: pointer;
-}
-.acordeon summary::-webkit-details-marker { display: none; }
-.acordeon summary::after {
-  content: "+" / "";
-  font: 400 22px/1 "Archivo", sans-serif;
-}
-.acordeon[open] summary::after { content: "–" / ""; }
-.acordeon summary:hover {
-  background: var(--color-superficie-hover-sobre-oscuro);
-  box-shadow: 0 0 0 var(--espacio-4) var(--color-superficie-hover-sobre-oscuro);
-}
-.acordeon summary:focus-visible {
-  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
-  outline-offset: var(--espacio-4);
-}
-.acordeon p { padding-bottom: var(--espacio-20); }
 .acordeon:first-child { border-top: var(--grosor-fino) solid var(--color-borde-linea); }
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon p { padding-bottom: var(--espacio-20); }
 
-.producto-compra {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-28);
-  /* Figma: 44 px más abajo que la columna izquierda. */
-  padding-top: calc(var(--espacio-40) + var(--espacio-4));
-}
-/* "Agregar al carrito" sube hasta aquí: queda a la vista bajo la Cabecera fija. */
-.producto-compra .selector-talla { scroll-margin-top: 140px; }
-
-/* Medidas por talla: tabla de tres columnas iguales. */
-.producto-medidas {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: left;
-}
-.producto-medidas th,
-.producto-medidas td {
-  padding: var(--espacio-10) 0;
-  font-weight: inherit;
-}
-.producto-medidas thead tr { border-bottom: var(--grosor-fino) solid var(--color-borde-control); }
-.producto-medidas tbody tr { border-bottom: var(--grosor-fino) solid var(--color-borde-sutil); }
-.producto-medidas tbody th { font-weight: 600; }
+/* "Agregar al carrito" sin talla: el selector queda a la vista, con aire. */
+.producto-info .selector-talla { scroll-margin-block: var(--espacio-24); }
 
 .producto-agregar {
   align-self: flex-start;
@@ -331,8 +238,9 @@ h1, h2, p { margin: 0; }
 }
 .producto-confianza li {
   display: flex;
-  align-items: center;
-  gap: var(--espacio-16);
+  align-items: flex-start;
+  gap: var(--espacio-10);
+  line-height: 22px;
 }
 .producto-confianza-numero {
   flex: none;
@@ -342,6 +250,9 @@ h1, h2, p { margin: 0; }
   /* Figma tiene aquí valores escritos (25 × 24, esquinas de 4 px). */
   width: 25px;
   height: 24px;
+  /* Figma: el chip sale 6 px a la izquierda y 1 px arriba y abajo, para
+     que el número quede en línea con el resto de la columna. */
+  margin: -1px 0 -1px -6px;
   border-radius: 4px;
   background: var(--color-superficie-vidrio-tarjeta);
   -webkit-backdrop-filter: blur(12px);

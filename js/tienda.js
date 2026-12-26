@@ -316,23 +316,27 @@ if (paginaProducto) {
     parte('miga-corte').textContent = corte.nombre;
     parte('miga-corte').href = `index.html?corte=${producto.corte}`;
     parte('nombre').textContent = producto.nombre;
+    parte('nombre').classList.toggle('producto-nombre--largo', producto.nombre.includes('estampado'));
     parte('precio').innerHTML = monto(producto.precio, true);
 
-    /* Galería: Trunk liso tiene 4 vistas por color y abre en la 02
-       (Puesto), como Figma. Los demás tienen una sola foto. */
+    /* Galería apilada: Trunk liso tiene 4 fotos por color y una miniatura
+       para cada una. Los demás tienen una sola foto, sin miniaturas. */
     const galeria = document.getElementById('galeria');
-    const vista = (numero, nombre, foto, elegida) => `
-      <button type="button" class="vista" aria-pressed="${elegida}"><span class="vista-pie"><span class="vista-numero t-etiqueta-numero">${numero}</span><span class="vista-nombre t-etiqueta-pequena">${nombre}</span></span><span class="vista-foto">${foto}</span></button>`;
+    const miniaturas = galeria.querySelector('.galeria-miniaturas');
+    const fotoGaleria = (numero, nombre, src, dato = '') => `
+      <figure class="foto-galeria"><figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">${numero}</span><span>${nombre}</span></figcaption><img src="${src}" alt="${producto.nombre}, foto: ${nombre}"${dato}></figure>`;
     if (producto.galeria) {
-      const vistas = [['01', 'Solo', '01-solo'], ['02', 'Puesto', '02-puesto'], ['03', 'Tela de cerca', '03-tela'], ['04', 'Espalda', '04-espalda']];
+      const fotos = [['01', 'Solo', '01-solo'], ['02', 'Puesto', '02-puesto'], ['03', 'Tela de cerca', '03-tela'], ['04', 'Espalda', '04-espalda']];
+      const src = (foto) => `img/galeria/${producto.id}-${COLORES[colorInicial].foto}-${foto}.webp`;
       galeria.dataset.producto = producto.id;
-      galeria.style.setProperty('--elegida', 1);
-      galeria.querySelector('.galeria-fotos').innerHTML = vistas.map(([numero, nombre, foto], i) =>
-        vista(numero, nombre, `<img src="img/galeria/${producto.id}-${COLORES[colorInicial].foto}-${foto}.webp" alt="" data-foto="${foto}">`, i === 1)).join('');
+      miniaturas.innerHTML = fotos.map(([numero, nombre, foto], i) => `
+        <button type="button" class="miniatura" aria-label="Ver foto ${numero}, ${nombre}"${i === 0 ? ' aria-current="true"' : ''}><img src="${src(foto)}" alt="" data-foto="${foto}"></button>`).join('');
+      galeria.querySelector('.galeria-apilada-fotos').innerHTML = fotos.map(([numero, nombre, foto]) =>
+        fotoGaleria(numero, nombre, src(foto), ` data-foto="${foto}"`)).join('');
     } else {
-      galeria.style.setProperty('--elegida', 0);
-      galeria.querySelector('.galeria-fotos').innerHTML =
-        vista('01', 'Solo', `<img src="img/productos/${producto.id}.webp" alt="">`, true);
+      miniaturas.remove();
+      galeria.classList.add('galeria-apilada--una');
+      galeria.querySelector('.galeria-apilada-fotos').innerHTML = fotoGaleria('01', 'Solo', `img/productos/${producto.id}.webp`);
     }
 
     /* Selector de color: las muestras del producto. Con galería, el
@@ -348,19 +352,15 @@ if (paginaProducto) {
     const tallas = producto.unica ? [{ talla: producto.unica }] : producto.tallas;
     selectorTalla.querySelector('.selector-talla-tallas').innerHTML = tallas.map(({ talla, agotada }) => `
       <label class="talla t-talla-selector"><input type="radio" name="talla" value="${talla}" autocomplete="off"${agotada ? ' disabled' : ''}>${talla}${agotada ? '<span class="solo-lector"> agotada</span>' : ''}</label>`).join('');
-    // Guía de tallas: solo en trajes de baño (los accesorios no tienen tabla).
-    parte('guia').hidden = producto.corte === 'accesorios';
 
     /* Tela (o Material, en Sandalias y Lentes de sol), Descripción y
-       Cuidados. Solo Trunk liso tiene foto de la tela. */
+       Cuidados. */
     parte('tela-titulo').textContent = producto.tituloTela || 'Tela';
     parte('tela-texto').textContent = producto.tela;
     parte('descripcion').textContent = producto.descripcion;
     parte('cuidados').textContent = producto.cuidados;
-    parte('tela-foto').hidden = !producto.galeria;
-    parte('ver-tela').hidden = !producto.galeria;
 
-    /* Medidas por talla: trajes de baño, una fila por cada talla del
+    /* Guía de tallas (medidas): trajes de baño, una fila por cada talla del
        producto (también las agotadas). */
     const largos = LARGOS[producto.corte];
     const medidas = largos
@@ -368,26 +368,11 @@ if (paginaProducto) {
       : [];
     parte('medidas').hidden = producto.corte === 'accesorios';
     parte('medidas-filas').innerHTML = medidas.map(({ talla, cintura, largo }) => `
-      <tr><th scope="row" class="t-enlace-base">${talla}</th><td>${cintura}</td><td>${largo}</td></tr>`).join('');
+      <tr><th scope="row">${talla}</th><td>${cintura}</td><td>${largo}</td></tr>`).join('');
 
-    /* Foto de la tela y "Ver foto de cerca" siguen al color elegido. */
     let colorElegido = colorInicial;
-    const fotoTela = parte('tela-foto').querySelector('img');
-    const pintarTela = () => {
-      if (producto.galeria) fotoTela.src = `img/galeria/${producto.id}-${COLORES[colorElegido].foto}-03-tela.webp`;
-    };
-    pintarTela();
     selectorColor.addEventListener('change', (evento) => {
       colorElegido = evento.target.value;
-      pintarTela();
-    });
-
-    // "Ver foto de cerca": elige la vista 03 de la galería y sube a verla.
-    parte('ver-tela').addEventListener('click', () => {
-      const vistaTela = galeria.querySelectorAll('.vista')[2];
-      vistaTela.click();
-      vistaTela.focus({ preventScroll: true });
-      galeria.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
 
     /* Agregar al carrito: sin talla, el selector se marca en rojo y la
@@ -404,7 +389,7 @@ if (paginaProducto) {
         selectorTalla.setAttribute('aria-describedby', errorTalla.id);
         const primera = selectorTalla.querySelector('input:not(:disabled)');
         primera.focus({ preventScroll: true });
-        selectorTalla.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        selectorTalla.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         return;
       }
       agregarAlCarrito(producto.id, talla.value, colorElegido);

@@ -20,7 +20,7 @@
   <script src="js/tienda.js" defer></script>
   <script src="js/componentes.js" defer></script>
 </head>
-<!-- Pantalla 02 · Página de producto. Figma, página 06, "User flow hifi V.4", "Hi-fi · 02 Producto".
+<!-- Pantalla 02 · Página de producto. Figma, página 06, "Producto · Opción B v3".
      Una sola plantilla: producto.html?id=trunk-liso (sin id abre Trunk liso). -->
 <body class="fondo-pagina">
   <!-- Organismo: Cabecera fija (Barra de confianza + Encabezado del sitio) -->
@@ -46,18 +46,16 @@
 
 
   <main class="producto" data-producto="pagina">
-    <!-- Organismo: Galería del producto, sobre una banda de vidrio esmerilado.
-         Las vistas las pone js/tienda.js según el producto. -->
-    <div class="producto-galeria banda-vidrio">
-      <div class="galeria" id="galeria" style="--elegida: 0">
-        <div class="galeria-fotos" role="group" aria-label="Vistas del producto"></div>
-        <div class="galeria-marea" aria-hidden="true"><span class="galeria-boya"></span><span class="galeria-marea-texto t-etiqueta-regla">Vista elegida</span></div>
-      </div>
-    </div>
-
     <div class="producto-contenido contenedor">
-      <!-- Nombre, tela y detalles -->
-      <div class="producto-info">
+      <!-- Organismo: Galería apilada. Las miniaturas y las fotos las pone
+           js/tienda.js según el producto; con una sola foto no hay miniaturas. -->
+      <div class="galeria-apilada" id="galeria">
+        <nav class="galeria-miniaturas" aria-label="Fotos del producto"></nav>
+        <div class="galeria-apilada-fotos"></div>
+      </div>
+
+      <!-- Información y compra: fija mientras pasan las fotos -->
+      <div class="producto-info"><div class="producto-bloques">
         <nav class="migas" aria-label="Migas de pan">
           <ol class="t-etiqueta-pequena">
             <li><a class="enlace-texto enlace-texto--sin-subrayado" href="index.html">Inicio</a></li>
@@ -67,29 +65,11 @@
         </nav>
         <h1 class="producto-nombre t-display-producto" data-producto="nombre"></h1>
         <p class="producto-precio"><span class="t-etiqueta-campo">Precio</span><span class="t-precio-producto" data-producto="precio"></span></p>
-        <hr class="producto-linea">
         <div class="producto-tela">
-          <div class="producto-tela-foto" data-producto="tela-foto"><img alt=""></div>
-          <div class="producto-tela-texto">
-            <h2 class="producto-tela-titulo t-etiqueta-campo" data-producto="tela-titulo">Tela</h2>
-            <p class="t-cuerpo-descripcion" data-producto="tela-texto"></p>
-            <button type="button" class="enlace-texto t-enlace-base" data-producto="ver-tela">Ver foto de cerca</button>
-          </div>
+          <h2 class="producto-tela-titulo t-etiqueta-campo" data-producto="tela-titulo">Tela</h2>
+          <p class="t-cuerpo-descripcion" data-producto="tela-texto"></p>
         </div>
-        <div class="producto-acordeones">
-          <details class="acordeon">
-            <summary class="t-producto-nombre">Descripción</summary>
-            <p class="t-cuerpo-descripcion" data-producto="descripcion"></p>
-          </details>
-          <details class="acordeon">
-            <summary class="t-producto-nombre">Cuidados</summary>
-            <p class="t-cuerpo-descripcion" data-producto="cuidados"></p>
-          </details>
-        </div>
-      </div>
 
-      <!-- Elección y compra -->
-      <div class="producto-compra">
         <!-- Molécula: Selector de color -->
         <div class="selector-color" role="radiogroup" aria-label="Color" data-producto="selector-color">
           <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido"></span></p>
@@ -100,19 +80,24 @@
         <div class="selector-talla" role="radiogroup" aria-label="Talla" data-producto="selector-talla">
           <div class="selector-talla-cabeza">
             <span class="t-etiqueta-campo">Talla</span>
-            <span class="t-enlace-base" data-producto="guia">Guía de tallas</span>
           </div>
           <div class="selector-talla-tallas"></div>
           <p class="mensaje-error t-opcion-titulo" id="talla-error">Elige una talla para continuar</p>
         </div>
 
-        <table class="producto-medidas" data-producto="medidas">
-          <caption class="solo-lector">Medidas por talla</caption>
-          <thead class="t-etiqueta-pequena">
-            <tr><th scope="col">Talla</th><th scope="col">Cintura</th><th scope="col">Largo</th></tr>
-          </thead>
-          <tbody class="t-cuerpo-base" data-producto="medidas-filas"></tbody>
-        </table>
+        <!-- Molécula: Desplegable de medidas. Cerrado al entrar. -->
+        <div class="desplegable-medidas" data-producto="medidas">
+          <h2><button type="button" aria-expanded="false" aria-controls="medidas-tabla">Guía de tallas</button></h2>
+          <div id="medidas-tabla" hidden>
+            <table>
+              <caption class="solo-lector">Guía de tallas</caption>
+              <thead class="t-etiqueta-pequena">
+                <tr><th scope="col">Talla</th><th scope="col">Cintura</th><th scope="col">Largo</th></tr>
+              </thead>
+              <tbody class="t-cuerpo-base" data-producto="medidas-filas"></tbody>
+            </table>
+          </div>
+        </div>
 
         <!-- Átomo: Botón Principal. Nunca se deshabilita. -->
         <button type="button" class="boton t-boton-principal producto-agregar" data-producto="agregar"><span class="boton-boya" aria-hidden="true"></span>Agregar al carrito</button>
@@ -125,7 +110,18 @@
             <li><span class="producto-confianza-numero t-etiqueta-numero" aria-hidden="true">03</span>Pagas con tarjeta o al recibir tu pedido</li>
           </ol>
         </div>
-      </div>
+
+        <div class="producto-acordeones">
+          <details class="acordeon">
+            <summary>Descripción</summary>
+            <p class="t-cuerpo-descripcion" data-producto="descripcion"></p>
+          </details>
+          <details class="acordeon">
+            <summary>Cuidados</summary>
+            <p class="t-cuerpo-descripcion" data-producto="cuidados"></p>
+          </details>
+        </div>
+      </div></div>
     </div>
   </main>
 

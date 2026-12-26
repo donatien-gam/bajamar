@@ -211,7 +211,7 @@
 
     <section aria-labelledby="titulo-vista">
       <h2 id="titulo-vista" class="t-titulo-seccion">Vista de galería</h2>
-      <p class="t-cuerpo-base nota">Una vista de la galería del producto. Elegida: la foto crece de 288 x 520 a 448 x 600, con borde naranja de 2 px; número naranja y nombre en negrita.</p>
+      <p class="t-cuerpo-base nota">Versión anterior (V.4): la página de producto ya no la usa; ahora usa Miniatura de galería y Foto de galería. Una vista de la galería del producto. Elegida: la foto crece de 288 x 520 a 448 x 600, con borde naranja de 2 px; número naranja y nombre en negrita.</p>
       <div class="estados">
         <div class="estado">
           <p class="t-etiqueta-pequena estado-nombre">Predeterminada</p>
@@ -234,6 +234,33 @@
             <span class="vista-foto"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-miniatura">
+      <h2 id="titulo-miniatura" class="t-titulo-seccion">Miniatura de galería</h2>
+      <p class="t-cuerpo-base nota">Miniatura de una foto del producto, 80 × 107. Va en una columna fija junto a las fotos apiladas. Elegida: borde naranja de 2 px. Al dar clic, la página baja a esa foto.</p>
+      <div class="estados">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Predeterminada</p>
+          <button inert type="button" class="miniatura" aria-label="Ver foto 01, Solo"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <button inert type="button" class="miniatura" aria-label="Ver foto 01, Solo" data-estado="hover"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></button>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">Elegida</p>
+          <button inert type="button" class="miniatura" aria-label="Ver foto 01, Solo" aria-current="true"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-foto-galeria">
+      <h2 id="titulo-foto-galeria" class="t-titulo-seccion">Foto de galería</h2>
+      <p class="t-cuerpo-base nota">Una foto de la galería apilada con su pie: número naranja y nombre de la vista. Mide 584 × 777 y llena el ancho de su columna.</p>
+      <div class="estados">
+        <figure class="foto-galeria" style="width: 584px"><figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">01</span><span>Solo</span></figcaption><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt="Trunk liso, foto: Solo"></figure>
       </div>
     </section>
 

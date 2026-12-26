@@ -62,6 +62,61 @@ document.querySelectorAll('.galeria').forEach((galeria) => {
   });
 });
 
+/* ---------- Galería apilada: miniaturas y fotos ----------
+   Un clic en una miniatura baja a su foto. Al bajar la página, la
+   miniatura de la foto que está en pantalla queda Elegida (aria-current). */
+document.querySelectorAll('.galeria-apilada').forEach((galeria) => {
+  if (galeria.inert) return;
+  const miniaturas = [...galeria.querySelectorAll('.miniatura')];
+  const fotos = [...galeria.querySelectorAll('.foto-galeria')];
+  if (miniaturas.length === 0) return; // Una sola foto.
+
+  const elegir = (numero) => miniaturas.forEach((miniatura, i) => {
+    if (i === numero) miniatura.setAttribute('aria-current', 'true');
+    else miniatura.removeAttribute('aria-current');
+  });
+
+  // Mientras la página baja sola por un clic, la marca no salta de foto en foto.
+  let bajando = false;
+  let espera;
+  const soltar = () => { bajando = false; };
+
+  // La foto en pantalla es la que cruza una línea a 45 % de la ventana.
+  const observador = new IntersectionObserver((avisos) => {
+    if (bajando) return;
+    avisos.forEach((aviso) => {
+      if (aviso.isIntersecting) elegir(fotos.indexOf(aviso.target));
+    });
+  }, { rootMargin: '-45% 0px -55% 0px' });
+  fotos.forEach((foto) => observador.observe(foto));
+
+  miniaturas.forEach((miniatura, numero) => {
+    miniatura.addEventListener('click', () => {
+      bajando = true;
+      elegir(numero);
+      fotos[numero].scrollIntoView({ block: 'start', behavior: menosMovimiento ? 'auto' : 'smooth' });
+      clearTimeout(espera);
+      espera = setTimeout(soltar, 1500); // Por si la página ya estaba ahí.
+    });
+  });
+  document.addEventListener('scrollend', () => {
+    if (!bajando) return;
+    clearTimeout(espera);
+    espera = setTimeout(soltar, 100);
+  });
+});
+
+/* ---------- Desplegable de medidas: abrir y cerrar ---------- */
+document.querySelectorAll('.desplegable-medidas').forEach((desplegable) => {
+  if (desplegable.inert) return;
+  const boton = desplegable.querySelector('button');
+  const tabla = document.getElementById(boton.getAttribute('aria-controls'));
+  boton.addEventListener('click', () => {
+    boton.setAttribute('aria-expanded', String(tabla.hidden));
+    tabla.hidden = !tabla.hidden;
+  });
+});
+
 /* Selector de color unido a una galería (data-galeria="id"): cambia las
    fotos al color elegido. Cada muestra dice su color en data-foto y cada
    foto su vista en data-foto, como en los nombres de img/galeria/. */
@@ -112,12 +167,86 @@ document.addEventListener('input', (evento) => {
   }
 });
 
+/* ---------- Campo de formulario: reglas de cada dato ----------
+   El campo dice su regla en data-valida, por ejemplo data-valida="telefono".
+   - escribir: acomoda lo escrito (solo dígitos, con espacios o diagonal).
+   - revisar: devuelve el mensaje de error, o '' si el dato está bien. */
+const MENSAJE_VACIO = 'Completa este campo para continuar';
+const soloDigitos = (texto) => texto.replace(/\D/g, '');
+
+const REGLAS = {
+  // Algo antes de la @, algo después, un punto y una terminación: tu@correo.com
+  correo: {
+    revisar: (texto) => (/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(texto) ? '' : 'Escribe un correo válido para continuar'),
+  },
+  // 10 dígitos: 55 0000 0000. Si trae la clave de México (+52), se quita.
+  telefono: {
+    escribir: (texto) => {
+      let digitos = soloDigitos(texto);
+      if (digitos.length === 12 && digitos.startsWith('52')) digitos = digitos.slice(2);
+      return [digitos.slice(0, 3), digitos.slice(3, 6), digitos.slice(6)].filter(Boolean).join(' ');
+    },
+    revisar: (texto) => (soloDigitos(texto).length === 10 ? '' : 'Escribe los 10 dígitos para continuar'),
+  },
+  // 16 dígitos en grupos de 4: 1234 1234 1234 1234
+  tarjeta: {
+    escribir: (texto) => (soloDigitos(texto).match(/\d{1,4}/g) || []).join(' '),
+    revisar: (texto) => (soloDigitos(texto).length === 16 ? '' : 'Escribe los 16 dígitos para continuar'),
+  },
+  // MM/AA: mes de 01 a 12 y que no haya pasado. Vale hasta el último día del mes.
+  vencimiento: {
+    escribir: (texto) => {
+      let digitos = soloDigitos(texto.replace(/^(\d)\//, '0$1/')); // "1/" pasa a "01/"
+      if (digitos.length === 6 && digitos.slice(2, 4) === '20') digitos = digitos.slice(0, 2) + digitos.slice(4); // 12/2027
+      if (digitos.length === 2 && texto.endsWith('/')) return `${digitos}/`;
+      return digitos.length > 2 ? `${digitos.slice(0, 2)}/${digitos.slice(2)}` : digitos;
+    },
+    revisar: (texto) => {
+      const partes = texto.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+      if (!partes) return 'Escribe mes y año (MM/AA) para continuar';
+      const hoy = new Date();
+      const mesDeHoy = hoy.getFullYear() * 12 + hoy.getMonth();
+      const mesDeTarjeta = (2000 + Number(partes[2])) * 12 + Number(partes[1]) - 1;
+      return mesDeTarjeta < mesDeHoy ? 'Esta tarjeta ya venció' : '';
+    },
+  },
+  // 3 dígitos
+  cvc: {
+    escribir: soloDigitos,
+    revisar: (texto) => (/^\d{3}$/.test(texto) ? '' : 'Escribe los 3 dígitos para continuar'),
+  },
+};
+
+/* El error de un campo obligatorio: vacío, mal escrito o ninguno (''). */
+const errorDe = (campo) => {
+  const texto = campo.value.trim();
+  if (!texto) return MENSAJE_VACIO;
+  const regla = REGLAS[campo.dataset.valida];
+  return regla ? regla.revisar(texto) : '';
+};
+
+const acomodar = (campo) => {
+  const regla = REGLAS[campo.dataset.valida];
+  if (!regla || !regla.escribir) return;
+  const texto = regla.escribir(campo.value);
+  if (texto !== campo.value) campo.value = texto;
+};
+// Al escribir al final del campo se acomoda al momento. Si corriges algo en
+// medio, se espera a que salgas del campo, para no mover el cursor.
+document.addEventListener('input', (evento) => {
+  const campo = evento.target;
+  if (campo.dataset.valida && campo.selectionStart === campo.value.length) acomodar(campo);
+});
+document.addEventListener('focusout', (evento) => {
+  if (evento.target.dataset.valida) acomodar(evento.target);
+});
+
 /* ---------- Checkout: el Resumen sigue a la entrega y al pago ----------
    <form class="checkout" novalidate> con los selectores y el Resumen.
    - Entrega: Domicilio suma $100 de envío; Punto es gratis y nombra el punto.
    - Pago: el botón dice "Confirmar y pagar" (tarjeta) o "Confirmar pedido".
    - El botón nunca se deshabilita: marca en rojo los campos obligatorios
-     vacíos y lleva la vista y el foco al primero.
+     vacíos o mal escritos y lleva la vista y el foco al primero.
    La tarjeta es solo de muestra: el formulario nunca se envía ni guarda nada. */
 const ENVIO_DOMICILIO = 100;
 const formatoNumero = new Intl.NumberFormat('es-MX');
@@ -161,22 +290,21 @@ document.querySelectorAll('form.checkout').forEach((formulario) => {
     evento.preventDefault(); // Nunca se envía.
     const obligatorios = [...formulario.querySelectorAll('input[required]')]
       .filter((campo) => !campo.closest('[hidden]'));
-    // Un correo escrito mal también es error: "Correo inválido".
-    const malEscrito = (campo) => campo.type === 'email' && campo.value.trim() && !campo.validity.valid;
-    const vacios = obligatorios.filter((campo) => !campo.value.trim() || malEscrito(campo));
-    obligatorios.forEach((campo) => {
+    // Con error: vacío o mal escrito, según la regla de cada campo (REGLAS).
+    const conError = obligatorios.filter((campo) => {
+      acomodar(campo);
+      const error = errorDe(campo);
       const mensaje = campo.closest('.campo').querySelector('.mensaje-error');
-      if (mensaje && mensaje.dataset.formato) {
-        mensaje.textContent = malEscrito(campo) ? mensaje.dataset.formato : mensaje.dataset.vacio;
-      }
-      marcarError(campo, vacios.includes(campo));
+      if (mensaje && error) mensaje.textContent = error;
+      marcarError(campo, Boolean(error));
+      return error;
     });
-    if (vacios.length) {
-      vacios[0].focus({ preventScroll: true });
-      vacios[0].scrollIntoView({ block: 'center', behavior: menosMovimiento ? 'auto' : 'smooth' });
+    if (conError.length) {
+      conError[0].focus({ preventScroll: true });
+      conError[0].scrollIntoView({ block: 'center', behavior: menosMovimiento ? 'auto' : 'smooth' });
       return;
     }
-    // Todo lleno: la tienda (js/tienda.js) guarda el pedido y abre Confirmación.
+    // Todo bien: la tienda (js/tienda.js) guarda el pedido y abre Confirmación.
     // En el kit nadie escucha este aviso y no pasa nada más.
     formulario.dispatchEvent(new CustomEvent('checkout:listo', { bubbles: true }));
   });

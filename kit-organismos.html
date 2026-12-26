@@ -28,6 +28,8 @@
     .ancho-pagina { margin: var(--espacio-24) calc(-1 * var(--espacio-120)) 0; }
     .ancho-pagina--galeria { padding: 0 var(--espacio-40); }
     .ancho-pagina--galeria .estado-nombre { margin-bottom: var(--espacio-12); }
+    /* La galería apilada queda fija debajo de la barra del kit, no de la Cabecera. */
+    #galeria-apilada-prueba { --galeria-arriba: calc(60px + var(--espacio-24)); width: 680px; }
     .kit-margen { padding: 0 var(--espacio-40); }
     /* Recuadro con su propio scroll, para probar la Cabecera fija sin tapar la barra del kit. */
     .ventana {
@@ -273,9 +275,41 @@
       </div>
     </section>
 
+    <section aria-labelledby="titulo-galeria-apilada">
+      <h2 id="titulo-galeria-apilada" class="t-titulo-seccion">Galería apilada</h2>
+      <p class="t-cuerpo-base nota">Galería de la página de producto (Figma, opción B v3): miniaturas fijas a la izquierda y fotos apiladas a la derecha. Un clic en una miniatura baja a su foto; al bajar la página, la miniatura de la foto en pantalla queda Elegida. Con una sola foto no lleva miniaturas. Para probar: elige un color y una miniatura, con el mouse o con el teclado.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque">
+        <div class="selector-color" role="radiogroup" aria-label="Color" data-galeria="galeria-apilada-prueba">
+          <p class="selector-color-etiqueta"><span class="t-etiqueta-campo">Color</span><span class="selector-color-nombre t-etiqueta-numero-elegido">Azul alberca</span></p>
+          <div class="selector-color-muestras">
+            <label class="muestra-de-color muestra-de-color--azul-alberca"><input type="radio" name="color-apilada" value="azul-alberca" data-foto="azul" autocomplete="off" aria-label="Azul alberca" checked></label>
+            <label class="muestra-de-color muestra-de-color--carbon"><input type="radio" name="color-apilada" value="carbon" data-foto="carbon" autocomplete="off" aria-label="Carbón"></label>
+            <label class="muestra-de-color muestra-de-color--concreto"><input type="radio" name="color-apilada" value="concreto" data-foto="concreto" autocomplete="off" aria-label="Concreto"></label>
+          </div>
+        </div>
+      </div>
+      <div class="bloque">
+        <div class="galeria-apilada" id="galeria-apilada-prueba" data-producto="trunk-liso">
+          <nav class="galeria-miniaturas" aria-label="Fotos del producto">
+            <button type="button" class="miniatura" aria-label="Ver foto 01, Solo" aria-current="true"><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt="" data-foto="01-solo"></button>
+            <button type="button" class="miniatura" aria-label="Ver foto 02, Puesto"><img src="img/galeria/trunk-liso-azul-02-puesto.webp" alt="" data-foto="02-puesto"></button>
+            <button type="button" class="miniatura" aria-label="Ver foto 03, Tela de cerca"><img src="img/galeria/trunk-liso-azul-03-tela.webp" alt="" data-foto="03-tela"></button>
+            <button type="button" class="miniatura" aria-label="Ver foto 04, Espalda"><img src="img/galeria/trunk-liso-azul-04-espalda.webp" alt="" data-foto="04-espalda"></button>
+          </nav>
+          <div class="galeria-apilada-fotos">
+            <figure class="foto-galeria"><figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">01</span><span>Solo</span></figcaption><img src="img/galeria/trunk-liso-azul-01-solo.webp" alt="Trunk liso, foto: Solo" data-foto="01-solo"></figure>
+            <figure class="foto-galeria"><figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">02</span><span>Puesto</span></figcaption><img src="img/galeria/trunk-liso-azul-02-puesto.webp" alt="Trunk liso, foto: Puesto" data-foto="02-puesto"></figure>
+            <figure class="foto-galeria"><figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">03</span><span>Tela de cerca</span></figcaption><img src="img/galeria/trunk-liso-azul-03-tela.webp" alt="Trunk liso, foto: Tela de cerca" data-foto="03-tela"></figure>
+            <figure class="foto-galeria"><figcaption class="t-etiqueta-numero-elegido"><span class="foto-galeria-numero">04</span><span>Espalda</span></figcaption><img src="img/galeria/trunk-liso-azul-04-espalda.webp" alt="Trunk liso, foto: Espalda" data-foto="04-espalda"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="titulo-galeria">
       <h2 id="titulo-galeria" class="t-titulo-seccion">Galería del producto</h2>
-      <p class="t-cuerpo-base nota">Un clic en una vista la elige: crece a 448 × 600, las demás se recorren y la boya de la Línea de marea se mueve debajo de ella, con una transición suave. El color lo cambian las muestras del Selector de color. Para probar: elige un color y una vista, con el mouse o con el teclado.</p>
+      <p class="t-cuerpo-base nota">Versión anterior (V.4): la página de producto ya no la usa; ahora usa Galería apilada. Un clic en una vista la elige: crece a 448 × 600, las demás se recorren y la boya de la Línea de marea se mueve debajo de ella, con una transición suave. El color lo cambian las muestras del Selector de color. Para probar: elige un color y una vista, con el mouse o con el teclado.</p>
       <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
       <div class="bloque">
         <div class="selector-color" role="radiogroup" aria-label="Color" data-galeria="galeria-prueba">
@@ -642,18 +676,18 @@
           <div class="selector-forma-panel" id="pago-prueba-tarjeta">
             <div class="campo">
               <label class="t-etiqueta-campo-de-formulario" for="pago-prueba-numero">Número de tarjeta</label>
-              <input class="t-cuerpo-campo" id="pago-prueba-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+              <input class="t-cuerpo-campo" id="pago-prueba-numero" type="text" data-valida="tarjeta" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
               <p class="mensaje-error t-cuerpo-pequeno" id="pago-prueba-numero-error">Completa este campo para continuar</p>
             </div>
             <div class="fila-campos">
               <div class="campo">
                 <label class="t-etiqueta-campo-de-formulario" for="pago-prueba-vencimiento">Vencimiento</label>
-                <input class="t-cuerpo-campo" id="pago-prueba-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                <input class="t-cuerpo-campo" id="pago-prueba-vencimiento" type="text" data-valida="vencimiento" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
                 <p class="mensaje-error t-cuerpo-pequeno" id="pago-prueba-vencimiento-error">Completa este campo para continuar</p>
               </div>
               <div class="campo">
                 <label class="t-etiqueta-campo-de-formulario" for="pago-prueba-codigo">Código de seguridad</label>
-                <input class="t-cuerpo-campo" id="pago-prueba-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                <input class="t-cuerpo-campo" id="pago-prueba-codigo" type="text" data-valida="cvc" placeholder="CVC" required inputmode="numeric" autocomplete="off">
                 <p class="mensaje-error t-cuerpo-pequeno" id="pago-prueba-codigo-error">Completa este campo para continuar</p>
               </div>
             </div>
@@ -684,18 +718,18 @@
             <div class="selector-forma-panel" id="pago-1-tarjeta">
               <div class="campo">
                 <label class="t-etiqueta-campo-de-formulario" for="pago-1-numero">Número de tarjeta</label>
-                <input class="t-cuerpo-campo" id="pago-1-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+                <input class="t-cuerpo-campo" id="pago-1-numero" type="text" data-valida="tarjeta" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
                 <p class="mensaje-error t-cuerpo-pequeno" id="pago-1-numero-error">Completa este campo para continuar</p>
               </div>
               <div class="fila-campos">
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="pago-1-vencimiento">Vencimiento</label>
-                  <input class="t-cuerpo-campo" id="pago-1-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                  <input class="t-cuerpo-campo" id="pago-1-vencimiento" type="text" data-valida="vencimiento" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
                   <p class="mensaje-error t-cuerpo-pequeno" id="pago-1-vencimiento-error">Completa este campo para continuar</p>
                 </div>
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="pago-1-codigo">Código de seguridad</label>
-                  <input class="t-cuerpo-campo" id="pago-1-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                  <input class="t-cuerpo-campo" id="pago-1-codigo" type="text" data-valida="cvc" placeholder="CVC" required inputmode="numeric" autocomplete="off">
                   <p class="mensaje-error t-cuerpo-pequeno" id="pago-1-codigo-error">Completa este campo para continuar</p>
                 </div>
               </div>
@@ -745,18 +779,18 @@
             <div class="selector-forma-panel" id="pago-3-tarjeta">
               <div class="campo">
                 <label class="t-etiqueta-campo-de-formulario" for="pago-3-numero">Número de tarjeta</label>
-                <input class="t-cuerpo-campo" id="pago-3-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-numero-error">
+                <input class="t-cuerpo-campo" id="pago-3-numero" type="text" data-valida="tarjeta" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-numero-error">
                 <p class="mensaje-error t-cuerpo-pequeno" id="pago-3-numero-error">Completa este campo para continuar</p>
               </div>
               <div class="fila-campos">
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="pago-3-vencimiento">Vencimiento</label>
-                  <input class="t-cuerpo-campo" id="pago-3-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-vencimiento-error">
+                  <input class="t-cuerpo-campo" id="pago-3-vencimiento" type="text" data-valida="vencimiento" placeholder="MM/AA" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-vencimiento-error">
                   <p class="mensaje-error t-cuerpo-pequeno" id="pago-3-vencimiento-error">Completa este campo para continuar</p>
                 </div>
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="pago-3-codigo">Código de seguridad</label>
-                  <input class="t-cuerpo-campo" id="pago-3-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-codigo-error">
+                  <input class="t-cuerpo-campo" id="pago-3-codigo" type="text" data-valida="cvc" placeholder="CVC" required inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="pago-3-codigo-error">
                   <p class="mensaje-error t-cuerpo-pequeno" id="pago-3-codigo-error">Completa este campo para continuar</p>
                 </div>
               </div>
@@ -884,18 +918,18 @@
             <div class="selector-forma-panel" id="checkout-tarjeta">
               <div class="campo">
                 <label class="t-etiqueta-campo-de-formulario" for="checkout-numero">Número de tarjeta</label>
-                <input class="t-cuerpo-campo" id="checkout-numero" type="text" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
+                <input class="t-cuerpo-campo" id="checkout-numero" type="text" data-valida="tarjeta" placeholder="1234 1234 1234 1234" required inputmode="numeric" autocomplete="off">
                 <p class="mensaje-error t-cuerpo-pequeno" id="checkout-numero-error">Completa este campo para continuar</p>
               </div>
               <div class="fila-campos">
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="checkout-vencimiento">Vencimiento</label>
-                  <input class="t-cuerpo-campo" id="checkout-vencimiento" type="text" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
+                  <input class="t-cuerpo-campo" id="checkout-vencimiento" type="text" data-valida="vencimiento" placeholder="MM/AA" required inputmode="numeric" autocomplete="off">
                   <p class="mensaje-error t-cuerpo-pequeno" id="checkout-vencimiento-error">Completa este campo para continuar</p>
                 </div>
                 <div class="campo">
                   <label class="t-etiqueta-campo-de-formulario" for="checkout-codigo">Código de seguridad</label>
-                  <input class="t-cuerpo-campo" id="checkout-codigo" type="text" placeholder="CVC" required inputmode="numeric" autocomplete="off">
+                  <input class="t-cuerpo-campo" id="checkout-codigo" type="text" data-valida="cvc" placeholder="CVC" required inputmode="numeric" autocomplete="off">
                   <p class="mensaje-error t-cuerpo-pequeno" id="checkout-codigo-error">Completa este campo para continuar</p>
                 </div>
               </div>
