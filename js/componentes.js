@@ -37,6 +37,14 @@ document.querySelectorAll('.filtro').forEach((filtro) => {
   });
 });
 
+/* ---------- Checkout: Enter solo confirma sobre el botón ----------
+   El navegador envía el formulario con Enter desde cualquier campo o
+   casilla. Aquí no: el pedido solo se confirma con su botón. Las casillas
+   se marcan con Espacio, como en cualquier página. */
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter' && evento.target.matches('form.checkout input')) evento.preventDefault();
+});
+
 /* ---------- Selector de color: el nombre sigue a la muestra elegida ---------- */
 document.querySelectorAll('.selector-color').forEach((selector) => {
   const nombre = selector.querySelector('.selector-color-nombre');

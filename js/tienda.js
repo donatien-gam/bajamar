@@ -104,7 +104,7 @@ const lineaDelCarrito = (linea, numero) => {
         </div>
         <p class="linea-carrito-detalle t-etiqueta-detalle">${textoTalla(producto, linea.talla)} · ${COLORES[linea.color].corto}</p>
         <div class="cantidad t-enlace-base" role="group" aria-label="Cantidad de ${producto.nombre}">
-          <button type="button" aria-label="Restar" data-accion="restar" data-linea="${numero}"${linea.cantidad === 1 ? ' disabled' : ''}>–</button>
+          <button type="button" aria-label="Restar" data-accion="restar" data-linea="${numero}"${linea.cantidad === 1 ? ' aria-disabled="true"' : ''}>–</button>
           <output>${linea.cantidad}</output>
           <button type="button" aria-label="Sumar" data-accion="sumar" data-linea="${numero}">+</button>
         </div>
@@ -143,6 +143,8 @@ if (panelCarrito) {
   partePanel('lineas').addEventListener('click', (evento) => {
     const boton = evento.target.closest('[data-accion]');
     if (!boton) return;
+    // Restar en 1: se ve atenuado y no hace nada, pero conserva el foco.
+    if (boton.getAttribute('aria-disabled') === 'true') return;
     const lineas = leerCarrito();
     const numero = Number(boton.dataset.linea);
     const accion = boton.dataset.accion;
@@ -159,8 +161,6 @@ if (panelCarrito) {
       siguiente = restantes[Math.min(numero, restantes.length - 1)] || panelCarrito.querySelector('.panel-carrito-cerrar');
     } else {
       siguiente = partePanel('lineas').querySelector(`[data-accion="${accion}"][data-linea="${numero}"]`);
-      // Restar se deshabilita en 1: el foco pasa a Sumar.
-      if (siguiente.disabled) siguiente = partePanel('lineas').querySelector(`[data-accion="sumar"][data-linea="${numero}"]`);
     }
     siguiente.focus();
   });
@@ -428,6 +428,16 @@ if (checkout) {
           </div>
         </div>`;
     }).join('');
+    // Si la lista no cabe, se baja con las flechas: recibe el foco y dice su
+    // nombre al lector de pantalla. Si cabe, Tab no se detiene en ella.
+    const lista = resumen.querySelector('[data-resumen="productos"]');
+    if (lista.scrollHeight > lista.clientHeight) {
+      lista.tabIndex = 0;
+      lista.setAttribute('role', 'group');
+      lista.setAttribute('aria-label', 'Productos de tu pedido');
+    } else {
+      ['tabindex', 'role', 'aria-label'].forEach((dato) => lista.removeAttribute(dato));
+    }
     const subtotal = sumarCarrito(lineas);
     resumen.dataset.subtotal = subtotal;
     resumen.querySelector('[data-resumen="subtotal"]').innerHTML = monto(subtotal);

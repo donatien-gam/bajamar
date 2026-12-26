@@ -711,6 +711,76 @@
         </dl>
       </div>
     </section>
+
+    <section aria-labelledby="titulo-acordeon">
+      <h2 id="titulo-acordeon" class="t-titulo-seccion">Acordeón</h2>
+      <p class="t-cuerpo-base nota">Descripción y Cuidados de la página de producto. Cerrado ocupa una línea; abierto muestra el texto. El signo cambia de + a −.</p>
+      <h3 class="t-etiqueta-grupo subtitulo">Para probar</h3>
+      <div class="bloque" style="width: 620px">
+            <details class="acordeon">
+              <summary>Descripción</summary>
+              <p class="t-cuerpo-descripcion">Trunk de color liso, con cintura elástica y cordón para ajustarlo. Un corte cómodo para nadar y para el resto del día.</p>
+            </details>
+            <details class="acordeon">
+              <summary>Cuidados</summary>
+              <p class="t-cuerpo-descripcion">Enjuágalo con agua fría después de la alberca o el mar. Lávalo a mano con jabón suave y sécalo a la sombra. No uses blanqueador, secadora ni plancha.</p>
+            </details>
+      </div>
+      <h3 class="t-etiqueta-grupo subtitulo">Estados (muestras fijas)</h3>
+      <div class="estados">
+        <div class="estado" style="width: 560px">
+          <p class="t-etiqueta-pequena estado-nombre">Cerrado</p>
+          <div inert style="width: 100%">
+            <details class="acordeon">
+              <summary>Descripción</summary>
+              <p class="t-cuerpo-descripcion">Trunk de color liso, con cintura elástica y cordón para ajustarlo. Un corte cómodo para nadar y para el resto del día.</p>
+            </details>
+          </div>
+          <p class="t-etiqueta-pequena estado-nombre">Hover</p>
+          <div inert style="width: 100%">
+            <details class="acordeon">
+              <summary data-estado="hover">Descripción</summary>
+              <p class="t-cuerpo-descripcion">Trunk de color liso, con cintura elástica y cordón para ajustarlo. Un corte cómodo para nadar y para el resto del día.</p>
+            </details>
+          </div>
+        </div>
+        <div class="estado" style="width: 560px">
+          <p class="t-etiqueta-pequena estado-nombre">Abierto</p>
+          <div inert style="width: 100%">
+            <details class="acordeon" open>
+              <summary>Descripción</summary>
+              <p class="t-cuerpo-descripcion">Trunk de color liso, con cintura elástica y cordón para ajustarlo. Un corte cómodo para nadar y para el resto del día.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-migas">
+      <h2 id="titulo-migas" class="t-titulo-seccion">Migas de pan</h2>
+      <p class="t-cuerpo-base nota">Dónde está la persona dentro de la tienda. La página actual va en negrita; las anteriores son enlaces.</p>
+      <div class="estados estados--columnas">
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">2 niveles, en Listado</p>
+          <nav class="migas" aria-label="Migas de pan, ejemplo de 2 niveles">
+            <ol class="t-etiqueta-pequena">
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#titulo-migas">Inicio</a></li>
+              <li><span class="migas-actual" aria-current="page">Trajes de baño</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="estado">
+          <p class="t-etiqueta-pequena estado-nombre">3 niveles, en Producto</p>
+          <nav class="migas" aria-label="Migas de pan, ejemplo de 3 niveles">
+            <ol class="t-etiqueta-pequena">
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#titulo-migas">Inicio</a></li>
+              <li><a class="enlace-texto enlace-texto--sin-subrayado" href="#titulo-migas">Trajes de baño</a></li>
+              <li><span class="migas-actual" aria-current="page">Trunk</span></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

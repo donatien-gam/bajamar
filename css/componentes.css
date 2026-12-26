@@ -471,7 +471,8 @@
      <output>1</output>
      <button type="button" aria-label="Sumar">+</button>
    </div>
-   En 1, Restar va con disabled. No hay cantidad máxima: Sumar nunca
+   En 1, Restar va con disabled (en el carrito, con aria-disabled: se ve
+   igual y no pierde el foco del teclado). No hay cantidad máxima: Sumar nunca
    se deshabilita.
    ========================================================= */
 
@@ -503,12 +504,13 @@
 }
 
 /* Hover: solo el signo que está bajo el mouse. */
-.cantidad button:hover:not(:disabled),
+.cantidad button:hover:not(:disabled, [aria-disabled="true"]),
 .cantidad button[data-estado="hover"] {
   background: var(--color-superficie-hover-sobre-oscuro);
 }
 
-.cantidad button:disabled {
+.cantidad button:disabled,
+.cantidad button[aria-disabled="true"] {
   color: var(--color-texto-deshabilitado);
   cursor: not-allowed;
 }
@@ -882,7 +884,7 @@
 }
 .desplegable-medidas h2 { margin: 0; }
 
-/* Descripción y Cuidados (.acordeon, en css/tienda.css) usan la misma
+/* Descripción y Cuidados (.acordeon, más abajo) usan la misma
    línea de título. En Figma no es un estilo de texto: va escrita aquí. */
 .desplegable-medidas button,
 .acordeon summary {
@@ -912,7 +914,8 @@
 .acordeon[open] summary::after { content: "−" / ""; }
 .desplegable-medidas button:hover,
 .desplegable-medidas button[data-estado="hover"],
-.acordeon summary:hover { background: var(--color-superficie-hover-sobre-oscuro); }
+.acordeon summary:hover,
+.acordeon summary[data-estado="hover"] { background: var(--color-superficie-hover-sobre-oscuro); }
 /* Por dentro: la línea ocupa todo el ancho de su columna. */
 .desplegable-medidas button:focus-visible,
 .acordeon summary:focus-visible {
@@ -937,6 +940,58 @@
 .desplegable-medidas tbody tr { border-bottom: var(--grosor-fino) solid var(--color-borde-sutil); }
 /* Figma: la talla va en Archivo Narrow seminegrita de 15 px. */
 .desplegable-medidas tbody th { font: 600 15px/20px "Archivo Narrow", sans-serif; }
+
+
+/* =========================================================
+   Molécula: Acordeón
+   <details class="acordeon">
+     <summary>Descripción</summary>
+     <p class="t-cuerpo-descripcion">…</p>
+   </details>
+   Descripción y Cuidados de la página de producto. <details> abre y
+   cierra solo, sin JavaScript. La línea del título es la del Desplegable
+   de medidas, arriba. Cada uno lleva su línea abajo; el primero del
+   grupo, también arriba.
+   ========================================================= */
+
+.acordeon {
+  border-bottom: var(--grosor-fino) solid var(--color-borde-linea);
+  color: var(--color-texto-principal);
+}
+.acordeon:first-child { border-top: var(--grosor-fino) solid var(--color-borde-linea); }
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon p {
+  margin: 0;
+  padding-bottom: var(--espacio-20);
+}
+
+
+/* =========================================================
+   Molécula: Migas de pan
+   <nav class="migas" aria-label="Migas de pan">
+     <ol class="t-etiqueta-pequena">
+       <li><a class="enlace-texto enlace-texto--sin-subrayado" href="…">Inicio</a></li>
+       <li><span class="migas-actual" aria-current="page">Trajes de baño</span></li>
+     </ol>
+   </nav>
+   La diagonal es un adorno que el lector de pantalla no lee, como en la
+   Barra de confianza. La última va en negrita.
+   ========================================================= */
+
+.migas { color: var(--color-texto-principal); }
+.migas ol {
+  display: flex;
+  gap: var(--espacio-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.migas li + li::before {
+  content: "/" / "";
+  margin-right: var(--espacio-10);
+  font-weight: 400;
+}
+.migas-actual { font-weight: 700; }
 
 
 /* =========================================================

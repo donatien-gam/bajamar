@@ -49,24 +49,6 @@ h1, h2, p { margin: 0; }
   backdrop-filter: blur(32px);
 }
 
-/* Migas de pan: "Inicio / Trajes de baño". La diagonal es un adorno
-   que el lector de pantalla no lee, como en la Barra de confianza.
-   Figma no usa aquí estilos de texto: se usa Etiqueta pequeña
-   (12 px) y la última va en negrita. */
-.migas ol {
-  display: flex;
-  gap: var(--espacio-10);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.migas li + li::before {
-  content: "/" / "";
-  margin-right: var(--espacio-10);
-  font-weight: 400;
-}
-.migas-actual { font-weight: 700; }
-
 
 /* =========================================================
    Pantalla 01 · Listado
@@ -130,6 +112,23 @@ h1, h2, p { margin: 0; }
 .listado-productos .tarjeta-producto-foto {
   height: auto;
   aspect-ratio: 328 / 360;
+}
+
+/* Con teclado: al enfocar una tarjeta o un control, la página se detiene
+   antes de la Cabecera fija (122 px), para que no los tape. En la tarjeta
+   de producto el foco está en el nombre: arriba se suma el alto de la foto. */
+.listado .tarjeta-corte,
+.listado .control-pequeno { scroll-margin-top: 134px; }
+.listado .tarjeta-producto a {
+  scroll-margin-top: 504px;
+  scroll-margin-bottom: 88px;
+}
+
+/* El conteo recibe el foco después de Limpiar filtros. */
+[data-listado="conteo"]:focus-visible,
+.resumen-productos:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
 }
 
 /* Ningún producto cumple los filtros: mensaje y Limpiar filtros. */
@@ -206,13 +205,6 @@ h1, h2, p { margin: 0; }
 /* Figma: "Tela" en negrita (13 px); no tiene estilo de texto propio. */
 .producto-tela-titulo { font-weight: 700; }
 
-/* Descripción y Cuidados: se abren y cierran (<details>). La línea del
-   título es la del Desplegable de medidas, en css/componentes.css. */
-.acordeon { border-bottom: var(--grosor-fino) solid var(--color-borde-linea); }
-.acordeon:first-child { border-top: var(--grosor-fino) solid var(--color-borde-linea); }
-.acordeon summary::-webkit-details-marker { display: none; }
-.acordeon p { padding-bottom: var(--espacio-20); }
-
 /* "Agregar al carrito" sin talla: el selector queda a la vista, con aire. */
 .producto-info .selector-talla { scroll-margin-block: var(--espacio-24); }
 
@@ -272,6 +264,8 @@ h1, h2, p { margin: 0; }
   flex-direction: column;
   gap: var(--espacio-24);
   min-height: 0;
+  /* Para que el contorno del último Eliminar no se corte. */
+  padding-bottom: var(--espacio-8);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-borde-control) transparent;
@@ -332,6 +326,8 @@ h1, h2, p { margin: 0; }
 
 /* Los campos con error quedan a la vista al subir a ellos. */
 .checkout-pagina .campo input { scroll-margin-block: var(--espacio-120); }
+/* La opción elegida con flechas se ve completa. */
+.checkout-pagina .opcion input { scroll-margin-block: var(--espacio-80); }
 
 
 /* =========================================================
