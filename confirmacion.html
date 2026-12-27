@@ -16,6 +16,17 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/tienda.css">
+  <!-- Con un pedido guardado, el contenido espera a que js/tienda.js ponga sus
+       datos: así no se ve por un instante el ejemplo de Figma. Se muestra
+       siempre al terminar de cargar, aunque ese archivo falle. -->
+  <script>
+    try {
+      if (localStorage.getItem('bajamar-pedido')) {
+        document.documentElement.classList.add('esperando-datos');
+        document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('esperando-datos'));
+      }
+    } catch { /* Sin localStorage se ve el ejemplo. */ }
+  </script>
   <script src="js/productos.js" defer></script>
   <script src="js/tienda.js" defer></script>
   <script src="js/componentes.js" defer></script>

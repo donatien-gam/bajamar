@@ -18,6 +18,10 @@ body {
   color: var(--color-texto-principal);
 }
 
+/* Checkout y Confirmación: el contenido espera a tener las fechas y los
+   datos reales. La clase se pone y se quita en el <head> de cada página. */
+.esperando-datos main { visibility: hidden; }
+
 h1, h2, p { margin: 0; }
 
 /* Un solo ancho para todas las secciones: 1440 px como máximo, al

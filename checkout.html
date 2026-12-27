@@ -16,6 +16,13 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/tienda.css">
+  <!-- El contenido espera a que js/tienda.js y js/componentes.js pongan las
+       fechas y el resumen: así no se ve por un instante el ejemplo de Figma.
+       Se muestra siempre al terminar de cargar, aunque esos archivos fallen. -->
+  <script>
+    document.documentElement.classList.add('esperando-datos');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('esperando-datos'));
+  </script>
   <script src="js/productos.js" defer></script>
   <script src="js/tienda.js" defer></script>
   <script src="js/componentes.js" defer></script>
