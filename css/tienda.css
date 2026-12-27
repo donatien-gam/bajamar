@@ -22,6 +22,26 @@ body {
    datos reales. La clase se pone y se quita en el <head> de cada página. */
 .esperando-datos main { visibility: hidden; }
 
+/* Enlace "Saltar al contenido": fuera de la vista hasta que recibe el foco
+   con Tab. No es un componente del kit; usa sus colores y su texto. */
+.saltar-contenido {
+  position: fixed;
+  top: var(--espacio-16);
+  left: var(--espacio-40);
+  z-index: 3; /* Encima de la Cabecera fija (2). */
+  padding: var(--espacio-12) var(--espacio-20);
+  background: var(--color-superficie-clara);
+  color: var(--color-texto-sobre-claro);
+}
+.saltar-contenido:not(:focus) { transform: translateY(-200%); }
+.saltar-contenido:focus-visible {
+  outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
+  outline-offset: var(--espacio-4);
+}
+/* El contenido recibe el foco solo para que Tab siga desde ahí. */
+#contenido:focus { outline: none; }
+.cabecera-fija ~ #contenido { scroll-margin-top: 121px; } /* Alto de la Cabecera fija. */
+
 h1, h2, p { margin: 0; }
 
 /* Un solo ancho para todas las secciones: 1440 px como máximo, al

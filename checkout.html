@@ -30,6 +30,9 @@
 <!-- Pantalla 04 · Checkout. Figma, página 06, "User flow hifi V.4", "Hi-fi · 04 Checkout".
      Con el carrito vacío, vuelve al listado. -->
 <body class="fondo-pagina">
+  <!-- Solo se ve al llegar con Tab: salta el encabezado. No es un componente del kit. -->
+  <a class="saltar-contenido t-enlace-base" href="#contenido">Saltar al contenido</a>
+
 
   <!-- Molécula: Encabezado del checkout. Sin menú, para no salir del pago.
        Volver al carrito abre el Panel del carrito, igual que Editar. -->
@@ -38,7 +41,7 @@
     <button type="button" class="enlace-texto enlace-texto--sin-subrayado t-menu-carrito" aria-expanded="false" aria-controls="panel-carrito">Volver al carrito</button>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     <!-- Compra como invitado. novalidate: los errores los marca js/componentes.js
          con el estilo del kit. Nada se envía: la tarjeta es solo de muestra. -->
     <form class="checkout checkout-pagina" novalidate>
@@ -225,7 +228,7 @@
 
   <!-- Pantalla 03 · Organismo: Panel del carrito. Lo abre Carrito; lo llena js/tienda.js. -->
   <div class="panel-carrito-fondo" hidden></div>
-  <aside class="panel-carrito panel-carrito--flotante" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="panel-carrito-titulo" hidden>
+  <div class="panel-carrito panel-carrito--flotante" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="panel-carrito-titulo" hidden>
     <div class="panel-carrito-cabeza">
       <h2 class="t-titulo-panel" id="panel-carrito-titulo">Tu carrito (0)</h2>
       <button type="button" class="panel-carrito-cerrar enlace-texto enlace-texto--sin-subrayado t-etiqueta-numero-elegido">Cerrar <span aria-hidden="true">✕</span></button>
@@ -243,6 +246,6 @@
     </div>
     <a class="boton t-boton-principal" href="checkout.html" data-carrito="ir-a-pagar"><span class="boton-boya" aria-hidden="true"></span>Ir a pagar</a>
     <a class="panel-carrito-seguir enlace-texto t-enlace-base" href="index.html">Seguir comprando</a>
-  </aside>
+  </div>
 </body>
 </html>

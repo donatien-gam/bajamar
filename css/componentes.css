@@ -1492,7 +1492,7 @@ a.boton { text-decoration: none; }
 
 /* =========================================================
    Organismo: Cabecera fija (Listado y Producto)
-   <div class="cabecera-fija"> Barra de confianza + Encabezado del sitio </div>
+   <header class="cabecera-fija"> Barra de confianza + <div class="encabezado-sitio">…</div> </header>
    Queda fija arriba al bajar (position: sticky; top: 0).
    ========================================================= */
 
@@ -1782,9 +1782,9 @@ a.boton { text-decoration: none; }
 /* =========================================================
    Organismo: Panel del carrito (vidrio esmerilado)
    <div class="panel-carrito-fondo"></div>
-   <aside class="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="…">
+   <div class="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="…">
      cabeza · Línea del carrito · Totales del carrito · Ir a pagar · Seguir comprando
-   </aside>
+   </div>
    Entra por la derecha sobre la página atenuada (Carbón al 60 %).
    Abrir: el botón Carrito del encabezado (aria-expanded). Cerrar: el
    botón Cerrar, la tecla Escape o un clic en la página atenuada.
