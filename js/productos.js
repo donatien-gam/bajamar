@@ -41,6 +41,7 @@ const CUIDADOS_TRAJE = 'Enjuágalo con agua fría después de la alberca o el ma
 
 /* Cada producto:
    - id: el nombre de su foto en img/productos/ y de su página (producto.html?id=…).
+   - colorFoto: el color que se ve en su foto. La página abre en ese color.
    - tallas: en orden; agotada: true va tachada y no se puede elegir.
    - unica: texto cuando no hay tallas (Talla única, Medida única).
    - galeria: solo Trunk liso tiene 4 vistas por color (img/galeria/).
@@ -49,7 +50,7 @@ const CUIDADOS_TRAJE = 'Enjuágalo con agua fría después de la alberca o el ma
 const PRODUCTOS = [
   {
     id: 'trunk-liso', nombre: 'Trunk liso', corte: 'trunk', precio: 549,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'azul-alberca',
     tallas: [{ talla: 'XS' }, { talla: 'S' }, { talla: 'M' }, { talla: 'L' }, { talla: 'XL', agotada: true }],
     galeria: true,
     tela: 'Composición: 82 % poliamida, 18 % elastano. Grosor medio, secado rápido.',
@@ -58,7 +59,7 @@ const PRODUCTOS = [
   },
   {
     id: 'brief-rayado', nombre: 'Brief rayado', corte: 'brief', precio: 449,
-    colores: ['azul-alberca', 'carbon'],
+    colores: ['azul-alberca', 'carbon'], colorFoto: 'carbon',
     tallas: [{ talla: 'XS' }, { talla: 'S', agotada: true }, { talla: 'M' }, { talla: 'L' }, { talla: 'XL' }],
     tela: 'Composición: 80 % poliamida, 20 % elastano. Grosor medio, secado rápido.',
     descripcion: 'Brief de rayas horizontales, pegado al cuerpo para nadar con libertad.',
@@ -66,7 +67,7 @@ const PRODUCTOS = [
   },
   {
     id: 'short-estampado', nombre: 'Short estampado', corte: 'short', precio: 649,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'concreto',
     tallas: [{ talla: 'S' }, { talla: 'M' }, { talla: 'L' }, { talla: 'XL' }],
     tela: 'Composición: 100 % poliéster. Tela ligera, secado rápido.',
     descripcion: 'Short con estampado pequeño, cintura elástica y cordón para ajustarlo. Suelto, para ir de la alberca a la comida.',
@@ -74,7 +75,7 @@ const PRODUCTOS = [
   },
   {
     id: 'trunk-estampado', nombre: 'Trunk estampado', corte: 'trunk', precio: 599,
-    colores: ['azul-alberca', 'carbon'],
+    colores: ['azul-alberca', 'carbon'], colorFoto: 'carbon',
     tallas: [{ talla: 'XS', agotada: true }, { talla: 'S' }, { talla: 'M', agotada: true }, { talla: 'L' }, { talla: 'XL' }],
     tela: 'Composición: 82 % poliamida, 18 % elastano. Grosor medio, secado rápido.',
     descripcion: 'Trunk con estampado de cuadros, cintura elástica y cordón para ajustarlo.',
@@ -82,12 +83,12 @@ const PRODUCTOS = [
   },
   {
     id: 'brief-liso', nombre: 'Brief liso', corte: 'brief', precio: 399, agotado: true,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'carbon',
     tallas: [{ talla: 'XS', agotada: true }, { talla: 'S', agotada: true }, { talla: 'M', agotada: true }, { talla: 'L', agotada: true }, { talla: 'XL', agotada: true }],
   },
   {
     id: 'short-liso', nombre: 'Short liso', corte: 'short', precio: 599,
-    colores: ['azul-alberca', 'carbon'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'concreto',
     tallas: [{ talla: 'S' }, { talla: 'M' }, { talla: 'L' }, { talla: 'XL' }],
     tela: 'Composición: 100 % poliéster. Tela ligera, secado rápido.',
     descripcion: 'Short de color liso, con cintura elástica y cordón naranja para ajustarlo. Suelto y fácil de combinar.',
@@ -95,7 +96,7 @@ const PRODUCTOS = [
   },
   {
     id: 'toalla-de-playa', nombre: 'Toalla de playa', corte: 'accesorios', precio: 399,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'azul-alberca',
     tallas: [], unica: 'Talla única',
     tela: 'Composición: 100 % algodón. Tejido de rizo, suave y absorbente.',
     descripcion: 'Toalla de franjas anchas para la playa o la alberca.',
@@ -103,7 +104,7 @@ const PRODUCTOS = [
   },
   {
     id: 'sandalias', nombre: 'Sandalias', corte: 'accesorios', precio: 349,
-    colores: ['azul-alberca', 'carbon'],
+    colores: ['azul-alberca', 'carbon'], colorFoto: 'carbon',
     tallas: [{ talla: '23' }, { talla: '24' }, { talla: '25' }, { talla: '26', agotada: true }, { talla: '27' }],
     tituloTela: 'Material',
     tela: 'Composición: banda y suela de EVA.',
@@ -112,7 +113,7 @@ const PRODUCTOS = [
   },
   {
     id: 'trunk-rayado', nombre: 'Trunk rayado', corte: 'trunk', precio: 599,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'azul-alberca',
     tallas: [{ talla: 'XS' }, { talla: 'S' }, { talla: 'M' }, { talla: 'L' }, { talla: 'XL', agotada: true }],
     tela: 'Composición: 82 % poliamida, 18 % elastano. Grosor medio, secado rápido.',
     descripcion: 'Trunk de rayas verticales, con cintura elástica y cordón para ajustarlo.',
@@ -120,7 +121,7 @@ const PRODUCTOS = [
   },
   {
     id: 'brief-estampado', nombre: 'Brief estampado', corte: 'brief', precio: 449,
-    colores: ['azul-alberca', 'carbon'],
+    colores: ['azul-alberca', 'carbon'], colorFoto: 'carbon',
     tallas: [{ talla: 'XS' }, { talla: 'S', agotada: true }, { talla: 'M' }, { talla: 'L' }, { talla: 'XL' }],
     tela: 'Composición: 80 % poliamida, 20 % elastano. Grosor medio, secado rápido.',
     descripcion: 'Brief con estampado pequeño, pegado al cuerpo para nadar con libertad.',
@@ -128,7 +129,7 @@ const PRODUCTOS = [
   },
   {
     id: 'gorra', nombre: 'Gorra', corte: 'accesorios', precio: 299,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'azul-alberca',
     tallas: [], unica: 'Talla única',
     tela: 'Composición: 100 % algodón. Tela firme.',
     descripcion: 'Gorra de color liso con visera curva, para los días de sol.',
@@ -136,7 +137,7 @@ const PRODUCTOS = [
   },
   {
     id: 'lentes-de-sol', nombre: 'Lentes de sol', corte: 'accesorios', precio: 499,
-    colores: ['azul-alberca', 'carbon', 'concreto'],
+    colores: ['azul-alberca', 'carbon', 'concreto'], colorFoto: 'carbon',
     tallas: [], unica: 'Medida única',
     tituloTela: 'Material',
     tela: 'Composición: armazón y micas de policarbonato.',

@@ -307,7 +307,7 @@ if (paginaProducto) {
   } else {
     const parte = (nombre) => paginaProducto.querySelector(`[data-producto="${nombre}"]`);
     const corte = CORTES[producto.corte];
-    const colorInicial = producto.colores[0];
+    const colorInicial = producto.colorFoto; // el color de su foto
 
     document.title = `${producto.nombre} · bajamar`;
     marcarCorteActivo(producto.corte);
