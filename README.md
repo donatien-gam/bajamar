@@ -1,0 +1,25 @@
+# bajamar
+
+Tienda en línea conceptual de trajes de baño para hombre. **No es una tienda real:** no vende, no cobra y no envía ni guarda datos de pago.
+
+- Ver la tienda: [PENDIENTE]
+- Caso en Behance: [PENDIENTE]
+- Proceso en Notion: [PENDIENTE]
+
+## Del diseño al código
+
+1. **Tokens:** las variables de Figma pasaron a CSS con los mismos nombres.
+2. **Kit:** 15 átomos, 15 moléculas y 9 organismos.
+3. **Pantallas:** listado, producto, carrito, checkout y confirmación, armadas con el kit.
+
+Está hecha con HTML, CSS y JavaScript, sin frameworks. Es solo para computadora (de 1024 px en adelante).
+
+## Calidad
+
+- **axe:** 0 avisos en 12 pantallas y estados.
+- **Lighthouse (medido en local):** accesibilidad 100 y buenas prácticas 100 en las 4 páginas.
+- **Limitaciones conocidas:** los números de la galería y algunos mensajes de error no alcanzan el contraste mínimo sobre las zonas claras del fondo.
+
+## Créditos
+
+Diseño: Donatien. Código: Donatien, con Claude Code.
