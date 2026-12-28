@@ -2,7 +2,7 @@
 
 Tienda en línea conceptual de trajes de baño para hombre. **No es una tienda real:** no vende, no cobra y no envía ni guarda datos de pago.
 
-- Ver la tienda: [PENDIENTE]
+- Ver la tienda: https://donatien-gam.github.io/bajamar/
 - Caso en Behance: [PENDIENTE]
 - Proceso en Notion: [PENDIENTE]
 
@@ -17,7 +17,7 @@ Está hecha con HTML, CSS y JavaScript, sin frameworks. Es solo para computadora
 ## Calidad
 
 - **axe:** 0 avisos en 12 pantallas y estados.
-- **Lighthouse (medido en local):** accesibilidad 100 y buenas prácticas 100 en las 4 páginas.
+- **Lighthouse (en la tienda publicada, para computadora):** accesibilidad 100, buenas prácticas 100 y rendimiento de 98 a 100 en las 4 páginas.
 - **Limitaciones conocidas:** los números de la galería y algunos mensajes de error no alcanzan el contraste mínimo sobre las zonas claras del fondo.
 
 ## Créditos

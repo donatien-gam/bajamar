@@ -1448,11 +1448,13 @@ a.boton { text-decoration: none; }
   color: var(--color-texto-principal);
 }
 
-.encabezado-sitio a.logotipo { text-decoration: none; }
-.encabezado-sitio a.logotipo:focus-visible {
+a.logotipo { text-decoration: none; }
+a.logotipo:focus-visible {
   outline: var(--grosor-elegido) solid var(--color-borde-fuerte);
   outline-offset: var(--espacio-4);
 }
+/* En el pie el fondo es claro: contorno oscuro. */
+a.logotipo--claro:focus-visible { outline-color: var(--color-texto-sobre-claro); }
 
 .encabezado-menu {
   display: flex;
