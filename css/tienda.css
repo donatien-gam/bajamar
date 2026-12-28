@@ -22,6 +22,11 @@ body {
    datos reales. La clase se pone y se quita en el <head> de cada página. */
 .esperando-datos main { visibility: hidden; }
 
+/* Si la página es más corta que la ventana (pantallas altas o zoom
+   alejado), el pie queda pegado abajo. En páginas largas no cambia nada. */
+body { min-height: 100vh; }
+.pie { position: sticky; top: 100vh; }
+
 /* Enlace "Saltar al contenido": fuera de la vista hasta que recibe el foco
    con Tab. No es un componente del kit; usa sus colores y su texto. */
 .saltar-contenido {
