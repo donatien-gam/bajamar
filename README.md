@@ -3,8 +3,8 @@
 Tienda en línea conceptual de trajes de baño para hombre. **No es una tienda real:** no vende, no cobra y no envía ni guarda datos de pago.
 
 - Ver la tienda: https://donatien-gam.github.io/bajamar/
-- Caso en Behance: [PENDIENTE]
-- Proceso en Notion: [PENDIENTE]
+- Caso en Behance: https://www.behance.net/gallery/260616483/Bajamar-e-commerce-de-diseno-a-codigo
+- Proceso en Notion: https://heavenly-tadpole-b00.notion.site/Bajamar-E-commerce-de-dise-o-a-c-digo-Figma-a-HTML-CSS-432415b4a0dc812997b5df4ee9948fb6
 
 ## Del diseño al código
 
